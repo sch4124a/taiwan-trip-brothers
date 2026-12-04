@@ -406,8 +406,9 @@ const coTxt=h=>String(h==null?'':h).replace(/<[^>]*>/g,'').replace(/&lt;/g,'<').
 /* 한자 뒤에 (우리말 발음)을 붙인 글 */
 const yPlain=t=>{t=String(t==null?'':t);let h=null;try{h=yTx(t,false);}catch(e){}return h==null?t:coTxt(h);};
 
-/* 계획 상태: 선택지, 더 하고 싶은 것, 고른 곳(순서가 우선순위), 먼저 넣기, 동생 pick 표시, 하고 싶은 말, 날짜 메모, 못한 일정(ms), 옮긴 시간 줄(mv), 우리 평점(rt) */
-const stDef=()=>{const s={};QS.forEach(q=>{s[q]=DEFP[q];});s.x=[];s.f=DEF_SEL.slice();s.fo=[];s.bp=[];s.memo='';s.dn={};s.ms=[];s.mv=[];s.rt={};return s;};
+/* 계획 상태: 선택지, 더 하고 싶은 것, 고른 곳(순서가 우선순위), 먼저 넣기, 동생 pick 표시, 하고 싶은 말, 날짜 메모, 못한 일정(ms), 옮긴 시간 줄(mv)
+ 우리 평점과 리뷰는 계획이 아니라 따로 reviews 표에 있어요(열쇠 없이도 써요) */
+const stDef=()=>{const s={};QS.forEach(q=>{s[q]=DEFP[q];});s.x=[];s.f=DEF_SEL.slice();s.fo=[];s.bp=[];s.memo='';s.dn={};s.ms=[];s.mv=[];return s;};
 const stClean=(o,base)=>{
  o=o&&typeof o==='object'&&!Array.isArray(o)?o:{};base=base||stDef();const s={};
  QS.forEach(q=>{const v=o[q];s[q]=typeof v==='string'&&OPTV[q].includes(v)?v:base[q];});
@@ -419,10 +420,9 @@ const stClean=(o,base)=>{
  s.dn=dnClean(o.dn!==undefined?o.dn:base.dn);
  s.ms=msClean(o.ms!==undefined?o.ms:base.ms);
  s.mv=mvClean(o.mv!==undefined?o.mv:base.mv).filter(m=>s.ms.some(x=>x.k===m.k&&x.want));
- s.rt=rtClean(o.rt!==undefined?o.rt:base.rt);
  return s;
 };
-const stKey=s=>JSON.stringify([QS.map(q=>s[q]),s.x.slice().sort(),s.f,s.fo.slice().sort(),s.bp.slice().sort(),s.memo,s.dn,s.ms||[],s.mv||[],rtClean(s.rt)]);
+const stKey=s=>JSON.stringify([QS.map(q=>s[q]),s.x.slice().sort(),s.f,s.fo.slice().sort(),s.bp.slice().sort(),s.memo,s.dn,s.ms||[],s.mv||[]]);
 /* 못한 일정 중 "다른 날 원함"인데 아직 Claude가 안 본 것 */
 const msPend=s=>(s.ms||[]).filter(m=>m.want&&!m.st);
 
@@ -446,9 +446,6 @@ function coDiff(a,b,cut,rp){
  am.forEach((m,k)=>{if(!bm.has(k))L.push(['ms',`${msLbl(m)} 못했어요 풀기`]);});
  const av=new Map((a.mv||[]).map(m=>[m.k,m]));
  (b.mv||[]).forEach(m=>{const o=av.get(m.k);if(!o||o.to!==m.to||o.tm!==m.tm)L.push(['mv',`${m.t||m.k}: ${DMD[m.from]}에 못한 것 → ${DMD[m.to]} ${m.tm}`]);});
- const at=a.rt||{},bt=b.rt||{};
- Object.keys(bt).forEach(k=>{if(at[k]!==bt[k])L.push(['rt',`${rtName(k)} ${bt[k]}점`]);});
- Object.keys(at).forEach(k=>{if(!(k in bt))L.push(['rt',`${rtName(k)} 평점 지움`]);});
  return {L,ra,rb};
 }
 /* 직접 고칠 때 기록에 남길 짧은 말 */
@@ -461,9 +458,6 @@ function coWhy(a,b){
  const ak=new Map((a.ms||[]).map(m=>[m.k,m]));
  (b.ms||[]).forEach(m=>{const o=ak.get(m.k);if(!o)t.push(`못했어요 ${m.t||m.k}${m.want?', 다른 날 원함':''}`);else if(o.want!==m.want&&m.want)t.push(`다른 날 원함 ${m.t||m.k}`);});
  (a.ms||[]).forEach(m=>{if(!(b.ms||[]).some(x=>x.k===m.k))t.push(`못했어요 풀기 ${m.t||m.k}`);});
- const at=a.rt||{},bt=b.rt||{};
- Object.keys(bt).filter(k=>at[k]!==bt[k]).slice(0,2).forEach(k=>t.push(`평점 ${rtName(k)} ${bt[k]}점`));
- Object.keys(at).filter(k=>!(k in bt)).slice(0,1).forEach(k=>t.push(`평점 지움 ${rtName(k)}`));
  if(JSON.stringify(a.dn)!==JSON.stringify(b.dn))t.push('날짜 메모');
  if(a.memo!==b.memo)t.push('하고 싶은 말');
  if(a.x.slice().sort().join()!==b.x.slice().sort().join())t.push('더 하고 싶은 것');
@@ -501,7 +495,7 @@ function coCat(){
  }).join('\n'));
 }
 const coIn=s=>{const o={};QS.forEach(q=>{o[q]=s[q];});o.x=s.x;o.f=s.f;o.fo=s.fo;o.dn=s.dn;return JSON.stringify(o);};
-const coCode=s=>'코드 TPE26|'+QS.map(q=>q+'='+s[q]).join('|')+'|x='+s.x.join(',')+'|f='+s.f.join(',')+'|fo='+s.fo.join(',')+(Object.keys(s.dn).length?'|dn='+encodeURIComponent(JSON.stringify(s.dn)):'')+((s.ms||[]).length?'|ms='+encodeURIComponent(JSON.stringify(s.ms)):'')+((s.mv||[]).length?'|mv='+encodeURIComponent(JSON.stringify(s.mv)):'')+(Object.keys(s.rt||{}).length?'|rt='+encodeURIComponent(JSON.stringify(s.rt)):'')+'|v=5';
+const coCode=s=>'코드 TPE26|'+QS.map(q=>q+'='+s[q]).join('|')+'|x='+s.x.join(',')+'|f='+s.f.join(',')+'|fo='+s.fo.join(',')+(Object.keys(s.dn).length?'|dn='+encodeURIComponent(JSON.stringify(s.dn)):'')+((s.ms||[]).length?'|ms='+encodeURIComponent(JSON.stringify(s.ms)):'')+((s.mv||[]).length?'|mv='+encodeURIComponent(JSON.stringify(s.mv)):'')+'|v=5';
 const coRel=(iso,now)=>{const t=Date.parse(iso);if(!t)return '';const n=now||Date.now(),s=(n-t)/1000;if(s<60)return '방금';if(s<3600)return Math.floor(s/60)+'분 전';if(s<86400)return Math.floor(s/3600)+'시간 전';const d=new Date(t+9*3600000);return `${d.getUTCMonth()+1}월 ${d.getUTCDate()}일 ${String(d.getUTCHours()).padStart(2,'0')}:${String(d.getUTCMinutes()).padStart(2,'0')}`;};
 
 /* 세 갈래 합치기: Claude가 보는 사이에 다른 사람이 계획을 고쳤으면, Claude가 바꾼 것만 최신 계획 위에 얹어요 */
@@ -512,7 +506,7 @@ function coMerge(base,cand,latest){
  r.x=setM(base.x,cand.x,latest.x);
  r.f=setM(base.f,cand.f,latest.f);
  r.fo=setM(base.fo,cand.fo,latest.fo);
- r.bp=latest.bp.slice();r.memo=latest.memo;r.rt=Object.assign({},latest.rt||{});
+ r.bp=latest.bp.slice();r.memo=latest.memo;
  r.dn=Object.assign({},latest.dn);['1','2','3','4'].forEach(d=>{const b=base.dn[d]||'',c=cand.dn[d]||'';if(b!==c){if(c)r.dn[d]=c;else delete r.dn[d];}});
  const cm=new Map((cand.ms||[]).map(m=>[m.k,m])),bm=new Map((base.ms||[]).map(m=>[m.k,m]));
  r.ms=(latest.ms||[]).map(m=>{const c=cm.get(m.k),b=bm.get(m.k);if(c&&b&&m.want&&!m.st&&b.want&&!b.st&&c.st)return Object.assign({},m,{st:c.st,re:c.re});return m;});
