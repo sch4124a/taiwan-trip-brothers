@@ -355,6 +355,11 @@ const msClean=a=>{const o=[],seen=new Set();(Array.isArray(a)?a:[]).forEach(m=>{
  o.push({k:m.k,d,t:typeof m.t==='string'?m.t.slice(0,60):'',sl:typeof m.sl==='string'?m.sl.slice(0,8):'',tm:typeof m.tm==='string'&&TMV.test(m.tm)?m.tm:'',want:m.want===true,st:['ok','part','no'].includes(m.st)?m.st:'',re:typeof m.re==='string'?m.re.slice(0,200):''});});return o.slice(0,30);};
 const mvClean=a=>{const o=[],seen=new Set();(Array.isArray(a)?a:[]).forEach(m=>{if(!m||typeof m!=='object'||typeof m.k!=='string'||!MSK.test(m.k)||m.k.startsWith('p:')||seen.has(m.k))return;const f=+m.from,t=+m.to;if(!(f>=1&&f<=4&&t>=1&&t<=4)||typeof m.tm!=='string'||!TMV.test(m.tm))return;seen.add(m.k);
  o.push({k:m.k,from:f,to:t,tm:m.tm,t:typeof m.t==='string'?m.t.slice(0,60):'',note:typeof m.note==='string'?m.note.slice(0,80):''});});return o.slice(0,20);};
+/* 우리 평점: 식당과 가게는 p:id, 관광지, 활동, 숙소는 l:장소. 1~5점 */
+const RTK=/^(p|l):[a-z0-9]{1,12}$/;
+const rtClean=o=>{const r={};if(o&&typeof o==='object'&&!Array.isArray(o))Object.keys(o).sort().slice(0,120).forEach(k=>{const v=+o[k];if(RTK.test(k)&&v>=1&&v<=5&&Math.round(v)===v)r[k]=v;});return r;};
+const RTN={okr:'오쿠라 호텔',gv:'그랜드뷰 리조트',tms:'지우펀, 스펀 투어',wharf:'다다오청 부두 일몰',blz:'不老松 발마사지',r33:'Relax 33 마사지',vsp:'村之閣 마사지',jn:'江南 마사지'};
+const rtName=k=>{const id=k.slice(2);if(k[0]==='p')return RM[id]?RM[id].n:id;return RTN[id]||(PL[id]?PL[id].n:id);};
 /* 여행 시작(12/8 00:00 타이베이 시간)부터 지난 분. 여행 전이면 음수 */
 const tripNow=ms=>Math.floor(((ms==null?(typeof window!=='undefined'&&window.__tpeNow)||Date.now():ms)-Date.UTC(2026,11,7,16,0))/60000);
 /* 못한 식당에 "다른 날 원함"을 고르면 그날과 이미 지난 칸은 빼고 다시 넣어요 */
@@ -385,7 +390,7 @@ const OPTS={"q1": {"leg": "12/8 공항에서 호텔", "v": [["a", "공항 MRT와
 const WSTK=['new','ok','part','no'];
 const WST={new:'아직',ok:'반영',part:'일부 반영',no:'못 넣음'};
 const SRCN={edit:'직접 고침',claude:'Claude 정리',undo:'되돌림',reset:'처음 계획',push:'기기 상태 올림',seed:'처음 계획',code:'결과 불러오기'};
-const DIC={opt:'바꿈',add:'넣음',del:'빠짐',mv:'옮김',unp:'못 넣음',dn:'메모',ms:'못함'};
+const DIC={opt:'바꿈',add:'넣음',del:'빠짐',mv:'옮김',unp:'못 넣음',dn:'메모',ms:'못함',rt:'평점'};
 const XN={tea:'대만 차, 밀크티',spa:'그랜드뷰 스파 추가'};
 const DMD={1:'12/8',2:'12/9',3:'12/10',4:'12/11'};
 const coStr=(v,n)=>typeof v==='string'?v.slice(0,n):'';
@@ -401,8 +406,8 @@ const coTxt=h=>String(h==null?'':h).replace(/<[^>]*>/g,'').replace(/&lt;/g,'<').
 /* 한자 뒤에 (우리말 발음)을 붙인 글 */
 const yPlain=t=>{t=String(t==null?'':t);let h=null;try{h=yTx(t,false);}catch(e){}return h==null?t:coTxt(h);};
 
-/* 계획 상태: 선택지, 더 하고 싶은 것, 고른 곳(순서가 우선순위), 먼저 넣기, 동생 pick 표시, 하고 싶은 말, 날짜 메모, 못한 일정(ms), 옮긴 시간 줄(mv) */
-const stDef=()=>{const s={};QS.forEach(q=>{s[q]=DEFP[q];});s.x=[];s.f=DEF_SEL.slice();s.fo=[];s.bp=[];s.memo='';s.dn={};s.ms=[];s.mv=[];return s;};
+/* 계획 상태: 선택지, 더 하고 싶은 것, 고른 곳(순서가 우선순위), 먼저 넣기, 동생 pick 표시, 하고 싶은 말, 날짜 메모, 못한 일정(ms), 옮긴 시간 줄(mv), 우리 평점(rt) */
+const stDef=()=>{const s={};QS.forEach(q=>{s[q]=DEFP[q];});s.x=[];s.f=DEF_SEL.slice();s.fo=[];s.bp=[];s.memo='';s.dn={};s.ms=[];s.mv=[];s.rt={};return s;};
 const stClean=(o,base)=>{
  o=o&&typeof o==='object'&&!Array.isArray(o)?o:{};base=base||stDef();const s={};
  QS.forEach(q=>{const v=o[q];s[q]=typeof v==='string'&&OPTV[q].includes(v)?v:base[q];});
@@ -414,9 +419,10 @@ const stClean=(o,base)=>{
  s.dn=dnClean(o.dn!==undefined?o.dn:base.dn);
  s.ms=msClean(o.ms!==undefined?o.ms:base.ms);
  s.mv=mvClean(o.mv!==undefined?o.mv:base.mv).filter(m=>s.ms.some(x=>x.k===m.k&&x.want));
+ s.rt=rtClean(o.rt!==undefined?o.rt:base.rt);
  return s;
 };
-const stKey=s=>JSON.stringify([QS.map(q=>s[q]),s.x.slice().sort(),s.f,s.fo.slice().sort(),s.bp.slice().sort(),s.memo,s.dn,s.ms||[],s.mv||[]]);
+const stKey=s=>JSON.stringify([QS.map(q=>s[q]),s.x.slice().sort(),s.f,s.fo.slice().sort(),s.bp.slice().sort(),s.memo,s.dn,s.ms||[],s.mv||[],rtClean(s.rt)]);
 /* 못한 일정 중 "다른 날 원함"인데 아직 Claude가 안 본 것 */
 const msPend=s=>(s.ms||[]).filter(m=>m.want&&!m.st);
 
@@ -440,6 +446,9 @@ function coDiff(a,b,cut,rp){
  am.forEach((m,k)=>{if(!bm.has(k))L.push(['ms',`${msLbl(m)} 못했어요 풀기`]);});
  const av=new Map((a.mv||[]).map(m=>[m.k,m]));
  (b.mv||[]).forEach(m=>{const o=av.get(m.k);if(!o||o.to!==m.to||o.tm!==m.tm)L.push(['mv',`${m.t||m.k}: ${DMD[m.from]}에 못한 것 → ${DMD[m.to]} ${m.tm}`]);});
+ const at=a.rt||{},bt=b.rt||{};
+ Object.keys(bt).forEach(k=>{if(at[k]!==bt[k])L.push(['rt',`${rtName(k)} ${bt[k]}점`]);});
+ Object.keys(at).forEach(k=>{if(!(k in bt))L.push(['rt',`${rtName(k)} 평점 지움`]);});
  return {L,ra,rb};
 }
 /* 직접 고칠 때 기록에 남길 짧은 말 */
@@ -452,6 +461,9 @@ function coWhy(a,b){
  const ak=new Map((a.ms||[]).map(m=>[m.k,m]));
  (b.ms||[]).forEach(m=>{const o=ak.get(m.k);if(!o)t.push(`못했어요 ${m.t||m.k}${m.want?', 다른 날 원함':''}`);else if(o.want!==m.want&&m.want)t.push(`다른 날 원함 ${m.t||m.k}`);});
  (a.ms||[]).forEach(m=>{if(!(b.ms||[]).some(x=>x.k===m.k))t.push(`못했어요 풀기 ${m.t||m.k}`);});
+ const at=a.rt||{},bt=b.rt||{};
+ Object.keys(bt).filter(k=>at[k]!==bt[k]).slice(0,2).forEach(k=>t.push(`평점 ${rtName(k)} ${bt[k]}점`));
+ Object.keys(at).filter(k=>!(k in bt)).slice(0,1).forEach(k=>t.push(`평점 지움 ${rtName(k)}`));
  if(JSON.stringify(a.dn)!==JSON.stringify(b.dn))t.push('날짜 메모');
  if(a.memo!==b.memo)t.push('하고 싶은 말');
  if(a.x.slice().sort().join()!==b.x.slice().sort().join())t.push('더 하고 싶은 것');
@@ -489,7 +501,7 @@ function coCat(){
  }).join('\n'));
 }
 const coIn=s=>{const o={};QS.forEach(q=>{o[q]=s[q];});o.x=s.x;o.f=s.f;o.fo=s.fo;o.dn=s.dn;return JSON.stringify(o);};
-const coCode=s=>'코드 TPE26|'+QS.map(q=>q+'='+s[q]).join('|')+'|x='+s.x.join(',')+'|f='+s.f.join(',')+'|fo='+s.fo.join(',')+(Object.keys(s.dn).length?'|dn='+encodeURIComponent(JSON.stringify(s.dn)):'')+((s.ms||[]).length?'|ms='+encodeURIComponent(JSON.stringify(s.ms)):'')+((s.mv||[]).length?'|mv='+encodeURIComponent(JSON.stringify(s.mv)):'')+'|v=5';
+const coCode=s=>'코드 TPE26|'+QS.map(q=>q+'='+s[q]).join('|')+'|x='+s.x.join(',')+'|f='+s.f.join(',')+'|fo='+s.fo.join(',')+(Object.keys(s.dn).length?'|dn='+encodeURIComponent(JSON.stringify(s.dn)):'')+((s.ms||[]).length?'|ms='+encodeURIComponent(JSON.stringify(s.ms)):'')+((s.mv||[]).length?'|mv='+encodeURIComponent(JSON.stringify(s.mv)):'')+(Object.keys(s.rt||{}).length?'|rt='+encodeURIComponent(JSON.stringify(s.rt)):'')+'|v=5';
 const coRel=(iso,now)=>{const t=Date.parse(iso);if(!t)return '';const n=now||Date.now(),s=(n-t)/1000;if(s<60)return '방금';if(s<3600)return Math.floor(s/60)+'분 전';if(s<86400)return Math.floor(s/3600)+'시간 전';const d=new Date(t+9*3600000);return `${d.getUTCMonth()+1}월 ${d.getUTCDate()}일 ${String(d.getUTCHours()).padStart(2,'0')}:${String(d.getUTCMinutes()).padStart(2,'0')}`;};
 
 /* 세 갈래 합치기: Claude가 보는 사이에 다른 사람이 계획을 고쳤으면, Claude가 바꾼 것만 최신 계획 위에 얹어요 */
@@ -500,7 +512,7 @@ function coMerge(base,cand,latest){
  r.x=setM(base.x,cand.x,latest.x);
  r.f=setM(base.f,cand.f,latest.f);
  r.fo=setM(base.fo,cand.fo,latest.fo);
- r.bp=latest.bp.slice();r.memo=latest.memo;
+ r.bp=latest.bp.slice();r.memo=latest.memo;r.rt=Object.assign({},latest.rt||{});
  r.dn=Object.assign({},latest.dn);['1','2','3','4'].forEach(d=>{const b=base.dn[d]||'',c=cand.dn[d]||'';if(b!==c){if(c)r.dn[d]=c;else delete r.dn[d];}});
  const cm=new Map((cand.ms||[]).map(m=>[m.k,m])),bm=new Map((base.ms||[]).map(m=>[m.k,m]));
  r.ms=(latest.ms||[]).map(m=>{const c=cm.get(m.k),b=bm.get(m.k);if(c&&b&&m.want&&!m.st&&b.want&&!b.st&&c.st)return Object.assign({},m,{st:c.st,re:c.re});return m;});
@@ -515,9 +527,16 @@ function coMerge(base,cand,latest){
  Claude가 이 페이지와 같은 일정 계산기로 확인해서 계획에 넣고, 바라는 점마다 판정과 이유를 남겨요.
  - 링크 열쇠(x-trip-key)의 sha256이 DB 규칙(private.trip_ok)과 같을 때만 움직여요.
  - 한 번에 하나만 돌도록 cfg.busy_at으로 잠그고(4분 지나면 풀린 것으로 봐요), 하루 30번까지만 돌아요.
- - Claude가 보는 사이에 누가 계획을 고쳤으면 Claude가 바꾼 것만 최신 계획 위에 얹어요(coMerge). */
+ - Claude가 보는 사이에 누가 계획을 고쳤으면 Claude가 바꾼 것만 최신 계획 위에 얹어요(coMerge).
+ - 한 번 정리에 0.2달러(약 270원)를 넘지 않게, 부르기 전마다 최악의 값을 어림해서 넘을 것 같으면 바로 마무리(submit)시켜요. */
 const RP={hash:'abc86095fad5af4c3fde7aa10118f23c13c377a1928b9e9a8debefc49cb57de3',model:'claude-sonnet-5-5',
- rounds:3,cap:30,stale:4*60*1000,maxTok:3500,origins:['https://sch4124a.github.io']};
+ rounds:3,cap:30,stale:4*60*1000,simTok:2000,subTok:2500,origins:['https://sch4124a.github.io'],
+ usd:0.20,
+ /* claude-sonnet-5-5 1백만 토큰당 달러: 입력 2, 캐시 쓰기(5분) 2.5, 캐시 읽기 0.1, 출력 10 (platform.claude.com 가격표, 12/4 확인) */
+ price:{in:2,cw:2.5,cr:0.1,out:10}};
+const rpUsd=u=>u?((u.input_tokens||0)*RP.price.in+(u.cache_creation_input_tokens||0)*RP.price.cw+(u.cache_read_input_tokens||0)*RP.price.cr+(u.output_tokens||0)*RP.price.out)/1e6:0;
+const rpInTok=u=>u?(u.input_tokens||0)+(u.cache_creation_input_tokens||0)+(u.cache_read_input_tokens||0):0;
+const rpR=v=>Math.round(v*1e4)/1e4;
 const kDay=ms=>new Date(ms+9*3600000).toISOString().slice(0,10);
 const tpeTxt=ms=>{const d=new Date(ms+8*3600000);return `${d.getUTCMonth()+1}월 ${d.getUTCDate()}일 ${'일월화수목금토'[d.getUTCDay()]}요일 ${String(d.getUTCHours()).padStart(2,'0')}:${String(d.getUTCMinutes()).padStart(2,'0')}`;};
 const rpErr=e=>String(e&&e.message||e||'오류').slice(0,280);
@@ -683,35 +702,49 @@ const RP_TOOLS=[
   wishes:{type:'array',items:{type:'object',properties:{id:{type:'string',description:'w1 같은 번호'},st:{type:'string',enum:['ok','part','no']},re:{type:'string'}},required:['id','st','re']}},
   missed:{type:'array',items:{type:'object',properties:{k:{type:'string'},st:{type:'string',enum:['ok','part','no']},re:{type:'string'}},required:['k','st','re']}},
   summary:{type:'string'}},required:['wishes','missed','summary']}}];
-async function rpCall(env,body,ms){
+async function rpCall(env,body,ms,worst){
  for(let a=0;a<2;a++){
   const ac=new AbortController(),tmr=setTimeout(()=>ac.abort(),Math.max(5000,ms));
   let r,tx='';
   try{r=await env.fetch('https://api.anthropic.com/v1/messages',{method:'POST',headers:{'x-api-key':env.akey,'anthropic-version':'2023-06-01','content-type':'application/json'},body:JSON.stringify(body),signal:ac.signal});tx=await r.text();}
-  catch(e){clearTimeout(tmr);throw new Error(ac.signal.aborted?'Claude 응답이 늦어 멈췄어요':'Claude에 연결하지 못했어요');}
+  catch(e){clearTimeout(tmr);if(ac.signal.aborted){env.spent+=worst||0;throw new Error('Claude 응답이 늦어 멈췄어요');}throw new Error('Claude에 연결하지 못했어요');}
   clearTimeout(tmr);
   let d=null;try{d=JSON.parse(tx);}catch(e){}
-  if(r.ok&&d){if(d.usage)console.log('usage',JSON.stringify(d.usage));return d;}
+  if(r.ok&&d){env.spent+=rpUsd(d.usage);console.log('usage',JSON.stringify(d.usage),'spent',rpR(env.spent));return d;}
   if((r.status===429||r.status===529||r.status>=500)&&a===0&&ms>30000){await new Promise(z=>setTimeout(z,2500));ms-=2500;continue;}
   const et=d&&d.error&&d.error.type||'';
   throw new Error(r.status===401?'API 키가 맞지 않아요':r.status===400&&/credit|billing/i.test(tx)?'API 크레딧이 부족해요':`Claude API ${r.status} ${et}`.trim());
  }
 }
 async function rpAsk(env,base,wl,cut,rp,now){
- const sys=rpSys(),user=rpUser(base,wl,cut,rp(base,cut),now);
+ const sys=rpSys(),user=rpUser(base,wl,cut,rp(base,cut),now),tj=JSON.stringify(RP_TOOLS);
  const msgs=[{role:'user',content:[{type:'text',text:user,cache_control:{type:'ephemeral'}}]}];
+ /* 토큰 수는 첫 답의 usage로 글자 수 대비 비율을 맞춰서 어림해요. 첫 번째는 넉넉히 글자 1개를 토큰 1개로 봐요 */
+ const chars0=sys.length+user.length+tj.length;
+ let ratio=1,inTok=chars0+600,addChars=0,sysWarm=false;
+ const cost=(tot,mx)=>{const sysT=sysWarm?Math.ceil((sys.length+tj.length)*ratio):0;return (sysT*RP.price.cr+Math.max(0,tot-sysT)*RP.price.cw+mx*RP.price.out)/1e6;};
  for(let i=0;i<=RP.rounds;i++){
   const left=env.deadline()-Date.now();
   if(left<12000)throw new Error('시간이 모자라 멈췄어요');
-  const force=i===RP.rounds||left<55000;
-  const r=await rpCall(env,{model:RP.model,max_tokens:RP.maxTok,system:[{type:'text',text:sys,cache_control:{type:'ephemeral'}}],tools:RP_TOOLS,
-   tool_choice:force?{type:'tool',name:'submit'}:{type:'any'},messages:msgs},Math.min(left-6000,75000));
+  const budget=RP.usd-env.spent;
+  const est=inTok+Math.ceil(addChars*ratio*1.25)+450,nextRes=Math.ceil(user.length*ratio*1.25);
+  const force=i===RP.rounds||left<55000||cost(est,RP.simTok)+cost(est+RP.simTok+nextRes,RP.subTok)>budget;
+  const mx=force?Math.min(RP.subTok,Math.floor((budget-cost(est,0))*1e6/RP.price.out)):RP.simTok;
+  if(mx<700)throw new Error('비용 한도(한 번 0.2달러)에 닿아 멈췄어요');
+  const r=await rpCall(env,{model:RP.model,max_tokens:mx,system:[{type:'text',text:sys,cache_control:{type:'ephemeral'}}],tools:RP_TOOLS,
+   tool_choice:force?{type:'tool',name:'submit'}:{type:'any'},messages:msgs},Math.min(left-6000,75000),cost(est,mx));
+  const u=r.usage||{};
+  if(i===0&&rpInTok(u))ratio=Math.min(3,Math.max(.3,rpInTok(u)/chars0));
+  inTok=rpInTok(u)+(u.output_tokens||0);addChars=0;sysWarm=true;
   const uses=(r.content||[]).filter(b=>b.type==='tool_use');
   const sb=uses.find(u=>u.name==='submit');
   if(sb&&sb.input&&typeof sb.input==='object')return sb.input;
+  if(force)throw new Error('Claude가 마무리하지 못했어요');
   msgs.push({role:'assistant',content:r.content&&r.content.length?r.content:[{type:'text',text:'(빈 답)'}]});
-  if(!uses.length){msgs.push({role:'user',content:'simulate로 확인하거나 submit으로 마무리해 주세요.'});continue;}
-  msgs.push({role:'user',content:uses.map(u=>({type:'tool_result',tool_use_id:u.id,content:u.name==='simulate'?rpSim(base,u.input&&u.input.change,cut,rp):'simulate나 submit만 쓸 수 있어요.'}))});
+  if(!uses.length){const t='simulate로 확인하거나 submit으로 마무리해 주세요.';msgs.push({role:'user',content:t});addChars=t.length;continue;}
+  const res=uses.map(u=>({type:'tool_result',tool_use_id:u.id,content:u.name==='simulate'?rpSim(base,u.input&&u.input.change,cut,rp):'simulate나 submit만 쓸 수 있어요.'}));
+  addChars=res.reduce((a,x)=>a+x.content.length,0);
+  msgs.push({role:'user',content:res});
  }
  throw new Error('Claude가 마무리하지 못했어요');
 }
@@ -728,9 +761,11 @@ async function rpSave(db,base,rev0,cand,why){
  }
  throw new Error('계획이 계속 바뀌어서 저장하지 못했어요');
 }
-async function rpJob(env,db,prow,wl,now){
+async function rpJob(env,db,prow,wl,now,day0){
+ env.spent=0;day0=day0||0;
  const cut=tripNow(now),base=stClean(prow.s,stDef());
  const memo=new Map(),rp=(s,c)=>{const k=stKey(s)+'|'+c;if(!memo.has(k))memo.set(k,runPlan(s,c));return memo.get(k);};
+ const money=()=>({last_cost:rpR(env.spent),day_cost:rpR(day0+env.spent)});
  try{
   const sub=await rpAsk(env,base,wl,cut,rp,now);
   const cand=rpFinal(base,sub,cut,rp);
@@ -738,12 +773,19 @@ async function rpJob(env,db,prow,wl,now){
   const out=await rpSave(db,base,prow.rev,cand,'Claude 정리: '+sum);
   const wv=rpWV(wl,sub);
   await Promise.all(wv.map(v=>db('wishes?id=eq.'+encodeURIComponent(v.id)+'&st=eq.new',{method:'PATCH',body:{st:v.st,re:v.re,rr:out.rev}}).catch(e=>console.error('wish',rpErr(e)))));
-  await rpFree(db,{last_run_at:new Date().toISOString(),last_msg:sum,last_err:''});
-  return {ok:true,rev:out.rev,sub};
+  await rpFree(db,Object.assign({last_run_at:new Date().toISOString(),last_msg:sum,last_err:''},money()));
+  return {ok:true,rev:out.rev,sub,spent:env.spent};
  }catch(e){
   console.error('replan',e&&e.stack||e);
-  await rpFree(db,{last_run_at:new Date().toISOString(),last_err:rpErr(e)}).catch(()=>{});
-  return {ok:false,err:rpErr(e)};
+  const msg=rpErr(e);
+  if(env.spent>0){
+   /* 돈을 쓰고 멈췄으면 같은 글로 저절로 다시 돌지 않게 '못 넣음'으로 답해 둬요. 다시 올리거나 다시 누르면 또 해요 */
+   const re=`정리가 중간에 멈췄어요(${msg}). 다시 올려 주세요.`.slice(0,200);
+   await Promise.all(wl.map(w=>db('wishes?id=eq.'+encodeURIComponent(w.id)+'&st=eq.new',{method:'PATCH',body:{st:'no',re}}).catch(()=>{})));
+   try{const c=JSON.parse(JSON.stringify(base));c.ms=c.ms.map(m=>m.want&&!m.st?Object.assign({},m,{st:'no',re:'정리가 중간에 멈췄어요. 다른 날 원함을 다시 눌러 주세요'}):m);await rpSave(db,base,prow.rev,stClean(c,base),'Claude 정리가 중간에 멈췄어요');}catch(er){console.error('replan mark',rpErr(er));}
+  }
+  await rpFree(db,Object.assign({last_run_at:new Date().toISOString(),last_err:msg},money())).catch(()=>{});
+  return {ok:false,err:msg,spent:env.spent};
  }
 }
 
@@ -765,17 +807,17 @@ async function rpHandle(req,env){
   if(!env.akey){await db('cfg?id=eq.main',{method:'PATCH',body:{last_err:'nokey'}});return rpRes(req,200,{nokey:true});}
   if(env.deadline()-now<70000)return rpRes(req,200,{retry:true});
   const st=new Date(now-RP.stale).toISOString();
-  const lk=await db('cfg?id=eq.main&or='+encodeURIComponent(`(busy_at.is.null,busy_at.lt."${st}")`)+'&select=lock,runs,run_day',{method:'PATCH',body:{busy_at:new Date(now).toISOString()},prefer:'return=representation'});
+  const lk=await db('cfg?id=eq.main&or='+encodeURIComponent(`(busy_at.is.null,busy_at.lt."${st}")`)+'&select=lock,runs,run_day,day_cost',{method:'PATCH',body:{busy_at:new Date(now).toISOString()},prefer:'return=representation'});
   if(!Array.isArray(lk)||!lk.length)return rpRes(req,200,{busy:true});
-  const c=lk[0],day=kDay(now),runs=c.run_day===day?c.runs:0;
+  const c=lk[0],day=kDay(now),runs=c.run_day===day?c.runs:0,day0=c.run_day===day?(+c.day_cost||0):0;
   if(c.lock){await rpFree(db);return rpRes(req,200,{locked:true});}
   if(runs>=RP.cap){await rpFree(db,{last_err:'cap'});return rpRes(req,200,{cap:true});}
   const [pr,wl]=await Promise.all([db('plan?id=eq.main&select=s,rev'),db('wishes?st=eq.new&select=id,t,who,at&order=at.asc&limit=12')]);
   if(!Array.isArray(pr)||!pr.length){await rpFree(db);return rpRes(req,500,{err:'plan'});}
   const ws=(Array.isArray(wl)?wl:[]).map(w=>({id:coStr(w.id,40),t:coStr(w.t,300),who:coStr(w.who,20)})).filter(w=>w.id&&w.t);
   if(!ws.length&&!msPend(stClean(pr[0].s,stDef())).length){await rpFree(db);return rpRes(req,200,{idle:true});}
-  await db('cfg?id=eq.main',{method:'PATCH',body:{runs:runs+1,run_day:day,last_err:''}});
-  env.wait(rpJob(env,db,pr[0],ws,now));
+  await db('cfg?id=eq.main',{method:'PATCH',body:{runs:runs+1,run_day:day,last_err:'',day_cost:rpR(day0)}});
+  env.wait(rpJob(env,db,pr[0],ws,now,day0));
   return rpRes(req,202,{started:true,n:ws.length});
  }catch(e){
   console.error('replan handle',e&&e.stack||e);
