@@ -771,6 +771,10 @@ dialog.sheet::backdrop{background:rgba(0,12,30,.45)}
 .hbhow ol{margin:6px 0 10px;padding-left:20px}
 .hbhow li{margin:5px 0}
 .hbhow .acts{margin-top:6px}
+.kin{display:flex;gap:8px;margin:12px 0 0}
+.kin input{flex:1;min-width:0;font:inherit;font-size:16px;min-height:48px;padding:0 14px;border:1px solid var(--line);border-radius:12px;background:var(--pan2);color:var(--ink)}
+.kin .btn{flex:none}
+#coKmsg:empty{display:none}
 .hbcur{margin:0;font-size:14px;font-weight:700;color:var(--mut)}
 </style>
 </head>
@@ -803,7 +807,7 @@ dialog.sheet::backdrop{background:rgba(0,12,30,.45)}
 <header class="band top"><div class="in">
   <p class="when">12월 8일 화요일부터 11일 금요일까지, 형제 둘이서</p>
   <h1>타이베이, 빨간&nbsp;선 따라 3박&nbsp;4일</h1>
-  <p class="upd">12월 4일 21:17 업데이트. 동생 화면의 시간이 이보다 이르면 새로고침하세요.</p>
+  <p class="upd">12월 4일 21:22 업데이트. 동생 화면의 시간이 이보다 이르면 새로고침하세요.</p>
   <p class="lead">푹 쉬고, 잘 먹고, 처음 가는 타이베이에서 꼭 볼 건 보는 일정이에요. 지난번 계획을 12월 1일 기준 자료로 하나씩 다시 확인했고, 바뀐 곳은 맨 아래 <a href="#changes">바뀐 점</a>에 모아 뒀어요.</p>
   <div class="kpi">
     <div><b id="dday">12월 8일</b><span id="ddl">출발</span></div>
@@ -3900,7 +3904,7 @@ const coWText=()=>yPlain(['[타이베이 바라는 점]'+(CO.who?' '+CO.who:'')]
 function coRenderSt(){
  const el=$('#coSt');if(!el)return;let h='';
  if(CO.st==='nokey'&&CO.view)h='<p><b>일반 버전으로 열었어요.</b> 일정을 보고 평점과 리뷰를 남길 수 있어요. 같이 고치기와 Claude 정리는 열쇠 버전(초록 체크 아이콘)에서 해요. 여기서 고른 것은 이 기기에만 남아요.</p>'+(KOK(store.get('tpe26k'))?'<div class="acts"><a class="btn pri cta" href="edit.html#k='+store.get('tpe26k')+'">이 폰의 열쇠로 열쇠 버전 열기</a></div>':'');
- else if(CO.st==='nokey')h='<p><b>열쇠 버전인데 이 기기에 열쇠가 없어요.</b> 받은 링크 전체(끝에 #k=가 붙은 주소)로 다시 열면 같이 고친 계획이 보이고 바로 고칠 수 있어요. 지금은 이 기기에서만 고를 수 있어요.</p>';
+ else if(CO.st==='nokey'){if($('#coKf'))return;h='<p><b>열쇠 버전인데 이 기기에 열쇠가 없어요.</b> 받은 링크 전체(끝에 #k=가 붙은 주소)를 아래에 붙여 넣으면 같이 고친 계획이 보이고 바로 고칠 수 있어요. 홈 화면 아이콘으로 열었을 때도 여기서 한 번만 넣으면 돼요.</p><form class="kin" id="coKf"><input id="coKi" type="text" inputmode="url" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="받은 링크 붙여넣기" aria-label="받은 열쇠 링크"><button type="submit" class="btn pri">열쇠 넣기</button></form><p class="note" id="coKmsg" aria-live="polite"></p>';}
  else if(CO.st==='badkey')h='<p><b>링크의 열쇠가 맞지 않아요.</b> 같이 가는 사람에게 최신 링크를 다시 받아 열어 주세요.</p><div class="acts"><button type="button" class="btn" data-co="forget">이 기기의 열쇠 지우기</button></div>';
  else if(CO.st==='wait')h='<p>같이 고친 계획을 불러오는 중이에요.</p>';
  else{
@@ -3977,13 +3981,23 @@ async function coAct(a,b){
  if(a==='wdel')return coDelW(b.dataset.w);
  if(a==='wup')return coUpW();
  if(a==='wcopy')return copyText(coWText(),$('#coWmsg'),$('#coWout'));
- if(a==='link')return copyText(SITE_URL+'#k='+CO.key,$('#coLmsg'),null);
+ if(a==='link')return copyText(SITE_URL+'edit.html#k='+CO.key,$('#coLmsg'),null);
  if(a==='forget'){store.set('tpe26k','');CO.key=null;CO.st='nokey';coHook=null;coRender();}
+}
+/* 홈 화면 웹 앱은 사파리와 저장소가 따로라서, 열쇠 없이 열리면 받은 링크를 붙여 넣어 열쇠를 넣어요 */
+function coKeyIn(){
+ const i=$('#coKi'),m=$('#coKmsg');if(!i)return;
+ const v=i.value.trim(),x=v.match(/[#&]k=([A-Za-z0-9_-]{16,64})/),k=x?x[1]:v;
+ if(!KOK(k)){if(m)m.textContent='열쇠를 못 찾았어요. 받은 링크 전체(끝에 #k=가 붙은 주소)를 붙여 넣어 주세요.';return;}
+ store.set('tpe26k',k);
+ try{history.replaceState(null,'','edit.html#k='+k);}catch(e){}
+ location.reload();
 }
 function coBind(){
  const h=e=>{const b=e.target.closest('[data-co]');if(!b)return;coAct(b.dataset.co,b);};
  const sec=$('#team'),bar=$('#coBar');if(sec)sec.addEventListener('click',h);if(bar)bar.addEventListener('click',h);
  const f=$('#coWf');if(f)f.addEventListener('submit',e=>{e.preventDefault();coAddW();});
+ if(sec)sec.addEventListener('submit',e=>{if(e.target.id!=='coKf')return;e.preventDefault();coKeyIn();});
  $$('#coWf [data-who]').forEach(b=>b.addEventListener('click',()=>{CO.who=CO.who===b.dataset.who?'':b.dataset.who;store.set('tpe26who',CO.who);coRenderWho();coRenderW();}));
  const wi=$('#coWho');if(wi)wi.addEventListener('input',()=>{CO.who=wi.value.trim().slice(0,12);store.set('tpe26who',CO.who);coRenderWho();});
  const hd=$('#coHd');if(hd)hd.addEventListener('toggle',()=>{if(hd.open)coLoadH();});
