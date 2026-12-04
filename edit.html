@@ -776,12 +776,44 @@ dialog.sheet::backdrop{background:rgba(0,12,30,.45)}
 .kin .btn{flex:none}
 #coKmsg:empty{display:none}
 .hbcur{margin:0;font-size:14px;font-weight:700;color:var(--mut)}
+
+/* ===== 오른쪽 아래 버튼: 검색(검정 동그라미), 맨 위로 ===== */
+.fabs{position:fixed;right:max(14px,env(safe-area-inset-right));bottom:calc(14px + env(safe-area-inset-bottom));z-index:55;display:flex;flex-direction:column;align-items:center;gap:10px;transition:transform .25s ease,opacity .25s ease}
+.fabs.away{transform:translateY(calc(100% + 40px));opacity:0;pointer-events:none}
+.fabs .fab{position:static;display:grid;place-items:center;width:52px;height:52px;min-height:0;padding:0;border-radius:50%;gap:0}
+.fabs .fab .ii{width:24px;height:24px}
+.fabs .fab.top{background:var(--bg);color:var(--ink);border:1px solid var(--line)}
+.fabs .fab:active{transform:scale(.94)}
+@media (prefers-reduced-motion:reduce){.fabs{transition:none}}
+@media print{.fabs{display:none!important}}
+
+/* ===== 선택지 체크해서 반영하기 ===== */
+.pickgo{display:flex;align-items:center;gap:14px;max-width:1100px;margin:16px 0 0;padding:16px 16px 16px 18px;border-radius:20px;background:var(--bg);border:1px solid var(--line);color:var(--ink);text-decoration:none;transition:background-color .15s ease,transform .12s ease}
+.pickgo:hover{background:var(--pan2)}
+.pickgo:active{transform:scale(.99)}
+.pgi{width:44px;height:44px;border-radius:14px;display:grid;place-items:center;background:var(--bluebg);flex:none}
+.pgi svg{width:24px;height:24px;fill:var(--blue)}
+.pgt{flex:1;min-width:0}
+.pgt b{display:block;font-size:17px;font-weight:700;line-height:1.35}
+.pgt span{display:block;margin-top:3px;font-size:14px;line-height:1.45;color:var(--mut)}
+.pgc{width:22px;height:22px;fill:var(--mut2);flex:none}
+/* ===== AI로 반영하기 (진한 남색) ===== */
+:root{--navy:#1b2a4e}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]){--navy:#30487f}}
+:root[data-theme=dark]{--navy:#30487f}
+.btn.aib{background:var(--navy);border-color:var(--navy);color:#fff;gap:8px}
+.btn.aib:hover{filter:brightness(1.12)}
+.btn.aib:disabled{opacity:.6;cursor:default}
+.btn.aib .aii{width:20px;height:20px;fill:currentColor;flex:none}
+.aipk{margin:12px 0 0;max-width:760px}
+.aipk[hidden]{display:none}
+.aipk a{font-weight:700;white-space:nowrap}
 </style>
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs>
 <symbol id="i-dir" viewBox="0 0 24 24"><path d="M21.71 11.29l-9-9a1 1 0 0 0-1.42 0l-9 9a1 1 0 0 0 0 1.42l9 9a1 1 0 0 0 1.42 0l9-9a1 1 0 0 0 0-1.42zM14 14.5V12h-4v3H8v-4a1 1 0 0 1 1-1h5V7.5l3.5 3.5-3.5 3.5z"/></symbol>
-<symbol id="i-srch" viewBox="0 0 24 24"><path d="M15.5 14h-.79l-.28-.27A6.47 6.47 0 0 0 16 9.5 6.5 6.5 0 1 0 9.5 16c1.61 0 3.09-.59 4.23-1.57l.27.28v.79l5 4.99L20.49 19l-4.99-5zm-6 0C7.01 14 5 11.99 5 9.5S7.01 5 9.5 5 14 7.01 14 9.5 11.99 14 9.5 14z"/></symbol>
+<symbol id="i-up" viewBox="0 0 24 24"><path d="M12 4 5 11l1.41 1.41L11 7.83V20h2V7.83l4.59 4.58L19 11z"/></symbol><symbol id="i-srch" viewBox="0 0 24 24"><path d="M15.5 14h-.79l-.28-.27A6.47 6.47 0 0 0 16 9.5 6.5 6.5 0 1 0 9.5 16c1.61 0 3.09-.59 4.23-1.57l.27.28v.79l5 4.99L20.49 19l-4.99-5zm-6 0C7.01 14 5 11.99 5 9.5S7.01 5 9.5 5 14 7.01 14 9.5 11.99 14 9.5 14z"/></symbol>
 <symbol id="i-ai" viewBox="0 0 24 24"><path d="M19 9l1.25-2.75L23 5l-2.75-1.25L19 1l-1.25 2.75L15 5l2.75 1.25L19 9zm-7.5.5L9 4 6.5 9.5 1 12l5.5 2.5L9 20l2.5-5.5L17 12l-5.5-2.5zM19 15l-1.25 2.75L15 19l2.75 1.25L19 23l1.25-2.75L23 19l-2.75-1.25L19 15z"/></symbol>
 <symbol id="i-home" viewBox="0 0 24 24"><path d="M10 20v-6h4v6h5v-8h3L12 3 2 12h3v8z"/></symbol>
 <symbol id="i-pin" viewBox="0 0 24 24"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5a2.5 2.5 0 1 1 0-5 2.5 2.5 0 0 1 0 5z"/></symbol>
@@ -807,7 +839,7 @@ dialog.sheet::backdrop{background:rgba(0,12,30,.45)}
 <header class="band top"><div class="in">
   <p class="when">12월 8일 화요일부터 11일 금요일까지, 형제 둘이서</p>
   <h1>타이베이, 빨간&nbsp;선 따라 3박&nbsp;4일</h1>
-  <p class="upd">12월 4일 21:22 업데이트. 동생 화면의 시간이 이보다 이르면 새로고침하세요.</p>
+  <p class="upd">12월 5일 0:52 업데이트. 동생 화면의 시간이 이보다 이르면 새로고침하세요.</p>
   <p class="lead">푹 쉬고, 잘 먹고, 처음 가는 타이베이에서 꼭 볼 건 보는 일정이에요. 지난번 계획을 12월 1일 기준 자료로 하나씩 다시 확인했고, 바뀐 곳은 맨 아래 <a href="#changes">바뀐 점</a>에 모아 뒀어요.</p>
   <div class="kpi">
     <div><b id="dday">12월 8일</b><span id="ddl">출발</span></div>
@@ -846,6 +878,7 @@ dialog.sheet::backdrop{background:rgba(0,12,30,.45)}
     <ol class="aisteps"><li><b>1</b>바라는 점 적기</li><li><b>2</b>Claude가 동선 계산</li><li><b>3</b>일정에 반영, 이유 표시</li></ol>
   </div></div>
   <div class="costat needjs" id="coSt" aria-live="polite"><p>같이 고친 계획을 불러오는 중이에요.</p></div>
+  <a class="pickgo needjs" href="#pick"><span class="pgi" aria-hidden="true"><svg viewBox="0 0 24 24"><use href="#s-pick"/></svg></span><span class="pgt"><b>선택지 체크해서 반영하기</b><span>동생이 고르기로 가요. 체크하면 바로 일정에 들어가고, 하고 싶은 말은 AI로 반영하기로 넣어요.</span></span><svg class="pgc" viewBox="0 0 24 24" aria-hidden="true"><path d="M9.4 6 8 7.4l4.6 4.6L8 16.6 9.4 18l6-6z"/></svg></a>
   <div class="cogrid needjs">
     <div class="cobox" id="coWbox"><h3>바라는 점</h3>
       <form id="coWf" onsubmit="return false">
@@ -1365,7 +1398,7 @@ dialog.sheet::backdrop{background:rgba(0,12,30,.45)}
 
 <section class="band" id="pick"><div class="chap"><div class="in"><span class="ci"><svg aria-hidden="true"><use href="#s-pick"/></svg></span><div class="ct"><span class="kk">동생이 고르기</span><h2>동생이 고르는 칸</h2></div></div></div><div class="in">
   <div class="done" id="pickDone"><!--pre:pickDone--><h3>지금까지 반영된 사항</h3><p class="sub">원래 계획 맛집 8곳은 모두 그대로 두고, 동생이 고른 곳과 같이 고친 것을 동선이 꼬이지 않게 넣었어요. 아래에서 더 고를 수 있어요.</p><div class="dgrid"><div class="dg"><h4><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.6l2.8 5.9 6.5.8-4.8 4.5 1.2 6.5L12 17.1l-5.7 3.2 1.2-6.5L2.7 9.3l6.5-.8z"></path></svg>동생 pick <span class="cnt">15곳 중 9곳 넣음</span></h4><ul class="dli"><li><a href="#slot-S0"><b>春水堂<span class="yr"> (춘수이탕)</span> 타이베이역점</b><span>12/8 도착 길에 밀크티 13:10</span></a></li><li><a href="#slot-S1"><b>林華泰茶行<span class="yr"> (린화타이 차항)</span></b><span>12/8 닝샤 가기 전 들를 곳 17:30</span></a></li><li><a href="#slot-N1"><b>豆花莊<span class="yr"> (더우화좡)</span></b><span>12/8 닝샤 야시장 19:30</span></a></li><li><a href="#slot-B2"><b>Ri Xin Xian Zuo</b><span>12/9 아침 08:10</span></a></li><li><a href="#slot-S2"><b>珈品洋酒<span class="yr"> (자핀 양주)</span></b><span>12/9 용캉제 산책 13:30</span></a></li><li><a href="#slot-S2b"><b>우바오춘 베이커리</b><span>12/9 101 다음 들를 곳 16:10</span></a></li><li><a href="#slot-S2b"><b>佳德<span class="yr"> (자더)</span> 펑리수</b><span>12/9 101 다음 들를 곳 16:50</span></a></li><li><a href="#slot-N2"><b>柴進來<span class="yr"> (차이진라이)</span> 계란케이크</b><span>12/9 밤 간식, 기운 남으면 21:45</span></a></li><li><a href="#slot-S3a"><b>台北犁記<span class="yr"> (타이베이 리지)</span> Taipei Leechi</b><span>12/10 체크아웃 전 선물, 간식 09:45</span></a></li></ul><p class="rqh">이번엔 못 넣은 동생 pick</p><ul class="ul"><li><b>隱食家<span class="yr"> (인스자)</span> Inn's+</b> 원래 계획인 金賞軒<span class="yr"> (진상쉬안)</span> 자리라 이번엔 뺐어요.<br><span class="swp needjs">넣으면 12/9 저녁 18:00, 대신 金賞軒<span class="yr"> (진상쉬안)</span> 빠져요</span><br><button type="button" class="sbtn needjs" data-pri="inn">그래도 넣기</button><button type="button" class="sbtn needjs" data-del="inn">빼기</button></li><li><b>老山東牛肉家常麵店<span class="yr"> (라오산둥 뉴러우 자창몐뎬)</span></b> 원래 계획인 지자좡, 딘타이펑 신성점 등 자리라 이번엔 뺐어요.<br><span class="swp needjs">넣으면 12/8 늦은 점심 14:20, 대신 지자좡 빠져요</span><br><button type="button" class="sbtn needjs" data-pri="lsd">그래도 넣기</button><button type="button" class="sbtn needjs" data-del="lsd">빼기</button></li><li><b>써니힐스 민생공원점</b> 펑리수는 101 다음에 들르는 佳德<span class="yr"> (자더)</span>에서 사요. 써니힐스는 민생공원 쪽이라 오가는 데 40분쯤 더 걸려서 뺐어요.<br><span class="swp needjs">넣으면 12/8 오후 간식, 선물 15:50</span><br><button type="button" class="sbtn needjs" data-pri="sh">그래도 넣기</button><button type="button" class="sbtn needjs" data-del="sh">빼기</button></li><li><b>오쿠라 조식</b> 같은 시간대가 이미 찼어요. 먼저 들어간 곳: Ri Xin Xian Zuo, Soft Power.<br><span class="swp needjs">넣으면 12/9 아침 08:00, 대신 Ri Xin Xian Zuo 빠져요</span><br><button type="button" class="sbtn needjs" data-pri="okb">그래도 넣기</button><button type="button" class="sbtn needjs" data-del="okb">빼기</button></li><li><b>滿來溫泉拉麵<span class="yr"> (만라이 원취안 라몐)</span></b> 원래 계획인 쌍월식품사 베이터우점, 雍翠庭<span class="yr"> (융추이팅)</span> 자리라 이번엔 뺐어요.<br><span class="swp needjs">넣으면 12/10 점심 11:40, 대신 쌍월식품사 베이터우점 빠져요</span><br><button type="button" class="sbtn needjs" data-pri="mlr">그래도 넣기</button><button type="button" class="sbtn needjs" data-del="mlr">빼기</button></li><li><b>真川味<span class="yr"> (전촨웨이, </span>진천미)</b> 원래 계획인 딘타이펑 신성점, 金賞軒<span class="yr"> (진상쉬안)</span> 자리라 이번엔 뺐어요.<br><span class="swp needjs">넣으면 12/9 점심 11:15, 대신 딘타이펑 신성점 빠져요</span><br><button type="button" class="sbtn needjs" data-pri="jcw">그래도 넣기</button><button type="button" class="sbtn needjs" data-del="jcw">빼기</button></li></ul><p class="note">그래도 넣기를 누르면 그 시간대의 다른 곳 대신 들어가요.</p></div><div class="dg" id="pickW" hidden=""></div></div><!--/pre:pickDone--></div>
-  <p class="sub">일정 선택지는 여기서 고르고, 식당은 위 맛집 고르기에서 골라요. 누르면 일정과 예산이 바로 다시 계산돼요. 받은 링크로 열었다면 누르는 대로 모두의 계획에 저장돼요. 결과를 따로 보낼 때는 <b>결과 복사</b>를 눌러 카톡에 붙여 넣으면 돼요. 처음 상태는 원래 계획에 동생 pick을 넣은 계획이에요. 금액은 2인 합계예요.</p>
+  <p class="sub">일정 선택지는 여기서 고르고, 식당은 위 맛집 고르기에서 골라요. 누르면 일정과 예산이 바로 다시 계산돼요. 열쇠 버전에서는 누르는 대로 모두의 계획에 저장되고, <b>AI로 반영하기</b>를 누르면 하고 싶은 말까지 Claude가 일정에 넣어요. 결과를 따로 보낼 때는 <b>결과 복사</b>를 눌러 카톡에 붙여 넣으면 돼요. 처음 상태는 원래 계획에 동생 pick을 넣은 계획이에요. 금액은 2인 합계예요.</p>
   <p class="pv2" id="pickFood"><!--pre:pickFood-->식당은 <a href="#food">맛집 고르기</a>에서 골라요. 지금 <b>23</b>곳을 골랐고 <b>17</b>곳이 일정에 들어갔어요.<!--/pre:pickFood--></p>
   <form id="pf" onsubmit="return false">
     <fieldset><legend>12/8 공항에서 호텔</legend>
@@ -1406,7 +1439,8 @@ dialog.sheet::backdrop{background:rgba(0,12,30,.45)}
     </fieldset>
   </form>
   <p class="nojs pv">미리보기에서는 골라도 저장이나 복사가 안 돼요. 마음에 드는 칸과 식당 이름을 카톡으로 보내 주면 돼요.</p>
-  <div class="acts needjs"><button class="btn pri" type="button" id="cpPick">결과 복사</button><button class="btn" type="button" id="rsPick">정리한 계획으로 되돌리기</button><span class="msg" id="pickMsg" aria-live="polite"></span></div>
+  <div class="acts needjs"><button class="btn pri" type="button" id="cpPick">결과 복사</button><button class="btn aib" type="button" id="aiPick"><svg class="aii" viewBox="0 0 24 24" aria-hidden="true"><use href="#s-ai"/></svg>AI로 반영하기</button><button class="btn" type="button" id="rsPick">정리한 계획으로 되돌리기</button><span class="msg" id="pickMsg" aria-live="polite"></span></div>
+  <p class="aist aipk" id="aiPickMsg" aria-live="polite" hidden></p>
   <textarea id="pickOut" readonly hidden aria-label="복사할 선택 결과"></textarea>
   <details class="needjs" style="margin-top:14px"><summary style="min-height:44px;display:flex;align-items:center;cursor:pointer;font-weight:700">동생이 보낸 결과 불러오기</summary>
     <p class="note">카톡으로 받은 글을 통째로 붙여 넣으면, 마지막 줄의 코드를 읽어 똑같이 맞춰요. 고른 식당도 같이 맞춰져요.</p>
@@ -1569,6 +1603,7 @@ Thank you,
   <p class="sub">항공권과 두 호텔 조합은 그대로 두는 게 맞아요. 다만 날짜와 요일을 다시 맞춰 보니 고칠 곳이 몇 군데 나왔어요.</p>
   <div class="four">
     <div class="grp fix"><h3><i></i>고침</h3><ul>
+      <li><b>오른쪽 아래 버튼</b>. 검색은 검정 동그라미 돋보기만 남기고, 그 아래에 맨 위로 가는 화살표를 붙였어요. 위로 올리거나 맨 아래까지 내리면 나와요</li>
       <li><b>입국카드 TWAC는 도착 7일 전부터</b> 쓸 수 있어요. 2026년 7월에 3일 전에서 늘어나서 '12월 5일부터'를 고쳤어요.</li>
       <li><b>3일차 객실탕을 21:45로</b> 미뤘어요. 밥 먹고 1시간 반은 쉬었다가 들어가라는 대만 보건 당국 권고에 맞췄어요.</li>
       <li><b>베이터우 온천박물관은 11월 9일부터 휴관</b> 중이에요. 재개관일 안내가 없어서 리조트 바로 옆 북투문물관, 지열곡, 매정으로 바꿨어요.</li>
@@ -1579,6 +1614,8 @@ Thank you,
       <li>닭 요리가 겹쳐서 둘째 날 저녁을 <b>해산물 빕 구르망</b>으로 바꾸고, 쌍월식품사는 셋째 날 베이터우점 점심으로 옮겼어요.</li>
     </ul></div>
     <div class="grp add"><h3><i></i>더함</h3><ul>
+      <li><b>AI로 반영하기</b>. 동생이 고르기의 결과 복사 옆 남색 버튼이에요. 체크한 선택은 바로 저장되고, 하고 싶은 말은 Claude가 받아 일정에 넣어요. 결과는 버튼 아래에 나오고, 하고 싶은 말이 없으면 Claude를 부르지 않아 비용이 안 들어요. 열쇠 버전에서 돼요</li>
+      <li><b>선택지 체크해서 반영하기</b>. 같이 고치기의 바라는 점 위에 있어요. 누르면 동생이 고르기로 바로 가요</li>
       <li><b>홈 화면 아이콘</b>. 대만 국기 표지의 책 아이콘으로 일반 버전과 열쇠 버전(오른쪽 아래 초록 체크)을 바탕화면에 따로 만들 수 있어요</li>
       <li><b>우리 평점과 리뷰</b>. 일정 줄마다 별 다섯 개와 리뷰를 남기면 서버에 저장돼요. 열쇠 없는 일반 링크로 열어도 쓸 수 있고, 일정 아래 우리 평점과 리뷰에 모여서 부모님께 보낼 글로 한 번에 복사돼요</li>
       <li><b>Claude 비용 한도</b>. 한 번 정리에 0.2달러(약 270원)를 넘지 않게 막았어요. 쓴 금액은 같이 고치기의 Claude 정리 상태에 나와요</li>
@@ -1689,7 +1726,7 @@ Thank you,
  </form>
 </dialog>
 
-<button type="button" class="fab needjs" id="sOpen" aria-label="페이지 안 검색"><svg class="ii" aria-hidden="true"><use href="#i-srch"/></svg><span>검색</span></button>
+<div class="fabs needjs away" id="fabs"><button type="button" class="fab" id="sOpen" aria-label="페이지 안 검색" title="검색"><svg class="ii" aria-hidden="true"><use href="#i-srch"/></svg></button><button type="button" class="fab top" id="toTop" aria-label="맨 위로" title="맨 위로"><svg class="ii" aria-hidden="true"><use href="#i-up"/></svg></button></div>
 <div class="ss" id="sSheet" role="dialog" aria-modal="true" aria-label="페이지 안 검색" hidden><div class="ssh"><label for="sQ" class="vh">검색어</label><input id="sQ" type="search" placeholder="식당, 장소, 준비물, 예약…" autocomplete="off" enterkeyhint="search"><button type="button" id="sClose">닫기</button></div><div class="ssb" id="sRes"></div></div>
 
 <footer class="band"><div class="in"><p>12월 1일에 정리했어요. 영업시간과 가격은 바뀔 수 있으니 출발 전날 구글 지도에서 한 번 더 확인하세요. 선택과 체크 표시는 이 기기 브라우저에만 저장돼요.</p></div></footer>
@@ -3473,8 +3510,12 @@ const closeS=()=>{const SS=$('#sSheet');if(!SS)return;SS.hidden=true;sOpen=false
   const a=e.target.closest('a[href^="#"]');if(a){e.preventDefault();closeS();setTimeout(()=>goTo(a.getAttribute('href').slice(1)),30);}
  });
 })();
-(()=>{const f=$('#sOpen');if(!f)return;let y0=scrollY,tk=0;
- addEventListener('scroll',()=>{if(tk)return;tk=requestAnimationFrame(()=>{tk=0;const y=scrollY,dy=y-y0;if(Math.abs(dy)<6)return;f.classList.toggle('away',y<400||dy>0);y0=y;});},{passive:true});f.classList.toggle('away',scrollY<400);})();
+/* 오른쪽 아래 버튼(검색, 맨 위로): 위로 올릴 때와 맨 아래에서 보여요 */
+(()=>{const f=$('#fabs');if(!f)return;let y0=scrollY,tk=0;
+ const end=()=>innerHeight+scrollY>=document.documentElement.scrollHeight-160;
+ addEventListener('scroll',()=>{if(tk)return;tk=requestAnimationFrame(()=>{tk=0;const y=scrollY,dy=y-y0;if(Math.abs(dy)<6)return;f.classList.toggle('away',y<400||(dy>0&&!end()));y0=y;});},{passive:true});
+ f.classList.toggle('away',scrollY<400);
+ const t=$('#toTop');if(t)t.addEventListener('click',()=>{let rm=false;try{rm=matchMedia('(prefers-reduced-motion: reduce)').matches;}catch(e){}scrollTo({top:0,behavior:rm?'auto':'smooth'});t.blur();});})();
 /* ---------- which part am I in: highlight it in the top menu ---------- */
 (()=>{const nav=$('.nav .scroll');if(!nav)return;
  const links=[...nav.querySelectorAll('a[href^="#"]')].filter(a=>a.id!=='navS'&&a.getAttribute('href').length>1);
@@ -3640,7 +3681,7 @@ const SB_KEY='sb_publishable_phrjyq2HjId1pzSBthByQQ_HxovCSMN';
 const SITE_URL='https://sch4124a.github.io/taiwan-trip-brothers/';
 const CO={st:'wait',key:null,dev:'',plan:null,loaded:false,lock:false,net:false,wishes:[],hist:[],histDirty:true,localW:[],who:'',
  diverged:false,keep:false,pendT:0,pendBase:null,applying:false,writing:false,polling:false,tick:0,pollT:0,
- cfg:null,kickAt:0,kickRes:'',kickT:0};
+ cfg:null,kickAt:0,kickRes:'',kickT:0,pk:{id:'',msg:'',cls:''}};
 /* 일정표의 못했어요 칸은 이 판에서만 보여요 */
 const MSUI=true;
 const msWaitTxt=m=>m.k.startsWith('p:')?(CO.st==='in'?'다른 날 빈자리가 없어요. Claude가 동선을 다시 보고 있어요':'다른 날 빈자리가 없어요'):(CO.st==='in'?'Claude가 다른 날 시간을 찾고 있어요':'받은 링크 전체로 열면 Claude가 다른 날 시간을 찾아 줘요');
@@ -3939,6 +3980,7 @@ function coRenderW(){
  const up=$('#coWup');if(up)up.hidden=!(CO.localW.length&&CO.st==='in');
 }
 function coRenderAI(){
+ coRenderPK();
  const n=$('#coAInote');if(!n)return;
  const p=coAIPend(),lw=CO.localW.filter(w=>w.st==='new').length,c=CO.cfg||{};
  const wait=[p.w?`바라는 점 ${p.w}개`:'',p.m?`다른 날 원함 ${p.m}개`:''].filter(Boolean).join(', ');
@@ -3960,7 +4002,7 @@ function coRenderPW(){
  const L=CO.wishes.filter(w=>w.st==='ok'||w.st==='part').slice(0,5);
  el.hidden=!L.length;
  if(!L.length){el.innerHTML='';return;}
- el.innerHTML=`<h4><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><use href="#s-ai"/></svg>Claude가 반영한 바라는 점 <span class="cnt">${L.length}개</span></h4><ul class="ul">${L.map(w=>`<li><span class="cwst st-${w.st}">${WST[w.st]}</span> <b>${esc(w.t)}</b>${w.re?`<br><span class="cwt">${esc(w.re)}</span>`:''}</li>`).join('')}</ul><p class="note"><a href="#team">같이 고치기에서 전체 보기</a></p>`;
+ el.innerHTML=`<h4><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><use href="#s-ai"/></svg>Claude가 반영한 바라는 점 <span class="cnt">${L.length}개</span></h4><ul class="ul">${L.map(w=>`<li><span class="cwst st-${w.st}">${WST[w.st]}</span> <b>${esc(wShort(w.t))}</b>${w.re?`<br><span class="cwt">${esc(w.re)}</span>`:''}</li>`).join('')}</ul><p class="note"><a href="#team">같이 고치기에서 전체 보기</a></p>`;
 }
 function coRenderH(){
  const ul=$('#coHl'),own=$('#coOwn');if(!ul)return;
@@ -3984,6 +4026,79 @@ async function coAct(a,b){
  if(a==='link')return copyText(SITE_URL+'edit.html#k='+CO.key,$('#coLmsg'),null);
  if(a==='forget'){store.set('tpe26k','');CO.key=null;CO.st='nokey';coHook=null;coRender();}
 }
+/* ---------- 동생이 고르기 'AI로 반영하기' ----------
+ 결과 복사 글에서 하고 싶은 말과 고른 것을 바라는 점 한 개(300자 안)로 올리고 Claude를 불러요.
+ 체크한 선택과 하고 싶은 말은 먼저 모두의 계획에 저장해요. 체크한 선택은 계산기가 바로 일정에 넣으니,
+ Claude는 하고 싶은 말이 있을 때만 불러요. '못 넣은 곳'은 자리가 없어 빠진 식당이라 보내지 않아요(억지로 넣지 않게). */
+const PKT='[동생이 고르기 결과]';
+/* 반영된 사항에는 짧게: '동생이 고르기 결과: 하고 싶은 말' */
+const wShort=t=>{if(!t.startsWith(PKT))return t;const m=t.match(/\n하고 싶은 말: ([^\n]*)/);return '동생이 고르기 결과'+(m?': '+m[1]:'');};
+function pkText(div){
+ const memo=String(MEMO||'').trim();
+ let t=PKT+(div?' 고른 것으로 바꾸고, 하고 싶은 말도 일정에 반영해 주세요.':' 하고 싶은 말을 일정에 반영해 주세요. 체크한 선택은 이미 계획에 들어가 있어요.')+(memo?'\n하고 싶은 말: '+memo:'');
+ t=yPlain(t);
+ const sel=[];
+ $$('#pf fieldset').forEach(fs=>{
+  const lg=fs.querySelector('legend'),ch=[...fs.querySelectorAll('input:checked')].map(i=>{const n=i.closest('label').querySelector('.nm');return n?n.textContent.trim():'';}).filter(Boolean);
+  if(lg&&ch.length)sel.push(yPlain(lg.textContent.replace(/\s*\(여러 개\)\s*$/,'').trim()+' '+ch.join(', ')));
+ });
+ let add='';for(const x of sel){const n=(add?add+' / ':'\n고른 것: ')+x;if((t+n).length>300)break;add=n;}
+ t+=add;
+ return t.length>300?t.slice(0,299)+'…':t;
+}
+const pkSay=(h,cls)=>{CO.pk={id:'',msg:h,cls:cls||''};coRenderPK();};
+async function coPickAI(){
+ const b=$('#aiPick');
+ if(CO.st!=='in'){
+  const k=store.get('tpe26k');
+  if(CO.view)pkSay('AI로 반영하기는 열쇠 버전(초록 체크 아이콘)에서 돼요. '+(KOK(k)?`<a href="edit.html#k=${k}">열쇠 버전 열기</a>`:'열쇠 링크가 없으면 결과 복사로 보내 주세요.'),'no');
+  else if(CO.st==='wait')pkSay('같이 고친 계획을 불러오는 중이에요. 잠시 뒤 다시 눌러 주세요.','no');
+  else if(CO.st==='badkey')pkSay('링크의 열쇠가 맞지 않아 AI로 보낼 수 없어요. 최신 링크를 다시 받아 열어 주세요.','no');
+  else pkSay('이 기기에 열쇠가 없어서 AI로 보낼 수 없어요. 같이 고치기에 받은 링크를 붙여 넣어 주세요. <a href="#team">같이 고치기</a>','no');
+  return;
+ }
+ if(CO.lock){pkSay('계획이 잠겨 있어서 지금은 AI가 일정을 바꿀 수 없어요.','no');return;}
+ if(b)b.disabled=true;
+ try{
+  if(!CO.diverged){
+   clearTimeout(CO.pendT);CO.pendT=0;CO.pendBase=null;
+   for(let i=0;CO.writing&&i<40;i++)await new Promise(r=>setTimeout(r,150));
+   const prev=sharedS(),s=stNow();
+   if(stKey(prev)!==stKey(s)&&!await coWrite(s,coWhy(prev,s),'edit')){pkSay('고른 것을 먼저 저장하지 못했어요. 잠시 뒤 다시 눌러 주세요.','no');return;}
+  }
+  const memo=String(MEMO||'').trim();
+  if(!CO.diverged&&!memo){pkSay('반영됐어요. 체크한 선택은 이미 모두의 계획에 들어가 있어서 Claude는 부르지 않았어요(비용 없음). 하고 싶은 말을 적고 누르면 Claude가 그것까지 일정에 넣어요.');return;}
+  const t=pkText(CO.diverged);
+  const same=CO.wishes.find(w=>w.t===t&&w.st!=='no');
+  if(same){CO.pk={id:same.id,msg:'',cls:''};store.set('tpe26pkw',same.id);if(same.st==='new')coKick('pick');coRenderPK();return;}
+  const r=await SBQ.addW({t,who:CO.who||'',dev:CO.dev});
+  if(!Array.isArray(r)||!r[0]){pkSay('보내지 못했어요. 잠시 뒤 다시 눌러 주세요.','no');return;}
+  CO.pk={id:coStr(r[0].id,40),msg:'',cls:''};store.set('tpe26pkw',CO.pk.id);
+  coOnW([r[0]].concat(CO.wishes));coKick('pick');
+ }catch(e){pkSay(e&&e.code==='network'?'인터넷 연결이 끊겨서 보내지 못했어요. 연결되면 다시 눌러 주세요.':'보내지 못했어요. 잠시 뒤 다시 눌러 주세요.','no');}
+ finally{if(b)b.disabled=false;}
+}
+/* 버튼 아래 한 줄: 보낸 결과가 어떻게 됐는지 */
+function coRenderPK(){
+ const el=$('#aiPickMsg');if(!el)return;
+ const pk=CO.pk||{},w=pk.id?CO.wishes.find(x=>x.id===pk.id):null;
+ let h='',cls=pk.cls||'';
+ if(w&&w.st==='new'){
+  const c=CO.cfg||{};
+  if(CO.lock){cls='no';h='계획이 잠겨 있어서 Claude가 쉬고 있어요.';}
+  else if(c.last_err==='nokey'||CO.kickRes==='nokey'){cls='no';h='보냈지만 Claude 자동 정리가 아직 연결되지 않았어요. 형이 API 키를 넣으면 바로 반영돼요.';}
+  else if(c.last_err==='cap'||CO.kickRes==='cap'){cls='no';h='오늘은 Claude 정리를 30번 해서 내일 반영돼요.';}
+  else if(coBusy()){cls='run';h='Claude가 동생이 고르기 결과를 일정에 넣고 있어요. 1~2분쯤 걸려요.';}
+  else{cls='run';h='Claude에게 보냈어요. 곧 정리를 시작해요.';}
+  h=esc(h)+' <a href="#team">같이 고치기에서 보기</a>';
+ }else if(w&&Date.now()-(Date.parse(w.at)||0)<12*3600*1000){
+  cls=w.st==='no'?'no':'';
+  h=esc((w.st==='ok'?'Claude가 반영했어요.':w.st==='part'?'Claude가 일부 반영했어요.':'Claude가 못 넣었어요.')+(w.re?' '+w.re:''))+' <a href="#plan">일정 보기</a>';
+ }else if(!pk.id)h=pk.msg||'';
+ if(!h){el.hidden=true;el.innerHTML='';return;}
+ el.hidden=false;el.className='aist aipk '+cls;el.innerHTML='<span class="aid" aria-hidden="true"></span><span>'+h+'</span>';
+}
+
 /* 홈 화면 웹 앱은 사파리와 저장소가 따로라서, 열쇠 없이 열리면 받은 링크를 붙여 넣어 열쇠를 넣어요 */
 function coKeyIn(){
  const i=$('#coKi'),m=$('#coKmsg');if(!i)return;
@@ -3998,6 +4113,7 @@ function coBind(){
  const sec=$('#team'),bar=$('#coBar');if(sec)sec.addEventListener('click',h);if(bar)bar.addEventListener('click',h);
  const f=$('#coWf');if(f)f.addEventListener('submit',e=>{e.preventDefault();coAddW();});
  if(sec)sec.addEventListener('submit',e=>{if(e.target.id!=='coKf')return;e.preventDefault();coKeyIn();});
+ const ap=$('#aiPick');if(ap)ap.addEventListener('click',coPickAI);
  $$('#coWf [data-who]').forEach(b=>b.addEventListener('click',()=>{CO.who=CO.who===b.dataset.who?'':b.dataset.who;store.set('tpe26who',CO.who);coRenderWho();coRenderW();}));
  const wi=$('#coWho');if(wi)wi.addEventListener('input',()=>{CO.who=wi.value.trim().slice(0,12);store.set('tpe26who',CO.who);coRenderWho();});
  const hd=$('#coHd');if(hd)hd.addEventListener('toggle',()=>{if(hd.open)coLoadH();});
@@ -4018,9 +4134,13 @@ function coInit(){
  const lw=store.get('tpe26w');
  CO.localW=(Array.isArray(lw)?lw:[]).filter(w=>w&&typeof w.t==='string'&&w.t).slice(0,30).map(w=>({id:coStr(w.id,40)||coId('l'),t:coStr(w.t,300),who:coStr(w.who,20),dev:CO.dev,at:coStr(w.at,40),st:WSTK.includes(w.st)?w.st:'new',re:coStr(w.re,300)}));
  CO.who=coStr(store.get('tpe26who'),12);
+ CO.pk={id:coStr(store.get('tpe26pkw'),40),msg:'',cls:''};
  coBind();coRenderWho();doneHook=coRenderPW;coRenderHome();
  const hb=$('#homeBox');if(hb)hb.addEventListener('click',e=>{const b=e.target.closest('[data-home]');if(!b)return;if(b.dataset.home==='done')homeDone();else homePrep(b.dataset.home);});
- window.addEventListener('hashchange',()=>{const h=location.hash.match(KRE);if(!h||h[1]===CO.key)return;if(!EDITP){location.replace('edit.html#k='+h[1]);return;}store.set('tpe26k',h[1]);location.reload();});
+ window.addEventListener('hashchange',()=>{const h=location.hash.match(KRE);
+  /* 열쇠 버전은 #plan 같은 안쪽 링크로 옮겨 다녀도 주소에 열쇠를 남겨요(홈 화면에 추가할 때 필요) */
+  if(!h){if(EDITP&&CO.key)try{history.replaceState(null,'',location.pathname+'#k='+CO.key);}catch(e){}return;}
+  if(h[1]===CO.key)return;if(!EDITP){location.replace('edit.html#k='+h[1]);return;}store.set('tpe26k',h[1]);location.reload();});
  rvPull();rvLoop();
  if(HOMEQ)homeShow();
  if(!CO.key){CO.st='nokey';coRender();return;}
