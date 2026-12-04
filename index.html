@@ -5,6 +5,11 @@
 <meta name="robots" content="noindex,nofollow">
 <link rel="preconnect" href="https://krqmtrbilaxncmvtrapd.supabase.co">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" type="image/png" sizes="32x32" href="icons/book-tw-32.png" id="icoFav">
+<link rel="icon" type="image/png" sizes="192x192" href="icons/book-tw-192.png" id="ico192">
+<link rel="apple-touch-icon" href="icons/book-tw-180.png" id="icoApple">
+<meta name="apple-mobile-web-app-title" content="대만 여행" id="appTitle">
+<meta name="application-name" content="대만 여행">
 <script>document.documentElement.classList.add('js')</script>
 <title>타이베이 형제 여행</title>
 <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
@@ -742,6 +747,30 @@ dialog.sheet::backdrop{background:rgba(0,12,30,.45)}
 #rvSheet .whob{margin-top:12px}
 #rvSheet .acts .btn{flex:1}
 #rvSheet .note{margin:12px 0 0}
+
+/* ===== 홈 화면 아이콘 ===== */
+.homeb{margin-top:18px;max-width:760px;border-radius:18px;background:var(--pan)}
+.homeb>summary{list-style:none;display:flex;align-items:center;gap:12px;min-height:62px;padding:10px 14px;cursor:pointer}
+.homeb>summary::-webkit-details-marker{display:none}
+.hbi{display:flex;flex:none}
+.hbi img{width:34px;height:34px;border-radius:9px;display:block}
+.hbi img+img{margin-left:-8px;box-shadow:0 0 0 2px var(--pan)}
+.hbt{flex:1;min-width:0;display:flex;flex-direction:column}
+.hbt b{font-size:16px}
+.hbt span{font-size:13.5px;color:var(--mut)}
+.homeb .chev{width:22px;height:22px;fill:var(--mut2);flex:none;transition:transform .15s ease}
+.homeb[open] .chev{transform:rotate(180deg)}
+.hbb{display:grid;gap:10px;padding:0 14px 14px}
+.hbc{display:flex;gap:14px;align-items:flex-start;padding:14px;border-radius:16px;background:var(--bg)}
+.hbc>img{width:64px;height:64px;border-radius:15px;flex:none}
+.hbc h4{font-size:17px;margin:0 0 4px}
+.hbc p{font-size:14.5px;margin:0 0 10px;color:var(--body)}
+.hbc .note{margin:8px 0 0}
+.hbhow{padding:14px 16px;border-radius:16px;background:var(--bg);font-size:15px}
+.hbhow[hidden]{display:none}
+.hbhow ol{margin:6px 0 10px;padding-left:20px}
+.hbhow li{margin:5px 0}
+.hbhow .acts{margin-top:6px}
 </style>
 </head>
 <body>
@@ -773,13 +802,20 @@ dialog.sheet::backdrop{background:rgba(0,12,30,.45)}
 <header class="band top"><div class="in">
   <p class="when">12월 8일 화요일부터 11일 금요일까지, 형제 둘이서</p>
   <h1>타이베이, 빨간&nbsp;선 따라 3박&nbsp;4일</h1>
-  <p class="upd">12월 4일 20:57 업데이트. 동생 화면의 시간이 이보다 이르면 새로고침하세요.</p>
+  <p class="upd">12월 4일 21:09 업데이트. 동생 화면의 시간이 이보다 이르면 새로고침하세요.</p>
   <p class="lead">푹 쉬고, 잘 먹고, 처음 가는 타이베이에서 꼭 볼 건 보는 일정이에요. 지난번 계획을 12월 1일 기준 자료로 하나씩 다시 확인했고, 바뀐 곳은 맨 아래 <a href="#changes">바뀐 점</a>에 모아 뒀어요.</p>
   <div class="kpi">
     <div><b id="dday">12월 8일</b><span id="ddl">출발</span></div>
     <div><b>1,985,637원</b><span>항공, 호텔 결제 끝</span></div>
     <div><b id="kTot"><!--pre:kTot-->약 323만 원<!--/pre:kTot--></b><span>지금 고른 대로 총액</span></div>
   </div>
+  <details class="homeb needjs" id="homeBox"><summary><span class="hbi" aria-hidden="true"><img src="icons/book-tw-180.png" alt="" width="34" height="34"><img src="icons/book-tw-key-180.png" alt="" width="34" height="34"></span><span class="hbt"><b>홈 화면에 아이콘 만들기</b><span>휴대폰 바탕화면에서 바로 열어요</span></span><svg class="chev" aria-hidden="true" viewBox="0 0 24 24"><path d="M7.4 8.6 12 13.2l4.6-4.6L18 10l-6 6-6-6z"/></svg></summary>
+   <div class="hbb">
+    <div class="hbc"><img src="icons/book-tw-180.png" alt="" width="64" height="64"><div><h4>일반 버전</h4><p>일정, 지도, 맛집을 보고 평점과 리뷰를 남겨요. 부모님이나 다른 사람에게 줘도 돼요.</p><button type="button" class="btn" data-home="view">일반 버전으로 준비</button></div></div>
+    <div class="hbc"><img src="icons/book-tw-key-180.png" alt="" width="64" height="64"><div><h4>열쇠 버전 <span class="tag auto">초록 체크</span></h4><p>같이 고치기와 Claude 자동 정리까지 돼요. 주소에 열쇠가 들어 있어서 형제 폰에만 만들어 주세요.</p><button type="button" class="btn pri" data-home="key">열쇠 버전으로 준비</button><p class="note" id="homeNoKey" hidden>열쇠 링크(주소 끝에 #k=가 붙은 것)로 한 번 열면 만들 수 있어요.</p></div></div>
+    <div class="hbhow" id="homeHow" hidden aria-live="polite"></div>
+   </div>
+  </details>
   <p class="nojs pv">파일 미리보기로 열려서 고르기, 복사, 예산 다시 계산은 꺼져 있어요. 일정, 맛집, 길 찾기 링크와 추천안 기준 금액은 그대로 볼 수 있어요.</p>
 </div></header>
 
@@ -1537,6 +1573,7 @@ Thank you,
       <li>닭 요리가 겹쳐서 둘째 날 저녁을 <b>해산물 빕 구르망</b>으로 바꾸고, 쌍월식품사는 셋째 날 베이터우점 점심으로 옮겼어요.</li>
     </ul></div>
     <div class="grp add"><h3><i></i>더함</h3><ul>
+      <li><b>홈 화면 아이콘</b>. 대만 국기 표지의 책 아이콘으로 일반 버전과 열쇠 버전(오른쪽 아래 초록 체크)을 바탕화면에 따로 만들 수 있어요</li>
       <li><b>우리 평점과 리뷰</b>. 일정 줄마다 별 다섯 개와 리뷰를 남기면 서버에 저장돼요. 열쇠 없는 일반 링크로 열어도 쓸 수 있고, 일정 아래 우리 평점과 리뷰에 모여서 부모님께 보낼 글로 한 번에 복사돼요</li>
       <li><b>Claude 비용 한도</b>. 한 번 정리에 0.2달러(약 270원)를 넘지 않게 막았어요. 쓴 금액은 같이 고치기의 Claude 정리 상태에 나와요</li>
       <li><b>못했어요, 다른 날 원함</b>. 일정 줄마다 눌러 둘 수 있어요. 식당은 바로 다른 날 빈자리로 옮기고, 관광지와 활동은 Claude가 동선을 보고 다른 날에 넣어요. 옮긴 줄에는 며칠에 못한 일정인지 초록 표시가 붙어요</li>
@@ -3663,6 +3700,47 @@ function coAICheck(){
  coKick('poll');
 }
 
+/* ---------- 홈 화면 아이콘: 일반 버전(?app=view)과 열쇠 버전(?app=key#k=열쇠) ----------
+ 일반 버전은 이 기기에 열쇠가 있어도 쓰지 않아요. 아이콘과 이름은 지금 버전에 맞춰 바꿔 두고,
+ '준비'를 누르면 주소를 그 버전 주소로 바꿔서 그대로 홈 화면에 추가하면 돼요. */
+const APPM=(()=>{try{const a=new URLSearchParams(location.search).get('app');return a==='view'||a==='key'?a:'';}catch(e){return '';}})();
+const TITLE0=document.title;
+function appIcons(mode){
+ const k=mode==='key'?'-key':'',set=(id,h)=>{const e=document.getElementById(id);if(e)e.setAttribute('href',h);};
+ set('icoFav','icons/book-tw'+k+'-32.png');set('ico192','icons/book-tw'+k+'-192.png');set('icoApple','icons/book-tw'+k+'-180.png');
+ const t=document.getElementById('appTitle');if(t)t.setAttribute('content',mode==='key'?'대만 여행 ✓':'대만 여행');
+}
+const UA=navigator.userAgent||'';
+const homeOS=()=>/KAKAOTALK/i.test(UA)?'kakao':/NAVER\(inapp|Instagram|FBAN|FBAV|Line\//i.test(UA)?'inapp':/iPhone|iPad|iPod/.test(UA)||(/Macintosh/.test(UA)&&navigator.maxTouchPoints>1)?'ios':/SamsungBrowser/.test(UA)?'samsung':/Android/.test(UA)?'android':'other';
+function homePrep(mode){
+ if(mode==='key'&&!CO.key)return;
+ try{history.replaceState(null,'',location.pathname+(mode==='key'?'?app=key#k='+CO.key:'?app=view'));}catch(e){}
+ appIcons(mode);document.title=mode==='key'?'대만 여행 ✓':'대만 여행';
+ const os=homeOS(),nm=mode==='key'?'열쇠 버전':'일반 버전';
+ const ios='<li>아래쪽 <b>공유 버튼</b>(네모에서 화살표가 위로 나온 모양)을 눌러요</li><li><b>홈 화면에 추가</b>를 누르고, 이름을 확인한 뒤 <b>추가</b>를 눌러요</li>';
+ const and='<li>오른쪽 위 <b>⋮</b> 메뉴를 눌러요</li><li><b>홈 화면에 추가</b>를 누르고 <b>추가</b>를 눌러요</li>';
+ const sam='<li>아래쪽 <b>≡</b> 메뉴를 눌러요</li><li><b>현재 페이지 추가</b> → <b>홈 화면</b>을 눌러요</li>';
+ let h=`<p><b>${nm}</b> 아이콘을 만들 준비가 됐어요. 주소와 아이콘을 ${nm}으로 바꿔 뒀어요.</p>`;
+ if(os==='kakao'||os==='inapp')h+=`<ol><li>${os==='kakao'?'카카오톡':'이 앱'} 안에서는 홈 화면에 추가가 안 돼요. 오른쪽 아래(또는 위) <b>⋯</b> 메뉴에서 <b>다른 브라우저로 열기</b>(아이폰은 Safari로 열기)를 눌러요</li><li>열린 화면에서 이 칸의 <b>${nm}으로 준비</b>를 한 번 더 눌러요</li></ol>`;
+ else if(os==='ios')h+=`<ol>${ios}</ol>`;
+ else if(os==='android')h+=`<ol>${and}</ol>`;
+ else if(os==='samsung')h+=`<ol>${sam}</ol>`;
+ else h+=`<p>아이폰 Safari</p><ol>${ios}</ol><p>안드로이드 Chrome</p><ol>${and}</ol>`;
+ if(mode==='key')h+='<p class="note">이 주소에는 열쇠가 들어 있어요. 형제 폰에만 만들어 주세요.</p>';
+ h+='<div class="acts"><button type="button" class="btn" data-home="done">다 만들었어요</button></div>';
+ const el=$('#homeHow');if(el){el.innerHTML=h;el.hidden=false;el.scrollIntoView({behavior:'smooth',block:'nearest'});}
+}
+function homeDone(){
+ try{history.replaceState(null,'',location.pathname+(APPM?'?app='+APPM:''));}catch(e){}
+ appIcons(CO.key&&!CO.view?'key':'view');document.title=TITLE0;
+ const el=$('#homeHow');if(el){el.hidden=true;el.innerHTML='';}
+ coNote('홈 화면 아이콘을 눌러서 열어 보세요.');
+}
+function coRenderHome(){
+ const b=$('#homeBox [data-home="key"]'),n=$('#homeNoKey');
+ if(b)b.disabled=!CO.key;if(n)n.hidden=!!CO.key;
+}
+
 /* ---------- 우리 평점과 리뷰(reviews 표) ----------
  열쇠 없이 일반 링크로 열어도 읽고 써요. 장소 하나에 평점 하나와 리뷰 하나이고, 마지막에 저장한 것이 남아요.
  못 올린 것은 이 기기(tpe26rvq)에 두었다가 다음에 올려요. 30초마다, 화면에 돌아올 때 새로 읽어요. */
@@ -3821,7 +3899,8 @@ const coWText=()=>yPlain(['[타이베이 바라는 점]'+(CO.who?' '+CO.who:'')]
 /* 그리기 */
 function coRenderSt(){
  const el=$('#coSt');if(!el)return;let h='';
- if(CO.st==='nokey')h='<p><b>같이 고치는 열쇠가 없는 주소로 열었어요.</b> 받은 링크 전체(끝에 #k=가 붙은 주소)로 다시 열면 같이 고친 계획이 보이고 바로 고칠 수 있어요. 지금은 이 기기에서만 고를 수 있어요.</p>';
+ if(CO.st==='nokey'&&CO.view)h='<p><b>일반 버전으로 열었어요.</b> 일정을 보고 평점과 리뷰를 남길 수 있어요. 같이 고치기와 Claude 정리는 열쇠 버전(초록 체크 아이콘)에서 해요. 여기서 고른 것은 이 기기에만 남아요.</p>';
+ else if(CO.st==='nokey')h='<p><b>같이 고치는 열쇠가 없는 주소로 열었어요.</b> 받은 링크 전체(끝에 #k=가 붙은 주소)로 다시 열면 같이 고친 계획이 보이고 바로 고칠 수 있어요. 지금은 이 기기에서만 고를 수 있어요.</p>';
  else if(CO.st==='badkey')h='<p><b>링크의 열쇠가 맞지 않아요.</b> 같이 가는 사람에게 최신 링크를 다시 받아 열어 주세요.</p><div class="acts"><button type="button" class="btn" data-co="forget">이 기기의 열쇠 지우기</button></div>';
  else if(CO.st==='wait')h='<p>같이 고친 계획을 불러오는 중이에요.</p>';
  else{
@@ -3835,7 +3914,8 @@ function coRenderSt(){
 }
 function coRenderBar(extra){
  const el=$('#coBar');if(!el)return;let h='';
- if(CO.st==='nokey')h='<span>같이 고친 최신 계획은 받은 링크 전체로 열면 보여요.</span> <a href="#team">같이 고치기</a>';
+ if(CO.st==='nokey'&&CO.view)h='<span>일반 버전이에요. 같이 고친 최신 계획은 열쇠 버전에서 보여요.</span>';
+ else if(CO.st==='nokey')h='<span>같이 고친 최신 계획은 받은 링크 전체로 열면 보여요.</span> <a href="#team">같이 고치기</a>';
  else if(CO.st==='badkey')h='<span>링크의 열쇠가 맞지 않아 같이 고친 계획을 못 불러왔어요.</span> <a href="#team">같이 고치기</a>';
  else if(CO.st==='wait'||!CO.loaded)h='<span>같이 고친 계획을 불러오는 중이에요.</span>';
  else if(CO.diverged)h=`<span><b>내 화면은 같이 고친 계획과 달라요.</b></span><span class="acts"><button type="button" class="sbtn" data-co="pull">같이 고친 계획 보기</button>${coMayWrite()?'<button type="button" class="sbtn" data-co="push">내 화면을 모두의 계획으로</button>':''}</span>`;
@@ -3885,7 +3965,7 @@ function coRenderH(){
  else{const can=coMayWrite();ul.innerHTML=CO.hist.map((h,i)=>`<li><span class="cwt">${esc(coRel(h.at))}</span> <b>${esc(coWhoOf(h))}</b> <span class="csrc">${SRCX[h.src]||'고침'}</span><br>${esc(h.why||'')}${can&&h.prev?`<br><button type="button" class="sbtn" data-co="undo" data-h="${i}">이 변경 전으로 되돌리기</button>`:''}</li>`).join('');}
  if(own)own.innerHTML=coMayWrite()?'<button type="button" class="btn" data-co="reset">처음 계획으로 되돌리기</button>':'';
 }
-function coRender(){coRenderSt();coRenderBar();coRenderW();coRenderAI();coRenderH();coRenderPW();}
+function coRender(){coRenderSt();coRenderBar();coRenderW();coRenderAI();coRenderH();coRenderPW();coRenderHome();}
 const coRenderWho=()=>{$$('#coWf [data-who]').forEach(b=>b.setAttribute('aria-pressed',String(CO.who===b.dataset.who)));const i=$('#coWho');if(i&&!['형','동생'].includes(CO.who)&&i.value.trim()!==CO.who)i.value=CO.who;if(i&&['형','동생'].includes(CO.who))i.value='';};
 
 async function coAct(a,b){
@@ -3912,14 +3992,17 @@ function coBind(){
 }
 function coInit(){
  if(!$('#team'))return;
+ CO.view=APPM==='view';
  const m=location.hash.match(/(?:^#|&)k=([A-Za-z0-9_-]{16,64})/);
- if(m){store.set('tpe26k',m[1]);try{history.replaceState(null,'',location.pathname+location.search);}catch(e){}}
- const k=store.get('tpe26k');CO.key=typeof k==='string'&&/^[A-Za-z0-9_-]{16,64}$/.test(k)?k:null;
+ if(m&&!CO.view){store.set('tpe26k',m[1]);try{history.replaceState(null,'',location.pathname+location.search);}catch(e){}}
+ const k=CO.view?null:store.get('tpe26k');CO.key=typeof k==='string'&&/^[A-Za-z0-9_-]{16,64}$/.test(k)?k:null;
+ appIcons(CO.key?'key':'view');
  let dv=store.get('tpe26dev');if(typeof dv!=='string'||!/^d[a-z0-9]{6,20}$/.test(dv)){dv='d'+Math.random().toString(36).slice(2,12);store.set('tpe26dev',dv);}CO.dev=dv;
  const lw=store.get('tpe26w');
  CO.localW=(Array.isArray(lw)?lw:[]).filter(w=>w&&typeof w.t==='string'&&w.t).slice(0,30).map(w=>({id:coStr(w.id,40)||coId('l'),t:coStr(w.t,300),who:coStr(w.who,20),dev:CO.dev,at:coStr(w.at,40),st:WSTK.includes(w.st)?w.st:'new',re:coStr(w.re,300)}));
  CO.who=coStr(store.get('tpe26who'),12);
- coBind();coRenderWho();doneHook=coRenderPW;
+ coBind();coRenderWho();doneHook=coRenderPW;coRenderHome();
+ const hb=$('#homeBox');if(hb)hb.addEventListener('click',e=>{const b=e.target.closest('[data-home]');if(!b)return;if(b.dataset.home==='done')homeDone();else homePrep(b.dataset.home);});
  window.addEventListener('hashchange',()=>{const h=location.hash.match(/(?:^#|&)k=([A-Za-z0-9_-]{16,64})/);if(h){store.set('tpe26k',h[1]);try{history.replaceState(null,'',location.pathname+location.search);}catch(e){}location.reload();}});
  rvPull();rvLoop();
  if(!CO.key){CO.st='nokey';coRender();return;}

@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
+<defs><clipPath id="cv"><rect x="118" y="86" width="268" height="322" rx="20"/></clipPath></defs>
+<rect width="512" height="512" fill="#e8f3ff"/>
+<g transform="translate(252 262) scale(1.1) translate(-252 -262)">
+<ellipse cx="270" cy="444" rx="150" ry="16" fill="#000c1e" opacity=".10"/>
+<rect x="140" y="100" width="264" height="322" rx="18" fill="#fffaf0" stroke="#e5d9c3" stroke-width="3"/>
+<line x1="389" y1="126" x2="399" y2="126" stroke="#e5d9c3" stroke-width="3" stroke-linecap="round"/><line x1="389" y1="156" x2="399" y2="156" stroke="#e5d9c3" stroke-width="3" stroke-linecap="round"/><line x1="389" y1="186" x2="399" y2="186" stroke="#e5d9c3" stroke-width="3" stroke-linecap="round"/><line x1="389" y1="216" x2="399" y2="216" stroke="#e5d9c3" stroke-width="3" stroke-linecap="round"/><line x1="389" y1="246" x2="399" y2="246" stroke="#e5d9c3" stroke-width="3" stroke-linecap="round"/><line x1="389" y1="276" x2="399" y2="276" stroke="#e5d9c3" stroke-width="3" stroke-linecap="round"/><line x1="389" y1="306" x2="399" y2="306" stroke="#e5d9c3" stroke-width="3" stroke-linecap="round"/><line x1="389" y1="336" x2="399" y2="336" stroke="#e5d9c3" stroke-width="3" stroke-linecap="round"/><line x1="389" y1="366" x2="399" y2="366" stroke="#e5d9c3" stroke-width="3" stroke-linecap="round"/>
+<line x1="178" y1="412" x2="178" y2="418" stroke="#e5d9c3" stroke-width="3" stroke-linecap="round"/><line x1="214" y1="412" x2="214" y2="418" stroke="#e5d9c3" stroke-width="3" stroke-linecap="round"/><line x1="250" y1="412" x2="250" y2="418" stroke="#e5d9c3" stroke-width="3" stroke-linecap="round"/><line x1="286" y1="412" x2="286" y2="418" stroke="#e5d9c3" stroke-width="3" stroke-linecap="round"/><line x1="322" y1="412" x2="322" y2="418" stroke="#e5d9c3" stroke-width="3" stroke-linecap="round"/><line x1="358" y1="412" x2="358" y2="418" stroke="#e5d9c3" stroke-width="3" stroke-linecap="round"/><line x1="394" y1="412" x2="394" y2="418" stroke="#e5d9c3" stroke-width="3" stroke-linecap="round"/>
+<g clip-path="url(#cv)">
+<rect x="118" y="86" width="268" height="322" fill="#fe0000"/>
+<rect x="152" y="86" width="117.0" height="161.0" fill="#000095"/>
+<polygon points="210.50,106.12 218.59,136.31 240.69,114.21 232.60,144.40 262.79,136.31 240.69,158.41 270.88,166.50 240.69,174.59 262.79,196.69 232.60,188.60 240.69,218.79 218.59,196.69 210.50,226.88 202.41,196.69 180.31,218.79 188.40,188.60 158.21,196.69 180.31,174.59 150.12,166.50 180.31,158.41 158.21,136.31 188.40,144.40 180.31,114.21 202.41,136.31" fill="#fff"/>
+<circle cx="210.50" cy="166.50" r="34.21" fill="#000095"/>
+<circle cx="210.50" cy="166.50" r="30.19" fill="#fff"/>
+<rect x="118" y="86" width="34" height="322" fill="#c20000"/>
+<rect x="147" y="86" width="5" height="322" fill="#000" opacity=".16"/>
+<rect x="126" y="86" width="4" height="322" fill="#fff" opacity=".18"/>
+</g>
+</g>
+<circle cx="404" cy="404" r="74" fill="#e8f3ff"/>
+<circle cx="404" cy="404" r="62" fill="#03b26c"/>
+<path d="M377 406 L396 425 L432 385" fill="none" stroke="#fff" stroke-width="15" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>
