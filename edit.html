@@ -836,6 +836,20 @@ dialog.sheet::backdrop{background:rgba(0,12,30,.45)}
 .wxpp{font-size:12px;color:var(--mut);white-space:nowrap}
 .wxsrc{margin-top:10px!important;font-size:12px;color:var(--mut2)}
 .wxsrc a{color:inherit;text-decoration:underline}
+
+/* ===== 별점: 리뷰 쓰기, 못했어요처럼 회색 네모 칸 안에 (높이 38, 모서리 10) ===== */
+:root{--stbox:#c4cad1}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]){--stbox:#5b6573}}
+:root[data-theme=dark]{--stbox:#5b6573}
+.rtw{gap:6px}
+.rtg{height:38px;margin-left:0;padding:0 4px;border-radius:10px;background:var(--pan)}
+.rtg .rts{width:28px;height:38px;border-radius:8px}
+.rtg .rts svg{width:22px;height:22px;fill:var(--stbox)}
+.rtg .rts.on svg,.rtg .rts.on:hover svg{fill:var(--ston)}
+.rtg .rts:hover svg{fill:var(--mut2)}
+.rtg .rts:focus-visible{outline-offset:-2px}
+.rvb{min-height:38px;padding:0 12px;font-size:14px}
+.rtg.big{height:auto;padding:0;background:none}
 </style>
 </head>
 <body>
@@ -867,7 +881,7 @@ dialog.sheet::backdrop{background:rgba(0,12,30,.45)}
 <header class="band top"><div class="in">
   <p class="when">12월 8일 화요일부터 11일 금요일까지, 형제 둘이서</p>
   <h1>타이베이, 빨간&nbsp;선 따라 3박&nbsp;4일</h1>
-  <p class="upd">12월 5일 16:00 업데이트. 동생 화면의 시간이 이보다 이르면 새로고침하세요.</p>
+  <p class="upd">12월 5일 16:18 업데이트. 동생 화면의 시간이 이보다 이르면 새로고침하세요.</p>
   <p class="lead">푹 쉬고, 잘 먹고, 처음 가는 타이베이에서 꼭 볼 건 보는 일정이에요. 지난번 계획을 12월 1일 기준 자료로 하나씩 다시 확인했고, 바뀐 곳은 맨 아래 <a href="#changes">바뀐 점</a>에 모아 뒀어요.</p>
   <div class="kpi">
     <div><b id="dday">12월 8일</b><span id="ddl">출발</span></div>
@@ -1632,6 +1646,7 @@ Thank you,
   <p class="sub">항공권과 두 호텔 조합은 그대로 두는 게 맞아요. 다만 날짜와 요일을 다시 맞춰 보니 고칠 곳이 몇 군데 나왔어요.</p>
   <div class="four">
     <div class="grp fix"><h3><i></i>고침</h3><ul>
+      <li><b>별점 모양</b>. 별 다섯 개를 리뷰 쓰기, 못했어요처럼 회색 네모 칸 안에 넣고 높이를 맞췄어요</li>
       <li><b>Claude 자동 정리</b>. 새 Claude 모델이 받지 않던 요청 방식을 고쳤어요. 이제 바라는 점을 올리면 Claude가 정리해요</li>
       <li><b>오른쪽 아래 버튼</b>. 검색은 검정 동그라미 돋보기만 남기고, 그 아래에 맨 위로 가는 화살표를 붙였어요. 위로 올리거나 맨 아래까지 내리면 나와요</li>
       <li><b>입국카드 TWAC는 도착 7일 전부터</b> 쓸 수 있어요. 2026년 7월에 3일 전에서 늘어나서 '12월 5일부터'를 고쳤어요.</li>
