@@ -1038,6 +1038,19 @@ dialog.trbig::backdrop{background:var(--bg)}
 .tl>li.nowfl{animation:nowfl 2.8s ease}
 @keyframes nowfl{0%,55%{box-shadow:0 0 0 3px var(--blue);border-radius:14px}100%{box-shadow:0 0 0 0 transparent}}
 @media (prefers-reduced-motion:reduce){.tl>li.nowfl{animation:none;outline:3px solid var(--blue);outline-offset:4px;border-radius:14px}}
+
+/* 앱 기능 설명 */
+#guideBox{margin-top:12px}
+#guideBox+#homeBox{margin-top:12px}
+.gdi{display:grid;place-items:center;width:34px;height:34px;border-radius:9px;background:var(--bg)}
+.gdi svg{width:24px;height:24px;fill:var(--blue)}
+.gdb{gap:0}
+.gdb h4{margin:14px 0 6px;font-size:15.5px}
+.gdb h4:first-child{margin-top:2px}
+.gdb h4 a,.gdb li a{color:inherit}
+.gdb ul{margin:0;padding-left:18px}
+.gdb li{margin:5px 0;font-size:14.5px;line-height:1.6;color:var(--body)}
+.gdb li b{color:var(--ink)}
 </style>
 </head>
 <body>
@@ -1070,7 +1083,7 @@ dialog.trbig::backdrop{background:var(--bg)}
 <header class="band top"><div class="in">
   <p class="when">12월 8일 화요일부터 11일 금요일까지, 형제 둘이서</p>
   <h1>타이베이, 빨간&nbsp;선 따라 3박&nbsp;4일</h1>
-  <p class="upd">12월 8일 20:44 업데이트. 동생 화면의 시간이 이보다 이르면 새로고침하세요.</p>
+  <p class="upd">12월 8일 21:13 업데이트. 동생 화면의 시간이 이보다 이르면 새로고침하세요.</p>
   <p class="lead">푹 쉬고, 잘 먹고, 처음 가는 타이베이에서 꼭 볼 건 보는 일정이에요. 지난번 계획을 12월 1일 기준 자료로 하나씩 다시 확인했고, 바뀐 곳은 맨 아래 <a href="#changes">바뀐 점</a>에 모아 뒀어요.</p>
   <div class="kpi">
     <div><b id="dday">12월 8일</b><span id="ddl">출발</span></div>
@@ -1079,6 +1092,41 @@ dialog.trbig::backdrop{background:var(--bg)}
   </div>
   <section class="lwx needjs" id="lwx" aria-label="오늘 여행지 날씨"><div id="wxBody"><p class="wxload">타이베이 날씨를 불러오는 중이에요.</p></div><p class="wxsrc">날씨 자료: <a href="https://open-meteo.com/" target="_blank" rel="noopener">Open-Meteo</a>. 15분마다 새로 받아요</p></section>
   <button type="button" class="trhome needjs" id="trHome"><svg class="ii" aria-hidden="true"><use href="#i-tr"/></svg><span><b>번역기 열기</b><small>글자, 말, 메뉴판 사진을 대만 중국어와 한국어로</small></span><svg class="chv" viewBox="0 0 24 24" aria-hidden="true"><path d="M7.41 8.59 12 13.17l4.59-4.58L18 10l-6 6-6-6z"/></svg></button>
+  <details class="homeb needjs" id="guideBox"><summary><span class="hbi gdi" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M11 18h2v-2h-2v2zm1-16a10 10 0 1 0 0 20 10 10 0 0 0 0-20zm0 18a8 8 0 1 1 0-16 8 8 0 0 1 0 16zm0-14a4 4 0 0 0-4 4h2a2 2 0 1 1 4 0c0 2-3 1.75-3 5h2c0-2.25 3-2.5 3-5a4 4 0 0 0-4-4z"/></svg></span><span class="hbt"><b>앱 기능 설명 보기</b><span>버튼과 칸마다 무엇을 하는지 한눈에</span></span><svg class="chev" aria-hidden="true" viewBox="0 0 24 24"><path d="M7.4 8.6 12 13.2l4.6-4.6L18 10l-6 6-6-6z"/></svg></summary>
+   <div class="hbb gdb">
+    <h4>오른쪽 아래 버튼</h4>
+    <ul><li>위로 조금 스크롤하면 나타나요. 위에서부터 <b>초록 번역기</b>, <b>돋보기 검색</b>(페이지 안에서 식당, 장소, 준비물 찾기), <b>파란 시계 지금 일정</b>(지금 하고 있는 일정 줄로 바로 가기), <b>맨 위로</b>예요.</li></ul>
+    <h4><a href="#plan">일정</a>의 한 줄에서</h4>
+    <ul>
+     <li><b>길찾기</b>는 지금 있는 곳에서 구글 지도 길찾기, <b>돋보기</b>는 구글 검색, <b>반짝이</b>는 Claude에게 묻기예요. 밑줄 친 이동 시간을 누르면 앞 장소에서 오는 길이 나와요.</li>
+     <li>메뉴 한자 옆 괄호는 한글 발음과 뜻이에요. 메뉴판 한자 그대로라 가리키며 주문해도 돼요.</li>
+     <li><b>별과 리뷰 쓰기</b>: 같은 별을 한 번 더 누르면 반 개, 또 누르면 지워져요. 모은 건 같이 고치기의 우리 평점과 리뷰에서 봐요.</li>
+     <li><b>못했어요, 다른 날 원함</b>: 못 간 곳은 못했어요로 표시하고, 다른 날 원함까지 누르면 Claude가 다른 날 빈자리에 넣어 줘요.</li>
+     <li><b>대안 찾기</b>: 붐빌 때 근처 대신 갈 곳(훠궈 포함)이에요. 대신 갔으면 <b>여기 갔어요</b>를 눌러 기록하고 별을 남겨요.</li>
+     <li><b>근처 인스타 명소</b>: 걸어서 10분 안의 사진 명소예요. 들렀으면 <b>들렀어요</b>.</li>
+     <li><b>고른 곳</b> 카드: 저녁 시작, 밤, 마사지처럼 고르는 줄에서 고른 곳의 볼거리, 가는 길, 사진과 리뷰예요.</li>
+    </ul>
+    <h4><a href="#team">같이 고치기</a></h4>
+    <ul>
+     <li><b>바라는 점</b>을 올리면 Claude가 영업시간, 거리, 동선을 따져 1~2분 안에 일정에 넣고 반영, 일부 반영, 못 넣음과 이유를 달아요.</li>
+     <li>한 사람이 고치면 형과 동생 화면이 같이 바뀌어요.</li>
+    </ul>
+    <h4>고르는 곳</h4>
+    <ul>
+     <li><a href="#food">맛집 고르기</a>: <b>먹고 싶어요</b>를 누르면 영업시간과 거리를 따져 빈 시간대에 자동으로 넣어요. 술집 후보도 여기 있어요.</li>
+     <li><a href="#sight">관광지 고르기</a>: 기존, 인스타 명소, 유명, 대안 관광지 폴더예요.</li>
+     <li><a href="#pick">동생이 고르기</a>: 공항 가는 법, 저녁 시작, 마사지 같은 선택지와 12/9 하루 코스를 고르고, 못 넣은 동생 pick을 그래도 넣을 수 있어요.</li>
+    </ul>
+    <h4>번역기</h4>
+    <ul><li>글자나 말로 한국어와 대만 중국어를 옮기고, 메뉴판을 찍으면 줄마다 한자, 한글 발음, 뜻, 값을 적어 줘요. <b>크게 보여주기</b>로 직원에게 화면을 보여 줘요. 자주 쓰는 말은 서버를 거치지 않아 바로 떠요.</li></ul>
+    <h4>그 밖에</h4>
+    <ul>
+     <li><a href="#map">지도</a>: 날짜마다 색이 다르고 번호는 가는 순서예요. 빨간 별은 동생 pick, 검은 집은 숙소, 지하철 노선도도 있어요.</li>
+     <li>날씨는 15분마다 새로 받아요. <a href="#money">예산</a>, <a href="#move">교통</a>, <a href="#warn">주의점</a>, <a href="#pack">짐</a>은 맨 위 메뉴에서 바로 가요.</li>
+     <li><b>열쇠 버전</b>(주소 끝에 #k=)으로 열어야 같이 고치기, Claude 정리, 글자와 사진 번역이 돼요.</li>
+    </ul>
+   </div>
+  </details>
   <details class="homeb needjs" id="homeBox"><summary><span class="hbi" aria-hidden="true"><img src="icons/book-tw-180.png" alt="" width="34" height="34"><img src="icons/book-tw-key-180.png" alt="" width="34" height="34"></span><span class="hbt"><b>홈 화면에 아이콘 만들기</b><span>휴대폰 바탕화면에서 바로 열어요</span></span><svg class="chev" aria-hidden="true" viewBox="0 0 24 24"><path d="M7.4 8.6 12 13.2l4.6-4.6L18 10l-6 6-6-6z"/></svg></summary>
    <div class="hbb">
     <p class="hbcur" id="homeCur"></p>
@@ -1948,6 +1996,7 @@ Thank you,
       <li>닭 요리가 겹쳐서 둘째 날 저녁을 <b>해산물 빕 구르망</b>으로 바꾸고, 쌍월식품사는 셋째 날 베이터우점 점심으로 옮겼어요.</li>
     </ul></div>
     <div class="grp add"><h3><i></i>더함</h3><ul>
+      <li><b>앱 기능 설명 보기</b>. 날씨 아래 번역기 열기 다음 칸을 누르면 버튼과 칸마다 무엇을 하는지 펼쳐서 볼 수 있어요</li>
       <li><b>지금 일정으로</b>. 오른쪽 아래 파란 시계 버튼을 누르면 지금 대만 시간에 하고 있는 일정 줄로 바로 가요</li>
       <li><b>번역기</b>. 맨 위 메뉴의 번역이나 오른쪽 아래 번역 버튼을 누르면 열려요. 한국어와 대만 중국어를 글자나 말로 옮기고, 메뉴판을 찍으면 줄마다 한자, 한글 발음, 뜻, 값을 적어 줘요. 자주 쓰는 말은 누르면 크게 보여 주고 읽어 줘요</li>
       <li><b>선택지 장소 카드</b>. 저녁 시작, 밤, 마사지, 술 한잔에서 고른 곳이 그 줄 아래에 카드로 떠요. 뭐가 있는지, 가는 길, 사진과 리뷰를 보고 별과 리뷰도 거기서 남겨요</li>
