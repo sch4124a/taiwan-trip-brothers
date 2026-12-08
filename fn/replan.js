@@ -372,12 +372,13 @@ const msClean=a=>{const o=[],seen=new Set();(Array.isArray(a)?a:[]).forEach(m=>{
  o.push({k:m.k,d,t:typeof m.t==='string'?m.t.slice(0,60):'',sl:typeof m.sl==='string'?m.sl.slice(0,8):'',tm:typeof m.tm==='string'&&TMV.test(m.tm)?m.tm:'',want:m.want===true,st:['ok','part','no'].includes(m.st)?m.st:'',re:typeof m.re==='string'?m.re.slice(0,200):''});});return o.slice(0,30);};
 const mvClean=a=>{const o=[],seen=new Set();(Array.isArray(a)?a:[]).forEach(m=>{if(!m||typeof m!=='object'||typeof m.k!=='string'||!MSK.test(m.k)||m.k.startsWith('p:')||seen.has(m.k))return;const f=+m.from,t=+m.to;if(!(f>=1&&f<=4&&t>=1&&t<=4)||typeof m.tm!=='string'||!TMV.test(m.tm))return;seen.add(m.k);
  o.push({k:m.k,from:f,to:t,tm:m.tm,t:typeof m.t==='string'?m.t.slice(0,60):'',note:typeof m.note==='string'?m.note.slice(0,80):''});});return o.slice(0,20);};
-/* 우리 평점: 식당과 가게는 p:id, 관광지, 활동, 숙소는 l:장소. 1~5점 */
-const RTK=/^(p|l):[a-z0-9]{1,12}$/;
+/* 우리 평점: 식당과 가게는 p:id, 관광지, 활동, 숙소는 l:장소, 관광지 고르기의 곳(대안)은 g:id. 0.5~5점
+ 대안에 갔으면 그 대안의 평점 칸에 via(원래 줄의 키)와 d(며칠째)를 같이 적어요 */
+const RTK=/^(p|l|g):[a-z0-9]{1,12}$/,ALK=/^(p|l):[a-z0-9]{1,12}$/;
 const rvOK=v=>typeof v==='number'&&v>=0.5&&v<=5&&Math.round(v*2)===v*2;
 const rtClean=o=>{const r={};if(o&&typeof o==='object'&&!Array.isArray(o))Object.keys(o).sort().slice(0,120).forEach(k=>{const v=+o[k];if(RTK.test(k)&&v>=0.5&&v<=5&&Math.round(v*2)===v*2)r[k]=v;});return r;};
 const RTN={okr:'오쿠라 호텔',gv:'그랜드뷰 리조트',tms:'지우펀, 스펀 투어',wharf:'다다오청 부두 일몰',blz:'不老松 발마사지',r33:'Relax 33 마사지',vsp:'村之閣 마사지',jn:'江南 마사지',kvb:'Kavalan Whisky Bar',ssw:'SoShow 칵테일 바',jhl:'金喝咾 熱炒'};
-const rtName=k=>{const id=k.slice(2);if(k[0]==='p')return RM[id]?RM[id].n:id;return RTN[id]||(PL[id]?PL[id].n:id);};
+const rtName=k=>{const id=k.slice(2);if(k[0]==='p')return RM[id]?RM[id].n:id;if(k[0]==='g'){const g=typeof SGM==='object'?SGM[id]:null;if(g)return g.n;}return RTN[id]||(PL[id]?PL[id].n:id);};
 /* 여행 시작(12/8 00:00 타이베이 시간)부터 지난 분. 여행 전이면 음수 */
 const tripNow=ms=>Math.floor(((ms==null?(typeof window!=='undefined'&&window.__tpeNow)||Date.now():ms)-Date.UTC(2026,11,7,16,0))/60000);
 /* 못한 식당에 "다른 날 원함"을 고르면 그날과 이미 지난 칸은 빼고 다시 넣어요 */
