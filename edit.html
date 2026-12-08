@@ -980,12 +980,55 @@ details.more.bars{margin-top:22px}
 .opm .altd{margin-top:2px}
 .opr{display:flex;flex-direction:column;align-items:flex-start;gap:8px;margin-top:10px;padding-top:10px;border-top:1px dashed var(--line)}
 .opr .rvt{margin:0}
+
+/* ===== 번역기 ===== */
+.trtabs,.trdir{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0 12px}
+.trtabs .chip[aria-pressed=true],.trdir .chip[aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:var(--bg)}
+#trIn{display:block;width:100%;min-height:88px;margin-top:4px;padding:10px 12px;border:1px solid var(--line);border-radius:12px;background:var(--bg);color:var(--ink);font:inherit;font-size:17px;line-height:1.45;resize:vertical}
+.tracts{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0 0}
+.trmic[aria-pressed=true]{background:var(--red);border-color:var(--red);color:#fff}
+.trcam{position:relative;overflow:hidden;cursor:pointer;display:inline-flex;align-items:center;justify-content:center}
+.trcam input{position:absolute;inset:0;opacity:0;cursor:pointer;font-size:0}
+.trcam:focus-within{outline:2px solid var(--ink);outline-offset:2px}
+.trr,.trit>li{margin-top:12px;padding:12px;border-radius:14px;background:var(--pan)}
+.trit{list-style:none;margin:0;padding:0}
+.trzh{margin:0;font-size:22px;line-height:1.45;color:var(--ink);word-break:break-word}
+.trzh>span[lang]{font-weight:800}
+.trrd{font-size:15px;font-weight:600;color:var(--jade)}
+.trko{margin:6px 0 0;font-size:15.5px;line-height:1.5;color:var(--body)}
+.trnote{margin:6px 0 0;font-size:14px;color:var(--mut)}
+.tra{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.tra .btn{min-height:40px;padding:0 12px;font-size:14px;background:var(--bg);border:1px solid var(--line)}
+.trpr{margin-left:4px;color:var(--ink)}
+.trsum{margin:12px 0 0;font-size:15px;line-height:1.5}
+.trwarn{margin:8px 0 0;padding:10px 12px;border-radius:12px;background:var(--redbg);color:var(--red);font-weight:700;line-height:1.45}
+.trimg{display:block;max-width:100%;max-height:220px;margin-top:12px;border-radius:12px;object-fit:contain}
+.trm{margin:12px 0 0;font-size:15px;line-height:1.5}
+.trm.warn{padding:10px 12px;border-radius:12px;background:var(--lampbg);color:var(--lampink)}
+.trbusy{display:flex;align-items:center;gap:10px;margin:14px 0 0;color:var(--mut);font-size:15px}
+.trbusy .spin{width:18px;height:18px;border:2px solid var(--line);border-top-color:var(--ink);border-radius:50%;animation:trspin .8s linear infinite}
+@keyframes trspin{to{transform:rotate(360deg)}}
+#trRecent h4{margin:18px 0 8px;font-size:15px}
+.trph{list-style:none;margin:8px 0 0;padding:0;display:grid;gap:8px}
+.trph button{display:block;width:100%;min-height:48px;padding:10px 12px;border:1px solid var(--line);border-radius:12px;background:var(--bg);color:var(--ink);font:inherit;text-align:left;cursor:pointer}
+.trph button b{display:block;font-size:14.5px;margin-bottom:2px}
+.trph button span[lang]{font-size:19px;font-weight:700}
+.trfoot{margin-top:16px}
+.fabs .fab.trf{background:var(--jade);color:#fff}
+dialog.trbig{position:fixed;inset:0;width:100%;height:100%;max-width:none;max-height:none;margin:0;border:0;padding:0;background:var(--bg);color:var(--ink)}
+dialog.trbig::backdrop{background:var(--bg)}
+.tbw{min-height:100%;display:flex;flex-direction:column;justify-content:center;gap:14px;padding:28px 22px calc(28px + env(safe-area-inset-bottom))}
+.tbz{margin:0;font-size:clamp(34px,11vw,72px);line-height:1.3;font-weight:800;word-break:break-word}
+.tbr{margin:0;font-size:20px;font-weight:600;color:var(--jade)}
+.tbk{margin:0;font-size:18px;color:var(--mut)}
+.tba{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+@media (prefers-reduced-motion:reduce){.trbusy .spin{animation:none}}
 </style>
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs>
 <symbol id="i-dir" viewBox="0 0 24 24"><path d="M21.71 11.29l-9-9a1 1 0 0 0-1.42 0l-9 9a1 1 0 0 0 0 1.42l9 9a1 1 0 0 0 1.42 0l9-9a1 1 0 0 0 0-1.42zM14 14.5V12h-4v3H8v-4a1 1 0 0 1 1-1h5V7.5l3.5 3.5-3.5 3.5z"/></symbol>
-<symbol id="i-up" viewBox="0 0 24 24"><path d="M12 4 5 11l1.41 1.41L11 7.83V20h2V7.83l4.59 4.58L19 11z"/></symbol><symbol id="i-wsun" viewBox="0 0 24 24"><path d="M6.76 4.84l-1.8-1.79-1.41 1.41 1.79 1.79 1.42-1.41zM4 10.5H1v2h3v-2zm9-9.95h-2V3.5h2V.55zm7.45 3.91l-1.41-1.41-1.79 1.79 1.41 1.41 1.79-1.79zm-3.21 13.7l1.79 1.8 1.41-1.41-1.8-1.79-1.4 1.4zM20 10.5v2h3v-2h-3zm-8-5c-3.31 0-6 2.69-6 6s2.69 6 6 6 6-2.69 6-6-2.69-6-6-6zm-1 16.95h2V19.5h-2v2.95zm-7.45-3.91l1.41 1.41 1.79-1.8-1.41-1.41-1.79 1.8z"/></symbol><symbol id="i-wmoon" viewBox="0 0 24 24"><path d="M12 3c-4.97 0-9 4.03-9 9s4.03 9 9 9 9-4.03 9-9c0-.46-.04-.92-.1-1.36-.98 1.37-2.58 2.26-4.4 2.26-2.98 0-5.4-2.42-5.4-5.4 0-1.81.89-3.42 2.26-4.4-.44-.06-.9-.1-1.36-.1z"/></symbol><symbol id="i-wcld" viewBox="0 0 24 24"><path d="M19.35 10.04C18.67 6.59 15.64 4 12 4 9.11 4 6.6 5.64 5.35 8.04 2.34 8.36 0 10.91 0 14c0 3.31 2.69 6 6 6h13c2.76 0 5-2.24 5-5 0-2.64-2.05-4.78-4.65-4.96z"/></symbol><symbol id="i-wcs" viewBox="0 0 24 24"><path d="M19.35 10.04C18.67 6.59 15.64 4 12 4 9.11 4 6.6 5.64 5.35 8.04 2.34 8.36 0 10.91 0 14c0 3.31 2.69 6 6 6h13c2.76 0 5-2.24 5-5 0-2.64-2.05-4.78-4.65-4.96zM19 18H6c-2.21 0-4-1.79-4-4s1.79-4 4-4 4 1.79 4 4h2c0-2.76-1.86-5.08-4.4-5.78C8.61 6.88 10.2 6 12 6c3.03 0 5.5 2.47 5.5 5.5v.5H19c1.65 0 3 1.35 3 3s-1.35 3-3 3z"/></symbol><symbol id="i-wrain" viewBox="0 0 24 24"><path transform="translate(2 0) scale(.84)" d="M19.35 10.04C18.67 6.59 15.64 4 12 4 9.11 4 6.6 5.64 5.35 8.04 2.34 8.36 0 10.91 0 14c0 3.31 2.69 6 6 6h13c2.76 0 5-2.24 5-5 0-2.64-2.05-4.78-4.65-4.96z"/><path d="M8 18.2l1.5.5-1 3-1.5-.5zM12 18.2l1.5.5-1 3-1.5-.5zM16 18.2l1.5.5-1 3-1.5-.5z"/></symbol><symbol id="i-wthu" viewBox="0 0 24 24"><path transform="translate(2 0) scale(.84)" d="M19.35 10.04C18.67 6.59 15.64 4 12 4 9.11 4 6.6 5.64 5.35 8.04 2.34 8.36 0 10.91 0 14c0 3.31 2.69 6 6 6h13c2.76 0 5-2.24 5-5 0-2.64-2.05-4.78-4.65-4.96z"/><path d="M12.6 17.4 10 21.2h2l-.8 2.8 3.4-4.3h-2.1l1-2.3z"/></symbol><symbol id="i-wfog" viewBox="0 0 24 24"><path d="M3 8h18v2H3zM5 12h14v2H5zM3 16h18v2H3z"/></symbol><symbol id="i-wfit" viewBox="0 0 24 24"><path d="M8.2 3 3 5.5l1.9 4.1 2.1-.9V21h10V8.7l2.1.9L21 5.5 15.8 3c-.5 1.6-2 2.7-3.8 2.7S8.7 4.6 8.2 3z"/></symbol><symbol id="i-srch" viewBox="0 0 24 24"><path d="M15.5 14h-.79l-.28-.27A6.47 6.47 0 0 0 16 9.5 6.5 6.5 0 1 0 9.5 16c1.61 0 3.09-.59 4.23-1.57l.27.28v.79l5 4.99L20.49 19l-4.99-5zm-6 0C7.01 14 5 11.99 5 9.5S7.01 5 9.5 5 14 7.01 14 9.5 11.99 14 9.5 14z"/></symbol>
+<symbol id="i-up" viewBox="0 0 24 24"><path d="M12 4 5 11l1.41 1.41L11 7.83V20h2V7.83l4.59 4.58L19 11z"/></symbol><symbol id="i-wsun" viewBox="0 0 24 24"><path d="M6.76 4.84l-1.8-1.79-1.41 1.41 1.79 1.79 1.42-1.41zM4 10.5H1v2h3v-2zm9-9.95h-2V3.5h2V.55zm7.45 3.91l-1.41-1.41-1.79 1.79 1.41 1.41 1.79-1.79zm-3.21 13.7l1.79 1.8 1.41-1.41-1.8-1.79-1.4 1.4zM20 10.5v2h3v-2h-3zm-8-5c-3.31 0-6 2.69-6 6s2.69 6 6 6 6-2.69 6-6-2.69-6-6-6zm-1 16.95h2V19.5h-2v2.95zm-7.45-3.91l1.41 1.41 1.79-1.8-1.41-1.41-1.79 1.8z"/></symbol><symbol id="i-wmoon" viewBox="0 0 24 24"><path d="M12 3c-4.97 0-9 4.03-9 9s4.03 9 9 9 9-4.03 9-9c0-.46-.04-.92-.1-1.36-.98 1.37-2.58 2.26-4.4 2.26-2.98 0-5.4-2.42-5.4-5.4 0-1.81.89-3.42 2.26-4.4-.44-.06-.9-.1-1.36-.1z"/></symbol><symbol id="i-wcld" viewBox="0 0 24 24"><path d="M19.35 10.04C18.67 6.59 15.64 4 12 4 9.11 4 6.6 5.64 5.35 8.04 2.34 8.36 0 10.91 0 14c0 3.31 2.69 6 6 6h13c2.76 0 5-2.24 5-5 0-2.64-2.05-4.78-4.65-4.96z"/></symbol><symbol id="i-wcs" viewBox="0 0 24 24"><path d="M19.35 10.04C18.67 6.59 15.64 4 12 4 9.11 4 6.6 5.64 5.35 8.04 2.34 8.36 0 10.91 0 14c0 3.31 2.69 6 6 6h13c2.76 0 5-2.24 5-5 0-2.64-2.05-4.78-4.65-4.96zM19 18H6c-2.21 0-4-1.79-4-4s1.79-4 4-4 4 1.79 4 4h2c0-2.76-1.86-5.08-4.4-5.78C8.61 6.88 10.2 6 12 6c3.03 0 5.5 2.47 5.5 5.5v.5H19c1.65 0 3 1.35 3 3s-1.35 3-3 3z"/></symbol><symbol id="i-wrain" viewBox="0 0 24 24"><path transform="translate(2 0) scale(.84)" d="M19.35 10.04C18.67 6.59 15.64 4 12 4 9.11 4 6.6 5.64 5.35 8.04 2.34 8.36 0 10.91 0 14c0 3.31 2.69 6 6 6h13c2.76 0 5-2.24 5-5 0-2.64-2.05-4.78-4.65-4.96z"/><path d="M8 18.2l1.5.5-1 3-1.5-.5zM12 18.2l1.5.5-1 3-1.5-.5zM16 18.2l1.5.5-1 3-1.5-.5z"/></symbol><symbol id="i-wthu" viewBox="0 0 24 24"><path transform="translate(2 0) scale(.84)" d="M19.35 10.04C18.67 6.59 15.64 4 12 4 9.11 4 6.6 5.64 5.35 8.04 2.34 8.36 0 10.91 0 14c0 3.31 2.69 6 6 6h13c2.76 0 5-2.24 5-5 0-2.64-2.05-4.78-4.65-4.96z"/><path d="M12.6 17.4 10 21.2h2l-.8 2.8 3.4-4.3h-2.1l1-2.3z"/></symbol><symbol id="i-wfog" viewBox="0 0 24 24"><path d="M3 8h18v2H3zM5 12h14v2H5zM3 16h18v2H3z"/></symbol><symbol id="i-wfit" viewBox="0 0 24 24"><path d="M8.2 3 3 5.5l1.9 4.1 2.1-.9V21h10V8.7l2.1.9L21 5.5 15.8 3c-.5 1.6-2 2.7-3.8 2.7S8.7 4.6 8.2 3z"/></symbol><symbol id="i-tr" viewBox="0 0 24 24"><path d="m12.9 15.1-2.6-2.5.1-.1A17.5 17.5 0 0 0 14.1 6H17V4h-7V2H8v2H1v2h11.2c-.7 1.9-1.8 3.8-3.2 5.4-.9-1-1.7-2.2-2.3-3.4h-2c.7 1.6 1.7 3.2 3 4.6l-5.1 5L4 19l5-5 3.1 3.1.8-2zM18.5 10h-2L12 22h2l1.1-3h4.8l1.1 3h2l-4.5-12zm-2.6 7 1.6-4.3 1.6 4.3h-3.2z"/></symbol><symbol id="i-srch" viewBox="0 0 24 24"><path d="M15.5 14h-.79l-.28-.27A6.47 6.47 0 0 0 16 9.5 6.5 6.5 0 1 0 9.5 16c1.61 0 3.09-.59 4.23-1.57l.27.28v.79l5 4.99L20.49 19l-4.99-5zm-6 0C7.01 14 5 11.99 5 9.5S7.01 5 9.5 5 14 7.01 14 9.5 11.99 14 9.5 14z"/></symbol>
 <symbol id="i-ai" viewBox="0 0 24 24"><path d="M19 9l1.25-2.75L23 5l-2.75-1.25L19 1l-1.25 2.75L15 5l2.75 1.25L19 9zm-7.5.5L9 4 6.5 9.5 1 12l5.5 2.5L9 20l2.5-5.5L17 12l-5.5-2.5zM19 15l-1.25 2.75L15 19l2.75 1.25L19 23l1.25-2.75L23 19l-2.75-1.25L19 15z"/></symbol>
 <symbol id="i-home" viewBox="0 0 24 24"><path d="M10 20v-6h4v6h5v-8h3L12 3 2 12h3v8z"/></symbol>
 <symbol id="i-pin" viewBox="0 0 24 24"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5a2.5 2.5 0 1 1 0-5 2.5 2.5 0 0 1 0 5z"/></symbol>
@@ -1006,13 +1049,13 @@ details.more.bars{margin-top:22px}
 </defs></svg>
 
 <nav class="nav" aria-label="섹션"><div class="scroll">
-  <a href="#search" class="needjs nvs" id="navS"><svg class="ii" aria-hidden="true"><use href="#i-srch"/></svg>검색</a><a href="#plan"><svg class="ii" aria-hidden="true"><use href="#s-plan"/></svg>일정</a><a href="#team"><svg class="ii" aria-hidden="true"><use href="#s-team"/></svg>같이 고치기</a><a href="#map"><svg class="ii" aria-hidden="true"><use href="#s-map"/></svg>지도</a><a href="#food"><svg class="ii" aria-hidden="true"><use href="#s-food"/></svg>맛집 고르기</a><a href="#sight"><svg class="ii" aria-hidden="true"><use href="#s-sight"/></svg>관광지 고르기</a><a href="#pick"><svg class="ii" aria-hidden="true"><use href="#s-pick"/></svg>동생이 고르기</a><a href="#money"><svg class="ii" aria-hidden="true"><use href="#s-money"/></svg>예산</a><a href="#stay"><svg class="ii" aria-hidden="true"><use href="#s-stay"/></svg>숙소·마사지</a><a href="#move"><svg class="ii" aria-hidden="true"><use href="#s-move"/></svg>교통</a><a href="#warn"><svg class="ii" aria-hidden="true"><use href="#s-warn"/></svg>주의점</a><a href="#book"><svg class="ii" aria-hidden="true"><use href="#s-book"/></svg>예약·준비</a><a href="#pack"><svg class="ii" aria-hidden="true"><use href="#s-pack"/></svg>짐·날씨</a><a href="#changes"><svg class="ii" aria-hidden="true"><use href="#s-chg"/></svg>바뀐 점</a><a href="#verify"><svg class="ii" aria-hidden="true"><use href="#s-ver"/></svg>검증 15</a><a href="#src"><svg class="ii" aria-hidden="true"><use href="#s-src"/></svg>출처</a>
+  <a href="#search" class="needjs nvs" id="navS"><svg class="ii" aria-hidden="true"><use href="#i-srch"/></svg>검색</a><a href="#tr" class="needjs nvs" id="navTr"><svg class="ii" aria-hidden="true"><use href="#i-tr"/></svg>번역</a><a href="#plan"><svg class="ii" aria-hidden="true"><use href="#s-plan"/></svg>일정</a><a href="#team"><svg class="ii" aria-hidden="true"><use href="#s-team"/></svg>같이 고치기</a><a href="#map"><svg class="ii" aria-hidden="true"><use href="#s-map"/></svg>지도</a><a href="#food"><svg class="ii" aria-hidden="true"><use href="#s-food"/></svg>맛집 고르기</a><a href="#sight"><svg class="ii" aria-hidden="true"><use href="#s-sight"/></svg>관광지 고르기</a><a href="#pick"><svg class="ii" aria-hidden="true"><use href="#s-pick"/></svg>동생이 고르기</a><a href="#money"><svg class="ii" aria-hidden="true"><use href="#s-money"/></svg>예산</a><a href="#stay"><svg class="ii" aria-hidden="true"><use href="#s-stay"/></svg>숙소·마사지</a><a href="#move"><svg class="ii" aria-hidden="true"><use href="#s-move"/></svg>교통</a><a href="#warn"><svg class="ii" aria-hidden="true"><use href="#s-warn"/></svg>주의점</a><a href="#book"><svg class="ii" aria-hidden="true"><use href="#s-book"/></svg>예약·준비</a><a href="#pack"><svg class="ii" aria-hidden="true"><use href="#s-pack"/></svg>짐·날씨</a><a href="#changes"><svg class="ii" aria-hidden="true"><use href="#s-chg"/></svg>바뀐 점</a><a href="#verify"><svg class="ii" aria-hidden="true"><use href="#s-ver"/></svg>검증 15</a><a href="#src"><svg class="ii" aria-hidden="true"><use href="#s-src"/></svg>출처</a>
 </div></nav>
 
 <header class="band top"><div class="in">
   <p class="when">12월 8일 화요일부터 11일 금요일까지, 형제 둘이서</p>
   <h1>타이베이, 빨간&nbsp;선 따라 3박&nbsp;4일</h1>
-  <p class="upd">12월 8일 18:53 업데이트. 동생 화면의 시간이 이보다 이르면 새로고침하세요.</p>
+  <p class="upd">12월 8일 19:09 업데이트. 동생 화면의 시간이 이보다 이르면 새로고침하세요.</p>
   <p class="lead">푹 쉬고, 잘 먹고, 처음 가는 타이베이에서 꼭 볼 건 보는 일정이에요. 지난번 계획을 12월 1일 기준 자료로 하나씩 다시 확인했고, 바뀐 곳은 맨 아래 <a href="#changes">바뀐 점</a>에 모아 뒀어요.</p>
   <div class="kpi">
     <div><b id="dday">12월 8일</b><span id="ddl">출발</span></div>
@@ -1889,6 +1932,7 @@ Thank you,
       <li>닭 요리가 겹쳐서 둘째 날 저녁을 <b>해산물 빕 구르망</b>으로 바꾸고, 쌍월식품사는 셋째 날 베이터우점 점심으로 옮겼어요.</li>
     </ul></div>
     <div class="grp add"><h3><i></i>더함</h3><ul>
+      <li><b>번역기</b>. 맨 위 메뉴의 번역이나 오른쪽 아래 번역 버튼을 누르면 열려요. 한국어와 대만 중국어를 글자나 말로 옮기고, 메뉴판을 찍으면 줄마다 한자, 한글 발음, 뜻, 값을 적어 줘요. 자주 쓰는 말은 누르면 크게 보여 주고 읽어 줘요</li>
       <li><b>선택지 장소 카드</b>. 저녁 시작, 밤, 마사지, 술 한잔에서 고른 곳이 그 줄 아래에 카드로 떠요. 뭐가 있는지, 가는 길, 사진과 리뷰를 보고 별과 리뷰도 거기서 남겨요</li>
       <li><b>동생 pick, 甜滿<span class="yr"> (톈만)</span> L'Atelier Lotus</b>. 용캉제 골목의 누가 크래커 가게예요. 12/9 용캉제 산책 칸에 넣었어요. 현금만 받아요</li>
       <li><b>인스타 명소</b>. 관광지 고르기에 인스타 명소 폴더를 새로 만들어 무지개 횡단보도, 룽진스광, 신베이터우 옛 역사, 크리스마스 트리 같은 사진 명소 12곳을 넣었어요. 일정 줄에서 걸어서 10분 안이면 그 줄에 근처 인스타 명소로 뜨고, 들렀어요를 누르면 별과 리뷰도 남겨요</li>
@@ -2005,6 +2049,37 @@ Thank you,
 </div></section>
 </main>
 <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+<dialog class="sheet needjs" id="trSheet" aria-labelledby="trTitle">
+ <div class="shh"><span class="shk">한국어와 대만 중국어</span><button type="button" class="shx" data-trx="1" aria-label="닫기"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18.3 5.7 13.4 10.6 12 12l1.4 1.4 4.9 4.9-1.4 1.4-4.9-4.9-4.9 4.9-1.4-1.4 4.9-4.9-4.9-4.9 1.4-1.4 4.9 4.9 4.9-4.9z"/></svg></button></div>
+ <h3 id="trTitle">번역기</h3>
+ <div class="trtabs" role="group" aria-label="번역 종류"><button type="button" class="chip" data-trtab="t" aria-pressed="true">글자, 음성</button><button type="button" class="chip" data-trtab="p" aria-pressed="false">메뉴판 사진</button><button type="button" class="chip" data-trtab="f" aria-pressed="false">자주 쓰는 말</button></div>
+ <section id="trT">
+  <p class="trnokey note" hidden>글자와 사진 번역은 열쇠 링크로 연 화면에서만 돼요. 자주 쓰는 말은 언제든 써요.</p>
+  <div class="trdir" role="group" aria-label="번역 방향"><button type="button" class="chip" data-trdir="auto" aria-pressed="true">자동</button><button type="button" class="chip" data-trdir="ko2zh" aria-pressed="false">한국어 → 중국어</button><button type="button" class="chip" data-trdir="zh2ko" aria-pressed="false">중국어 → 한국어</button></div>
+  <label for="trIn" class="rvl">옮길 말</label>
+  <textarea id="trIn" maxlength="500" placeholder="예: 고수 빼고 두 개 포장해 주세요"></textarea>
+  <div class="tracts"><button type="button" class="btn pri" id="trGo">번역</button><button type="button" class="btn trmic" data-trmic="ko-KR" aria-pressed="false"><span>한국어로 말하기</span></button><button type="button" class="btn trmic" data-trmic="zh-TW" aria-pressed="false"><span>중국어 듣기</span></button></div>
+  <p class="note" id="trMicNote" hidden>이 브라우저에선 말하기 버튼을 못 써요. 키보드의 마이크를 눌러 말해도 돼요.</p>
+  <div id="trOut" class="trout" aria-live="polite"></div>
+  <div id="trRecent"></div>
+ </section>
+ <section id="trP" hidden>
+  <p class="trnokey note" hidden>사진 번역은 열쇠 링크로 연 화면에서만 돼요.</p>
+  <div class="tracts"><label class="btn pri trcam"><input type="file" accept="image/*" capture="environment" id="trCam">사진 찍기</label><label class="btn trcam"><input type="file" accept="image/*" id="trPick">앨범에서 고르기</label></div>
+  <p class="note">메뉴판이나 안내판을 찍으면 줄마다 한자, 한글 발음, 뜻, 값을 적어 줘요. 고수가 들어갈 수 있는 메뉴도 알려 줘요. 글자가 크게 나오게 가까이서 찍어요.</p>
+  <div id="trPOut" class="trout" aria-live="polite"></div>
+ </section>
+ <section id="trF" hidden>
+  <p class="note">누르면 크게 보여 주고 중국어로 읽어 줘요. 직원에게 화면을 보여 주면 돼요.</p>
+  <ul class="trph" id="trPh"></ul>
+ </section>
+ <p class="note trfoot">글자와 사진은 Claude가 옮겨요(글자는 한 번에 10원, 사진은 30원 안팎, 하루 2달러까지). 대화를 길게 주고받을 땐 <a href="https://papago.naver.com/?sk=ko&amp;tk=zh-TW" target="_blank" rel="noopener">파파고</a>나 <a href="https://translate.google.com/?sl=ko&amp;tl=zh-TW&amp;op=translate" target="_blank" rel="noopener">구글 번역</a> 앱의 대화 모드가 편해요.</p>
+</dialog>
+<dialog class="trbig needjs" id="trBig" aria-label="크게 보여주기">
+ <div class="tbw"><p class="tbz" lang="zh-TW" id="tbZ"></p><p class="tbr" id="tbR"></p><p class="tbk" id="tbK"></p>
+ <div class="tba"><button type="button" class="btn pri" id="tbSay">중국어로 읽어 주기</button><button type="button" class="btn" id="tbX">닫기</button></div></div>
+</dialog>
+
 <dialog class="sheet needjs" id="rvSheet" aria-labelledby="rvName">
  <form id="rvForm" method="dialog">
   <div class="shh"><span class="shk">평점과 리뷰</span><button type="button" class="shx" data-rvx="1" aria-label="닫기"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18.3 5.7 13.4 10.6 12 12l1.4 1.4 4.9 4.9-1.4 1.4-4.9-4.9-4.9 4.9-1.4-1.4 4.9-4.9-4.9-4.9 1.4-1.4 4.9 4.9 4.9-4.9z"/></svg></button></div>
@@ -2018,7 +2093,7 @@ Thank you,
  </form>
 </dialog>
 
-<div class="fabs needjs away" id="fabs"><button type="button" class="fab" id="sOpen" aria-label="페이지 안 검색" title="검색"><svg class="ii" aria-hidden="true"><use href="#i-srch"/></svg></button><button type="button" class="fab top" id="toTop" aria-label="맨 위로" title="맨 위로"><svg class="ii" aria-hidden="true"><use href="#i-up"/></svg></button></div>
+<div class="fabs needjs away" id="fabs"><button type="button" class="fab trf" id="trFab" aria-label="번역기" title="번역"><svg class="ii" aria-hidden="true"><use href="#i-tr"/></svg></button><button type="button" class="fab" id="sOpen" aria-label="페이지 안 검색" title="검색"><svg class="ii" aria-hidden="true"><use href="#i-srch"/></svg></button><button type="button" class="fab top" id="toTop" aria-label="맨 위로" title="맨 위로"><svg class="ii" aria-hidden="true"><use href="#i-up"/></svg></button></div>
 <div class="ss" id="sSheet" role="dialog" aria-modal="true" aria-label="페이지 안 검색" hidden><div class="ssh"><label for="sQ" class="vh">검색어</label><input id="sQ" type="search" placeholder="식당, 장소, 준비물, 예약…" autocomplete="off" enterkeyhint="search"><button type="button" id="sClose">닫기</button></div><div class="ssb" id="sRes"></div></div>
 
 <footer class="band"><div class="in"><p>12월 1일에 정리했어요. 영업시간과 가격은 바뀔 수 있으니 출발 전날 구글 지도에서 한 번 더 확인하세요. 선택과 체크 표시는 이 기기 브라우저에만 저장돼요.</p></div></footer>
@@ -5133,6 +5208,149 @@ function wxInit(){
  document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'){wxRender();wxGet(false);}});
 }
 wxInit();
+
+/* ===================== 번역기 (12/8 18시) =====================
+ 글자, 음성(브라우저 받아쓰기), 메뉴판 사진을 translate 함수(Claude)로 한국어와 대만 중국어 사이에서 옮겨요.
+ 서버는 열쇠 링크로 연 화면에서만 불러요(x-trip-key). 자주 쓰는 말은 서버 없이 바로 보여 주고 읽어 줘요.
+ 결과의 한자 뒤에는 Claude가 적은 한글 발음을 괄호로 붙여요(lang="zh-TW"라 자동 읽기는 건너뛰어요) */
+const TRS=$('#trSheet'),TRB=$('#trBig');
+const TRPH=[
+ ['고수 빼 주세요','不要香菜','부야오 샹차이'],
+ ['이거 주세요','我要這個','워야오 저거'],
+ ['두 개 주세요','我要兩個','워야오 량거'],
+ ['얼마예요?','多少錢？','둬사오 첸'],
+ ['카드 돼요?','可以刷卡嗎？','커이 솨카 마'],
+ ['계산해 주세요','請幫我結帳','칭 방워 제장'],
+ ['포장해 주세요','外帶','와이다이'],
+ ['여기서 먹을게요','內用','네이융'],
+ ['안 맵게 해 주세요','不要辣','부야오 라'],
+ ['두 명이에요','兩位','량웨이'],
+ ['얼마나 기다려요?','要等多久？','야오 덩 둬주'],
+ ['한국어 메뉴 있어요?','有韓文菜單嗎？','여우 한원 차이단 마'],
+ ['화장실 어디예요?','洗手間在哪裡？','시서우젠 짜이 나리'],
+ ['영수증 주세요','請給我收據','칭 게이워 서우쥐'],
+ ['사진 찍어 주실래요?','可以幫我們拍照嗎？','커이 방워먼 파이자오 마'],
+ ['이 주소로 가 주세요','請到這個地址','칭 다오 저거 디즈'],
+ ['저기요(실례합니다)','不好意思','부하오이쓰'],
+ ['감사합니다','謝謝','셰셰']
+];
+const TRR=[];/* 화면에 보인 결과들. 버튼은 번호로 가리켜요 */
+let TRD='auto',TRBUSY=false,TRSR=null;
+const trRecent=()=>{const a=store.get('tpe26tr');return Array.isArray(a)?a.filter(x=>x&&typeof x.zh==='string').slice(0,8):[];};
+const trKeep=x=>{const a=trRecent().filter(y=>y.zh!==x.zh);a.unshift({zh:x.zh,read:x.read,ko:x.ko});store.set('tpe26tr',a.slice(0,8));};
+const trPush=x=>{TRR.push(x);return TRR.length-1;};
+const trZh=(zh,read)=>`<p class="trzh"><span lang="zh-TW">${esc(zh)}</span>${read?` <span class="trrd">(${esc(read)})</span>`:''}</p>`;
+const trBtns=(i,copy)=>`<div class="tra"><button type="button" class="btn" data-trsay="${i}">읽어 주기</button><button type="button" class="btn" data-trbig="${i}">크게 보여주기</button>${copy?`<button type="button" class="btn" data-trcopy="${i}">복사</button>`:''}</div>`;
+const trCard=x=>{const i=trPush(x);return `<div class="trr">${trZh(x.zh,x.read)}${x.ko?`<p class="trko">${esc(x.ko)}</p>`:''}${x.note?`<p class="trnote">${esc(x.note)}</p>`:''}${trBtns(i,true)}</div>`;};
+const trMsg=(el,t,warn)=>{el.innerHTML=t?`<p class="trm${warn?' warn':''}">${t}</p>`:'';};
+const trBusy=(el,t)=>{el.innerHTML=`<p class="trbusy" role="status"><span class="spin" aria-hidden="true"></span>${t}</p>`;};
+const trHasKey=()=>!!(typeof CO==='object'&&CO&&CO.key);
+async function trSend(body){
+ const r=await fetch(SB_URL+'/functions/v1/translate',{method:'POST',headers:{'x-trip-key':CO.key,'Content-Type':'application/json'},body:JSON.stringify(body),cache:'no-store'});
+ const d=await r.json().catch(()=>null);
+ if(!d)throw new Error(r.status>=500?'서버가 잠깐 바빠요. 다시 해 주세요':'답을 받지 못했어요');
+ if(!d.ok)throw new Error(d.msg||'번역하지 못했어요');
+ return d;
+}
+async function trText(dir){
+ const t=$('#trIn').value.trim(),out=$('#trOut');
+ if(!t){trMsg(out,'옮길 말을 적거나 말해 주세요.',true);$('#trIn').focus();return;}
+ if(!trHasKey()){trMsg(out,'글자 번역은 열쇠 링크로 연 화면에서만 돼요. 아래 자주 쓰는 말이나 파파고를 써 주세요.',true);return;}
+ if(TRBUSY)return;TRBUSY=true;$('#trGo').disabled=true;trBusy(out,'옮기는 중이에요');
+ try{const d=await trSend({mode:'text',text:t,dir:dir||TRD});out.innerHTML=trCard(d);trKeep(d);trRecentRender();}
+ catch(e){trMsg(out,esc(e.message||String(e)),true);}
+ finally{TRBUSY=false;$('#trGo').disabled=false;}
+}
+/* 사진은 긴 변 1600px, JPEG 0.82로 줄여서 보내요 */
+async function trShrink(f){
+ const u=URL.createObjectURL(f);
+ try{
+  const im=await new Promise((ok,no)=>{const i=new Image();i.onload=()=>ok(i);i.onerror=()=>no(new Error('사진을 열지 못했어요'));i.src=u;});
+  const s=Math.min(1,1600/Math.max(im.naturalWidth,im.naturalHeight)),c=document.createElement('canvas');
+  c.width=Math.max(1,Math.round(im.naturalWidth*s));c.height=Math.max(1,Math.round(im.naturalHeight*s));
+  c.getContext('2d').drawImage(im,0,0,c.width,c.height);
+  const d=c.toDataURL('image/jpeg',.82);return {img:d.slice(d.indexOf(',')+1),src:d};
+ }finally{URL.revokeObjectURL(u);}
+}
+async function trPhoto(f){
+ const out=$('#trPOut');if(!f)return;
+ if(!trHasKey()){trMsg(out,'사진 번역은 열쇠 링크로 연 화면에서만 돼요. 파파고나 구글 번역 앱의 카메라를 써 주세요.',true);return;}
+ if(TRBUSY)return;TRBUSY=true;trBusy(out,'사진 속 글자를 읽는 중이에요. 10~30초 걸려요');
+ try{
+  const p=await trShrink(f);
+  out.insertAdjacentHTML('afterbegin',`<img class="trimg" src="${p.src}" alt="보낸 사진">`);
+  const d=await trSend({mode:'photo',img:p.img,mt:'image/jpeg'});
+  let h=`<img class="trimg" src="${p.src}" alt="보낸 사진">`;
+  if(d.summary)h+=`<p class="trsum">${esc(d.summary)}</p>`;
+  if(d.warn)h+=`<p class="trwarn">고수 주의: ${esc(d.warn)}</p>`;
+  h+=d.items.length?`<ol class="trit">${d.items.map(x=>{const i=trPush({zh:x.zh,read:x.read,ko:x.ko});return `<li>${trZh(x.zh,x.read)}<p class="trko">${esc(x.ko)}${x.price?` <b class="trpr">${esc(x.price)}</b>`:''}${x.note?` <span class="b warn">${esc(x.note)}</span>`:''}</p>${trBtns(i,false)}</li>`;}).join('')}</ol>`:'<p class="trm">옮길 중국어를 찾지 못했어요. 글자가 크게 나오게 다시 찍어 주세요.</p>';
+  out.innerHTML=h;
+ }catch(e){trMsg(out,esc(e.message||String(e)),true);}
+ finally{TRBUSY=false;$('#trCam').value='';$('#trPick').value='';}
+}
+/* 받아쓰기: 한국어(ko-KR)로 말하면 중국어로, 중국어(zh-TW)를 들으면 한국어로 */
+const TRSRC=window.SpeechRecognition||window.webkitSpeechRecognition;
+function trListen(lang,btn){
+ if(TRSR){try{TRSR.stop();}catch(e){}return;}
+ if(!TRSRC){$('#trMicNote').hidden=false;return;}
+ const r=new TRSRC();r.lang=lang;r.interimResults=true;r.continuous=false;r.maxAlternatives=1;
+ const lab=btn.querySelector('span'),l0=lab.textContent;
+ r.onresult=e=>{let t='';for(let i=0;i<e.results.length;i++)t+=e.results[i][0].transcript;$('#trIn').value=t;};
+ r.onerror=e=>{trMsg($('#trOut'),e.error==='not-allowed'?'마이크를 허용해 주세요. 안 되면 키보드의 마이크로 말해도 돼요.':'잘 못 들었어요. 다시 해 주세요.',true);};
+ r.onend=()=>{TRSR=null;btn.setAttribute('aria-pressed','false');lab.textContent=l0;if($('#trIn').value.trim())trText(lang==='zh-TW'?'zh2ko':'ko2zh');};
+ TRSR=r;btn.setAttribute('aria-pressed','true');lab.textContent='듣는 중, 누르면 멈춰요';
+ try{r.start();}catch(e){TRSR=null;btn.setAttribute('aria-pressed','false');lab.textContent=l0;$('#trMicNote').hidden=false;}
+}
+function trSay(t,lang){
+ if(!('speechSynthesis' in window)||!t)return;
+ try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t);u.lang=lang||'zh-TW';u.rate=.9;
+  const v=speechSynthesis.getVoices().find(v=>v.lang&&v.lang.replace('_','-').toLowerCase()===u.lang.toLowerCase());if(v)u.voice=v;
+  speechSynthesis.speak(u);}catch(e){}
+}
+function trBig(x){
+ if(!TRB)return;$('#tbZ').textContent=x.zh;$('#tbR').textContent=x.read?`(${x.read})`:'';$('#tbK').textContent=x.ko||'';TRB.dataset.i=TRR.indexOf(x);
+ if(typeof TRB.showModal==='function'){try{TRB.showModal();}catch(e){TRB.setAttribute('open','');}}else TRB.setAttribute('open','');
+}
+const trTab=t=>{['t','p','f'].forEach(k=>{const b=$(`[data-trtab="${k}"]`),s=$('#tr'+k.toUpperCase());if(b)b.setAttribute('aria-pressed',String(k===t));if(s)s.hidden=k!==t;});};
+function trRecentRender(){
+ const el=$('#trRecent');if(!el)return;const a=trRecent();
+ el.innerHTML=a.length?`<h4>최근 번역</h4><ul class="trph">${a.map(x=>{const i=trPush(x);return `<li><button type="button" data-trbig="${i}"><b>${esc(x.ko||'')}</b><span lang="zh-TW">${esc(x.zh)}</span> <span class="trrd">(${esc(x.read||'')})</span></button></li>`;}).join('')}</ul>`:'';
+}
+function trPhRender(){
+ const el=$('#trPh');if(!el||el.dataset.done)return;el.dataset.done='1';
+ el.innerHTML=TRPH.map(([ko,zh,rd])=>{const i=trPush({zh,read:rd,ko});return `<li><button type="button" data-trbig="${i}"><b>${esc(ko)}</b><span lang="zh-TW">${esc(zh)}</span> <span class="trrd">(${esc(rd)})</span></button></li>`;}).join('');
+}
+function trOpen(tab){
+ if(!TRS)return;trPhRender();trRecentRender();
+ const nk=!trHasKey();$$('#trSheet .trnokey').forEach(p=>{p.hidden=!nk;});
+ if(!TRSRC)$('#trMicNote').hidden=false;
+ trTab(tab||'t');
+ if(typeof TRS.showModal==='function'){if(!TRS.open)TRS.showModal();}else TRS.setAttribute('open','');
+}
+if(TRS){
+ TRS.addEventListener('click',e=>{
+  if(e.target===TRS){TRS.close();return;}
+  if(e.target.closest('[data-trx]')){TRS.close();return;}
+  const tb=e.target.closest('[data-trtab]');if(tb){trTab(tb.dataset.trtab);return;}
+  const dr=e.target.closest('[data-trdir]');if(dr){TRD=dr.dataset.trdir;$$('#trSheet [data-trdir]').forEach(b=>b.setAttribute('aria-pressed',String(b===dr)));return;}
+  if(e.target.closest('#trGo')){trText();return;}
+  const mk=e.target.closest('[data-trmic]');if(mk){trListen(mk.dataset.trmic,mk);return;}
+  const sy=e.target.closest('[data-trsay]');if(sy){const x=TRR[+sy.dataset.trsay];if(x)trSay(x.zh,'zh-TW');return;}
+  const bg=e.target.closest('[data-trbig]');if(bg){const x=TRR[+bg.dataset.trbig];if(x){trBig(x);trSay(x.zh,'zh-TW');}return;}
+  const cp=e.target.closest('[data-trcopy]');if(cp){const x=TRR[+cp.dataset.trcopy];if(!x)return;const t=x.zh;
+   try{navigator.clipboard.writeText(t).then(()=>showToast('<span>중국어를 복사했어요</span>'),()=>showToast('<span>복사가 막혀 있어요. 글을 길게 눌러 복사하세요</span>'));}catch(er){showToast('<span>복사가 막혀 있어요. 글을 길게 눌러 복사하세요</span>');}return;}
+ });
+ TRS.addEventListener('close',()=>{if(TRSR)try{TRSR.stop();}catch(e){}try{speechSynthesis.cancel();}catch(e){}});
+ const ti=$('#trIn');if(ti)ti.addEventListener('keydown',e=>{if(e.key==='Enter'&&(e.metaKey||e.ctrlKey)){e.preventDefault();trText();}});
+ ['trCam','trPick'].forEach(id=>{const i=$('#'+id);if(i)i.addEventListener('change',()=>trPhoto(i.files&&i.files[0]));});
+}
+if(TRB){
+ TRB.addEventListener('click',e=>{
+  if(e.target.closest('#tbX')||e.target===TRB){TRB.close();return;}
+  if(e.target.closest('#tbSay')){const x=TRR[+TRB.dataset.i];if(x)trSay(x.zh,'zh-TW');}
+ });
+}
+document.addEventListener('click',e=>{const o=e.target.closest('#navTr,#trFab');if(!o)return;e.preventDefault();trOpen('t');});
 
 /* start */
 load();writeForm();update(true);yStart();coInit();
