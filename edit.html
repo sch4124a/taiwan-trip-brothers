@@ -1014,7 +1014,16 @@ details.more.bars{margin-top:22px}
 .trph button b{display:block;font-size:14.5px;margin-bottom:2px}
 .trph button span[lang]{font-size:19px;font-weight:700}
 .trfoot{margin-top:16px}
-.fabs .fab.trf{background:var(--jade);color:#fff}
+.fabs .fab.trf{background:var(--jade);color:var(--bg)}
+#trTitle:focus{outline:none}
+/* 날씨 바로 아래 번역기 열기 */
+.trhome{display:flex;align-items:center;gap:12px;width:100%;max-width:760px;min-height:62px;margin-top:12px;padding:10px 14px 10px 16px;border:0;border-radius:18px;background:var(--jade);color:var(--bg);font:inherit;text-align:left;cursor:pointer;transition:transform .12s ease}
+.trhome:active{transform:scale(.99)}
+.trhome .ii{width:26px;height:26px;flex:none;fill:currentColor}
+.trhome b{display:block;font-size:16.5px;font-weight:800;line-height:1.3}
+.trhome small{display:block;font-size:13.5px;font-weight:600;opacity:.9;line-height:1.35}
+.trhome .chv{margin-left:auto;width:22px;height:22px;flex:none;fill:currentColor;transform:rotate(-90deg)}
+@media (prefers-reduced-motion:reduce){.trhome{transition:none}}
 dialog.trbig{position:fixed;inset:0;width:100%;height:100%;max-width:none;max-height:none;margin:0;border:0;padding:0;background:var(--bg);color:var(--ink)}
 dialog.trbig::backdrop{background:var(--bg)}
 .tbw{min-height:100%;display:flex;flex-direction:column;justify-content:center;gap:14px;padding:28px 22px calc(28px + env(safe-area-inset-bottom))}
@@ -1055,7 +1064,7 @@ dialog.trbig::backdrop{background:var(--bg)}
 <header class="band top"><div class="in">
   <p class="when">12월 8일 화요일부터 11일 금요일까지, 형제 둘이서</p>
   <h1>타이베이, 빨간&nbsp;선 따라 3박&nbsp;4일</h1>
-  <p class="upd">12월 8일 19:09 업데이트. 동생 화면의 시간이 이보다 이르면 새로고침하세요.</p>
+  <p class="upd">12월 8일 20:40 업데이트. 동생 화면의 시간이 이보다 이르면 새로고침하세요.</p>
   <p class="lead">푹 쉬고, 잘 먹고, 처음 가는 타이베이에서 꼭 볼 건 보는 일정이에요. 지난번 계획을 12월 1일 기준 자료로 하나씩 다시 확인했고, 바뀐 곳은 맨 아래 <a href="#changes">바뀐 점</a>에 모아 뒀어요.</p>
   <div class="kpi">
     <div><b id="dday">12월 8일</b><span id="ddl">출발</span></div>
@@ -1063,6 +1072,7 @@ dialog.trbig::backdrop{background:var(--bg)}
     <div><b id="kTot"><!--pre:kTot-->약 323만 원<!--/pre:kTot--></b><span>지금 고른 대로 총액</span></div>
   </div>
   <section class="lwx needjs" id="lwx" aria-label="오늘 여행지 날씨"><div id="wxBody"><p class="wxload">타이베이 날씨를 불러오는 중이에요.</p></div><p class="wxsrc">날씨 자료: <a href="https://open-meteo.com/" target="_blank" rel="noopener">Open-Meteo</a>. 15분마다 새로 받아요</p></section>
+  <button type="button" class="trhome needjs" id="trHome"><svg class="ii" aria-hidden="true"><use href="#i-tr"/></svg><span><b>번역기 열기</b><small>글자, 말, 메뉴판 사진을 대만 중국어와 한국어로</small></span><svg class="chv" viewBox="0 0 24 24" aria-hidden="true"><path d="M7.41 8.59 12 13.17l4.59-4.58L18 10l-6 6-6-6z"/></svg></button>
   <details class="homeb needjs" id="homeBox"><summary><span class="hbi" aria-hidden="true"><img src="icons/book-tw-180.png" alt="" width="34" height="34"><img src="icons/book-tw-key-180.png" alt="" width="34" height="34"></span><span class="hbt"><b>홈 화면에 아이콘 만들기</b><span>휴대폰 바탕화면에서 바로 열어요</span></span><svg class="chev" aria-hidden="true" viewBox="0 0 24 24"><path d="M7.4 8.6 12 13.2l4.6-4.6L18 10l-6 6-6-6z"/></svg></summary>
    <div class="hbb">
     <p class="hbcur" id="homeCur"></p>
@@ -2050,8 +2060,8 @@ Thank you,
 </main>
 <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
 <dialog class="sheet needjs" id="trSheet" aria-labelledby="trTitle">
- <div class="shh"><span class="shk">한국어와 대만 중국어</span><button type="button" class="shx" data-trx="1" aria-label="닫기"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18.3 5.7 13.4 10.6 12 12l1.4 1.4 4.9 4.9-1.4 1.4-4.9-4.9-4.9 4.9-1.4-1.4 4.9-4.9-4.9-4.9 1.4-1.4 4.9 4.9 4.9-4.9z"/></svg></button></div>
- <h3 id="trTitle">번역기</h3>
+ <div class="shh"><span class="shk">한국어와 대만 중국어</span><button type="button" class="shx" data-trx="1" aria-label="닫기"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg></button></div>
+ <h3 id="trTitle" tabindex="-1" autofocus>번역기</h3>
  <div class="trtabs" role="group" aria-label="번역 종류"><button type="button" class="chip" data-trtab="t" aria-pressed="true">글자, 음성</button><button type="button" class="chip" data-trtab="p" aria-pressed="false">메뉴판 사진</button><button type="button" class="chip" data-trtab="f" aria-pressed="false">자주 쓰는 말</button></div>
  <section id="trT">
   <p class="trnokey note" hidden>글자와 사진 번역은 열쇠 링크로 연 화면에서만 돼요. 자주 쓰는 말은 언제든 써요.</p>
@@ -2082,7 +2092,7 @@ Thank you,
 
 <dialog class="sheet needjs" id="rvSheet" aria-labelledby="rvName">
  <form id="rvForm" method="dialog">
-  <div class="shh"><span class="shk">평점과 리뷰</span><button type="button" class="shx" data-rvx="1" aria-label="닫기"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18.3 5.7 13.4 10.6 12 12l1.4 1.4 4.9 4.9-1.4 1.4-4.9-4.9-4.9 4.9-1.4-1.4 4.9-4.9-4.9-4.9 1.4-1.4 4.9 4.9 4.9-4.9z"/></svg></button></div>
+  <div class="shh"><span class="shk">평점과 리뷰</span><button type="button" class="shx" data-rvx="1" aria-label="닫기"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg></button></div>
   <h3 id="rvName"></h3>
   <div class="rtg big" id="rvStars" role="group" aria-label="평점"></div>
   <label for="rvText" class="rvl">우리 리뷰</label>
@@ -5326,6 +5336,8 @@ function trOpen(tab){
  if(!TRSRC)$('#trMicNote').hidden=false;
  trTab(tab||'t');
  if(typeof TRS.showModal==='function'){if(!TRS.open)TRS.showModal();}else TRS.setAttribute('open','');
+ /* 처음 열 때 닫기 버튼에 초점 테두리가 생기지 않게 제목에 초점을 둬요 */
+ const h=$('#trTitle');if(h)try{h.focus({preventScroll:true});}catch(e){}
 }
 if(TRS){
  TRS.addEventListener('click',e=>{
@@ -5350,7 +5362,7 @@ if(TRB){
   if(e.target.closest('#tbSay')){const x=TRR[+TRB.dataset.i];if(x)trSay(x.zh,'zh-TW');}
  });
 }
-document.addEventListener('click',e=>{const o=e.target.closest('#navTr,#trFab');if(!o)return;e.preventDefault();trOpen('t');});
+document.addEventListener('click',e=>{const o=e.target.closest('#navTr,#trFab,#trHome');if(!o)return;e.preventDefault();trOpen('t');});
 
 /* start */
 load();writeForm();update(true);yStart();coInit();
