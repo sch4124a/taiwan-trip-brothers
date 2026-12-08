@@ -1114,6 +1114,20 @@ dialog.phv::backdrop{background:#0b0b0d}
 .pve textarea{display:block;width:100%;min-height:84px;padding:10px 12px;border:1px solid #3a3a40;border-radius:12px;background:#0b0b0d;color:#f2f4f6;font:inherit;font-size:16px;line-height:1.45}
 .pve>div{display:flex;gap:8px;margin-top:8px}
 .pvmsg{margin:8px 0 0;min-height:1em;font-size:13.5px;color:#f3b0b0}
+
+/* 바라는 점: 올린 사람별로 보기, 새 글 */
+.cwf{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin-top:14px;padding-top:12px;border-top:1px solid var(--line)}
+.cwfl{font-size:13.5px;font-weight:700;color:var(--mut);margin-right:2px}
+.cwf .chip{min-height:40px;padding:0 13px;font-size:14.5px;display:inline-flex;align-items:center;gap:6px}
+.cwf .chip[aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:var(--bg)}
+.cwnb{display:inline-block;font-style:normal;font-size:11.5px;font-weight:800;line-height:1.5;padding:1px 7px;border-radius:999px;background:var(--red);color:#fff;white-space:nowrap}
+.cww{display:inline-block;font-size:13px;line-height:1.5;padding:1px 9px;border-radius:999px;background:var(--pan);color:var(--ink)}
+.cww.cwa{background:var(--bluebg);color:var(--bluefg)}
+.cww.cwb{background:var(--redbg);color:var(--red)}
+.cwl>li.cwnew{border-top-color:var(--red);box-shadow:inset 3px 0 0 var(--red);padding-left:10px}
+#coWl,#coWfl{scroll-margin-top:76px}
+.slcx{margin:6px 0 2px}
+.nav a.hasnew::after{content:"";flex:none;width:8px;height:8px;border-radius:50%;background:var(--red);margin-left:2px}
 </style>
 </head>
 <body>
@@ -1146,7 +1160,7 @@ dialog.phv::backdrop{background:#0b0b0d}
 <header class="band top"><div class="in">
   <p class="when">12월 8일 화요일부터 11일 금요일까지, 형제 둘이서</p>
   <h1>타이베이, 빨간&nbsp;선 따라 3박&nbsp;4일</h1>
-  <p class="upd">12월 8일 22:17 업데이트. 동생 화면의 시간이 이보다 이르면 새로고침하세요.</p>
+  <p class="upd">12월 8일 22:29 업데이트. 동생 화면의 시간이 이보다 이르면 새로고침하세요.</p>
   <p class="lead">푹 쉬고, 잘 먹고, 처음 가는 타이베이에서 꼭 볼 건 보는 일정이에요. 지난번 계획을 12월 1일 기준 자료로 하나씩 다시 확인했고, 바뀐 곳은 맨 아래 <a href="#changes">바뀐 점</a>에 모아 뒀어요.</p>
   <div class="kpi">
     <div><b id="dday">12월 8일</b><span id="ddl">출발</span></div>
@@ -1173,7 +1187,7 @@ dialog.phv::backdrop{background:#0b0b0d}
     <h4><a href="#team">같이 고치기</a></h4>
     <ul>
      <li><b>바라는 점</b>을 올리면 Claude가 영업시간, 거리, 동선을 따져 1~2분 안에 일정에 넣고 반영, 일부 반영, 못 넣음과 이유를 달아요.</li>
-     <li>한 사람이 고치면 형과 동생 화면이 같이 바뀌어요.</li>
+     <li>한 사람이 고치면 형과 동생 화면이 같이 바뀌어요. 바라는 점 목록 위 <b>올린 사람</b> 칩에서 형, 동생을 누르면 그 사람이 올린 것만 보여요. 다른 사람이 새로 올리면 메뉴의 같이 고치기에 빨간 점과 <b>새 글</b> 표시가 붙어요.</li>
     </ul>
     <h4>고르는 곳</h4>
     <ul>
@@ -2066,6 +2080,8 @@ Thank you,
       <li>닭 요리가 겹쳐서 둘째 날 저녁을 <b>해산물 빕 구르망</b>으로 바꾸고, 쌍월식품사는 셋째 날 베이터우점 점심으로 옮겼어요.</li>
     </ul></div>
     <div class="grp add"><h3><i></i>더함</h3><ul>
+      <li><b>12/9 저녁 예약 반영</b>. 無老鍋<span class="yr"> (우라오궈)</span> 중산점을 20:30 예약 시간에 고정했어요. 마사지를 18:45로 당기고, 그 전에 阿宗麵線<span class="yr"> (아쭝 몐셴, </span>시먼딩)을 들르는 순서예요</li>
+      <li><b>바라는 점, 누가 올렸는지 한눈에</b>. 목록 위에서 형, 동생을 골라 보고, 다른 사람이 새로 올린 글엔 새 글 표시와 알림이 떠요</li>
       <li><b>사진 리뷰와 사진첩</b>. 일정 줄의 사진 올리기로 사진과 설명을 올려요. 맨 위 메뉴의 사진에 날짜와 장소별로 모이고, 누르면 크게 보면서 설명을 고치거나 지울 수 있어요. 열쇠 버전에서만 올리고 봐요</li>
       <li><b>앱 기능 설명 보기</b>. 날씨 아래 번역기 열기 다음 칸을 누르면 버튼과 칸마다 무엇을 하는지 펼쳐서 볼 수 있어요</li>
       <li><b>지금 일정으로</b>. 오른쪽 아래 파란 시계 버튼을 누르면 지금 대만 시간에 하고 있는 일정 줄로 바로 가요</li>
@@ -2549,7 +2565,7 @@ const R=[
  c:150,cr:'NT$100~150',rs:'no',rst:'안 받아요. 서서 먹어요',du:20,qw:10,
  menu:'大腸麵線(곱창 국수) 한 가지예요. 그릇 크기만 大碗(큰 그릇), 小碗(작은 그릇) 중에 골라요',av:'고수를 기본으로 올려요. 주문할 때 不要香菜(빼 주세요)라고 말해요',d:'서서 먹는 걸쭉한 곱창 국수예요. 고수를 넣을지 고를 수 있어요.',
  rw:['고수를 넣을지 고를 수 있고 줄이 금방 빠졌다는 후기','앉을 자리가 없어 다들 서서 먹는다는 후기']},
-{id:'wlg',g:'c',n:'無老鍋 중산점',z:'無老鍋 中山店',sub:'타이완식 훠궈, 반반 냄비',cat:'meal hot',t:'meal',sl:['dinner','lunch','late'],r:4.3,rc:3313,lat:25.0544016,lng:121.522374,pid:'ChIJlXqQA2mpQjQRBwJxnKmq3Ek',q:'Wulao Hotpot Taipei Zhongshan Branch',at:'中山北路二段 36之1號, 오쿠라에서 걸어서 4분',h:{2:'11:00-26:00',3:'11:00-26:00',4:'11:00-26:00'},c:2600,cr:'NT$2,000~3,000 예상',rs:'rec',rst:'권장. 식사는 90분',ph:'+886 2 2581 6238',du:90,qw:0,menu:'鴛鴦鍋(반반 냄비): 麵包豆腐白湯鍋(두부 흰 국물), 無老辣香鍋(마라). 鴨血(오리피), 豆腐(두부) 무한 리필, 牛肉(소고기), 豬肉(돼지고기)',av:'양념장을 직접 담을 때 고수(香菜)만 빼요',tip:'식사가 90분으로 정해져 있어 예약하고 가요. 12/9 마사지(Relax 33)까지 걸어서 5분이에요.',d:'타이완식 훠궈 체인이에요. 흰 국물은 한약재 향이 조금 나고, 마라는 1단계면 거의 안 맵다는 후기가 많아요.',rw:['국물이 순하고 두부와 오리피를 계속 채워 줘서 좋았다는 후기','값이 조금 비싸고 90분이 지나면 자리를 비워 달라고 한다는 후기']},
+{id:'wlg',g:'c',n:'無老鍋 중산점',z:'無老鍋 中山店',sub:'타이완식 훠궈, 반반 냄비',cat:'meal hot',t:'meal',sl:['dinner','lunch','late'],r:4.3,rc:3313,lat:25.0544016,lng:121.522374,pid:'ChIJlXqQA2mpQjQRBwJxnKmq3Ek',q:'Wulao Hotpot Taipei Zhongshan Branch',at:'中山北路二段 36之1號, 오쿠라에서 걸어서 4분',h:{2:'11:00-26:00',3:'11:00-26:00',4:'11:00-26:00'},c:2600,cr:'NT$2,000~3,000 예상',rs:'rec',rst:'12/9 20:30으로 예약했어요. 식사는 90분',ph:'+886 2 2581 6238',du:90,qw:0,menu:'鴛鴦鍋(반반 냄비): 麵包豆腐白湯鍋(두부 흰 국물), 無老辣香鍋(마라). 鴨血(오리피), 豆腐(두부) 무한 리필, 牛肉(소고기), 豬肉(돼지고기)',av:'양념장을 직접 담을 때 고수(香菜)만 빼요',tip:'12/9 20:30으로 예약했어요. 식사는 90분으로 정해져 있어요. 마사지(Relax 33)에서 걸어서 5분이에요.',d:'타이완식 훠궈 체인이에요. 흰 국물은 한약재 향이 조금 나고, 마라는 1단계면 거의 안 맵다는 후기가 많아요.',rw:['국물이 순하고 두부와 오리피를 계속 채워 줘서 좋았다는 후기','값이 조금 비싸고 90분이 지나면 자리를 비워 달라고 한다는 후기']},
 {id:'kkh',g:'c',n:'金子半之助 타이베이역점',z:'金子半之助 台北車站店',sub:'도쿄 텐동',cat:'meal',t:'meal',sl:['lunch','dinner'],r:4.2,rc:5240,lat:25.0476133,lng:121.5174062,pid:'ChIJBzvZfXKpQjQRCV5gLrwMr0c',q:'Kaneko Hannosuke Taipei Main Station',at:'타이베이역 2층(北平西路 3號), 서3문이나 남2문 쪽',h:{2:'10:00-20:30',3:'10:00-20:30',4:'10:00-20:30'},c:900,cr:'NT$800~1,000 예상',rs:'no',rst:'안 받아요. 줄 서요',du:50,qw:15,menu:'江戶前天丼(특제 텐동), 穴子天丼(붕장어 텐동), 半熟玉子天(반숙 달걀 튀김)',tip:'12/8 공항 MRT로 타이베이역에 내리면 같은 역 안이에요. 101 옆 신광미쓰코시 A8에도 지점이 있어요.',d:'도쿄에서 줄 서는 텐동 집의 타이베이 지점이에요. 대만식 텐동이 따로 있는 건 아니고, 일본식 텐동 체인이 인기예요.',rw:['튀김이 바삭하고 밥은 더 달라면 무료로 준다는 후기','식사 시간이 1시간 30분으로 정해져 있다는 후기']},
 {id:'yf',g:'c',n:'永富冰淇淋',sub:'옛날식 아이스크림',cat:'sweet',t:'sweet',sl:['sweet'],r:4.3,rc:3773,
  lat:25.03965,lng:121.50407,pid:'ChIJA4L77KepQjQRKBPr5uN7L1M',q:'Yongfu Ice Cream',
@@ -2831,6 +2847,8 @@ R.push({id:"lts",g:"v",n:"甜滿 L'Atelier Lotus",z:"甜滿",sub:"누가 크래�
 Object.assign(AR,{lts:"ck"});Object.assign(SN,{lts:"톈만 누가 크래커"});
 /* 12/9 용캉제 산책 칸에 고정. 계산기가 지난 칸(12/8 오후)에 넣지 않게 해요 */
 PIN.lts="S2";
+/* 12/8 밤: 阿宗麵線을 다른 날 원하면 12/9 마사지 전 칸(無老鍋 예약이 있을 때만 생겨요)에 먼저 넣어요 */
+PIN.az="S2c";
 /*@LTS/*/
 
 /* 주의점 (warn.py에서 만듦) */
@@ -3037,13 +3055,17 @@ const MD={breakfast:35,lunch:40,dinner:40,market:20,sweet:30,late:35,bar:45};
 const CAP={breakfast:1,lunch:2,dinner:2,market:4,sweet:3,late:2,bar:1};
 const QS=['q1','q2','q3','q5','q8','q9','q10'];
 const DEFP={q1:'a',q2:'a',q3:'b',q5:'A',q8:'a',q9:'x',q10:'a'};
+/* 12/9 저녁 예약(12/8 밤에 형이 예약): 無老鍋 중산점 20:30. 고른 맛집에 이 집이 있으면 12/9 저녁 칸을 예약 시간에 고정하고,
+ 마사지는 그 앞(18:45, 90분이면 20:15에 끝나요)으로 당겨요. 저녁 칸에는 이 집만 들어가요 */
+const RSV2={id:'wlg',at:'20:30',mas:'18:45'};
 const D2T={A:'대표 명소와 딤섬, 빨간선으로 하루',B:'기념당과 딤섬, 시먼딩과 용산사',C:'딤섬 먹고 고궁박물원',D:'딤섬 먹고 쉬는 날',E:'지우펀, 스펀 하루 투어'};
 
-function sk(P){
+function sk(P,sel){
  const F=(t,h,p,o)=>Object.assign({k:'f',t:tm(t),h,p:p||''},o||{});
  const O=(t,h,q,opts,o)=>Object.assign({k:'o',t:tm(t),h,q,opts},o||{});
  const S=(id,st,label,s,e,prev,next,o)=>Object.assign({k:'s',id,st,label,s:tm(s),e:tm(e),prev,next,md:MD[st],cap:CAP[st],al:0},o||{});
  const c5=P.q5,q2=P.q2,mas={a:'r33',b:'vsp',c:'jn',d:'okr'}[P.q8];
+ const rv=sel&&sel.indexOf(RSV2.id)>=0?RSV2:null;
  const d1=[],d2=[],d3=[],d4=[];
  /* day 1 */
  d1.push(F('09:35','인천 2터미널 출발, 진에어 LJ171','타오위안 1터미널 11:30 도착. 대만은 한국보다 1시간 늦어요. 입국카드(TWAC)는 출발 전에 써 두기(도착 7일 전부터 열려요).',{w:['twac','meat','vape','pb'],links:[lk('https://twac.immigration.gov.tw/','입국카드 TWAC 쓰기')]}));
@@ -3093,13 +3115,17 @@ function sk(P){
   d2.push(F('13:00','호텔에서 낮잠, 사우나','오쿠라 사우나는 06~24시예요.',{loc:'okr'}));
   d2.push(S('S2','sweet','오후 간식','15:30','17:00','okr','okr',{hide:1,md:40,cap:2}));
  }
- d2.push(S('D2','dinner','저녁',c5==='E'?'18:30':'17:30',c5==='E'?'20:15':'19:30',{A:'t101',B:'ls',C:'npm',D:'okr',E:'tms'}[c5],mas,{al:1500}));
- d2.push(O(c5==='E'?'20:30':'19:45','전신 마사지, 둘이 같이','q8',[
+ /* 예약이 있으면: 101 다음 → (마사지 전에 들를 곳) → 마사지 → 20:30 저녁. 없으면: 저녁 → 마사지 */
+ if(rv&&c5==='A')d2.push(S('S2c','sweet','마사지 전에 들를 곳','17:35','18:45','dz',mas,{hide:1,md:60,cap:1,cx:{az:'佳德 앞 난징싼민역(G18)에서 초록선을 타면 시먼역(G12)까지 갈아타지 않고 6정거장, 13분쯤이에요. 무지개 횡단보도가 시먼역 6번 출구 바로 앞이에요. 먹고 나면 시먼역에서 중산역(G14)까지 2정거장이고, 18:45 마사지까지 걸어가요. 늦어지면 여기는 건너뛰어요.'}}));
+ if(!rv)d2.push(S('D2','dinner','저녁',c5==='E'?'18:30':'17:30',c5==='E'?'20:15':'19:30',{A:'t101',B:'ls',C:'npm',D:'okr',E:'tms'}[c5],mas,{al:1500}));
+ const mt=rv?rv.mas:c5==='E'?'20:30':'19:45';
+ d2.push(O(mt,'전신 마사지, 둘이 같이','q8',[
   ['a','<b>A</b>Relax 33. 오쿠라에서 걸어서 2분(약 100m), 건물 11층. 10~24시, 1인 NT$1,800~3,800(코스별).'],
   ['b','<b>B</b>村之閣 The Village Spa. 일본풍 공간, 스웨디시 오일, 10~04시, Klook 판매. 택시 5분.'],
   ['c','<b>C</b>江南足體養生會館. 60분 약 NT$950(현금), 끝나면 루러우판과 닭국을 줘요. 택시 5분.'],
-  ['d','<b>D</b>마사지 없이 호텔 사우나.']],{tag:'예약',loc:mas,at:c5==='E'?'20:30':'19:45',mw:P.q8==='d'?'호텔 사우나':'전신 마사지'}));
- const ls=P.q8==='d'?(c5==='E'?'20:20':'19:40'):(c5==='E'?'22:10':'21:30');
+  ['d','<b>D</b>마사지 없이 호텔 사우나.']],Object.assign({tag:'예약',loc:mas,at:mt,mw:P.q8==='d'?'호텔 사우나':'전신 마사지'},rv&&P.q8!=='d'?{note:'저녁 예약이 20:30이라 마사지를 먼저 받아요. 90분 코스면 20:15에 끝나고 식당까지 걸어서 5분이에요. 마사지를 다른 시간으로 잡아 뒀다면 18:45로 바꿔 주세요.'}:{})));
+ if(rv)d2.push(S('D2','dinner','저녁, 20:30 예약','20:20','22:15',mas,'okr',{al:1500,fix:tm(rv.at),only:rv.id}));
+ const ls=rv?'22:15':P.q8==='d'?(c5==='E'?'20:20':'19:40'):(c5==='E'?'22:10':'21:30');
  /* 12/9 밤 술 한잔(형 제안, 동생이 정해요). '안 가요'(x)면 일정에 나오지 않아요 */
  const q9=P.q9&&P.q9!=='x'?P.q9:'',bar={a:'kvb',b:'ssw',c:'jhl'}[q9];
  if(q9)d2.push(O(ls,'술 한잔, 형 제안','q9',[
@@ -3138,7 +3164,7 @@ function sk(P){
 }
 
 /* ---------- planner ---------- */
-const compat=(s,r)=>r.sl.includes(s.st);
+const compat=(s,r)=>r.sl.includes(s.st)&&(!s.only||s.only===r.id);
 const capOK=(s,list)=>{
  if(list.length>s.cap)return false;
  if(s.st==='breakfast')return list.length<=1;
@@ -3152,15 +3178,15 @@ const walk=(s,seq,from,start,nx,slack)=>{
   const sweet=r.t==='sweet'||r.t==='gift';if(sw&&!sweet)pen+=12;if(sweet)sw=true;
   const tr=trv(pos,r);const arr=t+tr.m;let ok=null;
   for(const [o,c] of ivs(r,s.dow)){
-   const st=Math.max(arr,o);
+   const st=Math.max(arr,o,(!out.length&&s.fix)||0);
    if(st-arr>40)continue;
    if(st+r.qw>c-25)continue;
    const end=st+r.qw+r.du;
    if(end>c+10)continue;
-   ok={st,end,wait:st-arr};break;
+   ok={st,end,wait:st-arr,fx:!out.length&&s.fix&&st===s.fix?1:0};break;
   }
   if(!ok)return null;
-  cost+=tr.m+ok.wait;out.push({r,from:pos,tr,st:ok.st,end:ok.end,wait:ok.wait});t=ok.end;pos=r;
+  cost+=tr.m+ok.wait;out.push({r,from:pos,tr,st:ok.st,end:ok.end,wait:ok.wait,fx:ok.fx});t=ok.end;pos=r;
  }
  const back=nx?trv(pos,nx).m:0;
  if(t+back>s.e+slack)return null;
@@ -3171,7 +3197,7 @@ const perms=a=>{if(a.length<=1)return[a.slice()];const o=[];a.forEach((x,i)=>{pe
 
 function planAll(P,sel,opt){
  const force=(opt&&opt.force)||new Set(),offDay=(opt&&opt.offDay)||new Map(),cut=opt&&typeof opt.cut==='number'?opt.cut:-1;
- const days=sk(P),slots=[];
+ const days=sk(P,sel),slots=[];
  days.forEach((d,di)=>d.items.forEach(it=>{if(it.k==='s'){it.day=di;it.dow=d.dow;slots.push(it);}}));
  const byId=new Map(slots.map(s=>[s.id,s]));
  const cache=new Map();
@@ -3192,9 +3218,12 @@ function planAll(P,sel,opt){
  items.forEach(r=>{
   const md=offDay.get(r.id)||0;
   const all=slots.filter(s=>compat(s,r)&&(!md||(s.day+1!==md&&!past(s)))&&best(s,[r]));
-  if(md){feas.set(r.id,all);return;}
+  /* 예약한 집은 예약 칸에만 */
+  const os=slots.find(s=>s.only===r.id);
+  if(os){feas.set(r.id,all.includes(os)?[os]:[]);return;}
+  const ps=PIN[r.id]&&PIN[r.id]!=='-'&&!force.has(r.id)?byId.get(PIN[r.id]):null;
+  if(md){feas.set(r.id,ps&&all.includes(ps)?[ps]:all);return;}
   if(PIN[r.id]==='-'&&!force.has(r.id)){feas.set(r.id,[]);return;}
-  const ps=PIN[r.id]&&!force.has(r.id)?byId.get(PIN[r.id]):null;
   feas.set(r.id,ps&&all.includes(ps)?[ps]:all);
  });
  items.sort((a,b)=>feas.get(a.id).length-feas.get(b.id).length||tier(b)-tier(a)||(a.id<b.id?-1:1));
@@ -3339,7 +3368,7 @@ const nameH=r=>esc(r.n)+(r.z&&!YHT.test(r.n)?` ${ZS}${esc(r.z)}</span>`:'');
 const STAR='<svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.6l2.8 5.9 6.5.8-4.8 4.5 1.2 6.5L12 17.1l-5.7 3.2 1.2-6.5L2.7 9.3l6.5-.8z"/></svg>';
 const BPILL=`<span class="bp">${STAR}동생 pick</span>`;
 const tags=r=>(isBro(r.id)?BPILL:DEF_F.includes(r.id)?'<span class="tag def">원래 계획</span>':'<span class="tag auto">고른 곳</span>')+(r.rs==='req'||r.rs==='rec'?' <span class="tag">예약</span>':'')+(FORCE.has(r.id)?' <span class="tag">먼저 넣음</span>':'');
-const mvTxt=o=>{const f=L(o.from);let s=o.tr.w?`${f.n}에서 걸어서 ${o.tr.m}분`:`${f.n}에서 ${o.tr.d>4?'택시로':'택시나 MRT로'} 약 ${o.tr.m}분`;if(o.wait>4)s+=`, ${h5(o.st)} 문 열 때까지 ${o.wait}분쯤 기다려요`;return s;};
+const mvTxt=o=>{const f=L(o.from);let s=o.tr.w?`${f.n}에서 걸어서 ${o.tr.m}분`:`${f.n}에서 ${o.tr.d>4?'택시로':'택시나 MRT로'} 약 ${o.tr.m}분`;if(o.fx)s+=`. 예약은 ${h5(o.st)}예요`;else if(o.wait>4)s+=`, ${h5(o.st)} 문 열 때까지 ${o.wait}분쯤 기다려요`;return s;};
 const stopBody=o=>stopBody0(o)+wR(o.r);
 const stopBody0=o=>{const r=o.r;return `<p class="meta">${r.r?`<span>구글 ${rt(r)} (${fmt(r.rc)})</span>`:''}<span>2인 ${esc(r.cr)}</span>${r.qw>=15?`<span>줄 ${r.qw}분 안팎</span>`:''}</p><p class="mv"><a href="${dirL(o.from,r,o.tr.w?'walking':'transit')}">${esc(mvTxt(o))}</a></p>${r.tip?`<p>${hk(r.tip)}</p>`:''}<p><b>${r.t==='gift'?'살 것':r.t==='bar'?'마실 것':'먹을 것'}</b> ${hk(r.menu)}${r.av?`<br><b>피할 것</b> ${hk(r.av)}`:''}</p><div class="links">${lk('#r-'+r.id,'카드 보기')}<button type="button" class="lk needjs" data-mapr="${r.id}">지도에서 보기</button></div>`;};
 const sugg=(s,res)=>{
@@ -3408,7 +3437,7 @@ function slotLi(s,e,res){
  }
  const bc=e.out.some(o=>isBro(o.r.id))?' bro':'';
  const dn=DAYS[s.day].n,pk=o=>'p:'+o.r.id,mvd=o=>{const m=msOf(pk(o));return !!(m&&m.want&&m.d!==dn);},msx=o=>msOf(pk(o))&&!mvd(o)?' missed':'',ctl=o=>mvd(o)?msCtl(null,dn,o.r.n,h5(o.st),s.id,res,pk(o)):msCtl(pk(o),dn,o.r.n,h5(o.st),s.id,res,pk(o));
- if(e.out.length===1&&s.st!=='market'&&!s.ctx){const o=e.out[0];return `<li class="fd${bc}${msx(o)}"${id}><time>${h5(o.st)}</time><div><h4>${title}, ${nameH(o.r)} ${tags(o.r)}${mvTagP(o.r.id,dn)}${ib(o.r,{when:wt(DAYS[s.day],o.st)})}</h4>${wH(s.w)}${stopBody(o)}${ctl(o)}${alWent('p:'+o.r.id,dn)}${igCtl('p:'+o.r.id,dn)}${altR(o,s)}</div></li>`;}
+ if(e.out.length===1&&s.st!=='market'&&!s.ctx){const o=e.out[0];return `<li class="fd${bc}${msx(o)}"${id}><time>${h5(o.st)}</time><div><h4>${title}, ${nameH(o.r)} ${tags(o.r)}${mvTagP(o.r.id,dn)}${ib(o.r,{when:wt(DAYS[s.day],o.st)})}</h4>${wH(s.w)}${s.cx&&s.cx[o.r.id]?`<p class="note slcx">${hk(s.cx[o.r.id])}</p>`:''}${stopBody(o)}${ctl(o)}${alWent('p:'+o.r.id,dn)}${igCtl('p:'+o.r.id,dn)}${altR(o,s)}</div></li>`;}
  return `<li class="fd${bc}"${id}><time>${h5(e.out[0].st)}</time><div><h4>${title}</h4>${s.ctx?`<p>${s.ctx}</p>`:''}${wH(s.w)}<ol class="stops">${e.out.map(o=>`<li class="${isBro(o.r.id)?'bro':''}${msx(o)}"><time>${h5(o.st)}</time><div><h5>${nameH(o.r)} ${tags(o.r)}${mvTagP(o.r.id,dn)}${ib(o.r,{when:wt(DAYS[s.day],o.st)})}</h5>${stopBody(o)}${ctl(o)}${alWent('p:'+o.r.id,dn)}${igCtl('p:'+o.r.id,dn)}${altR(o,s)}</div></li>`).join('')}</ol>${s.st==='market'?`<p class="note">그 밖에 둘러보며 먹는 몫으로 NT$${fmt(s.al)}를 잡아 뒀어요.</p>`:''}${alWent(sgSlot(s)?'l:'+sgSlot(s):null,dn)}${altSlot(s)}</div></li>`;
 }
 const optLi=(it,P,uid,d)=>{const k=MSUI?msKeyF(it,d,P):null,oc=opCards(it,P,d.n);return `<li id="${uid}"${k&&msOf(k)?' class="missed"':''}><time>${hm(it.t)}</time><div><h4>${hkH(it.h)}${it.tag?` <span class="tag">${it.tag}</span>`:''}${it.loc&&PL[it.loc]?ib(it.loc,{when:wt(d,it.at?tm(it.at):it.t)}):''}</h4>${it.opts.map(([v,t])=>`<div class="opt ${P[it.q]===v?'on':'off'}" data-q="${it.q}" data-v="${v}">${hkH(t)}</div>`).join('')}${it.note?`<p class="note">${it.note}</p>`:''}${wH(it.w)}${it.links?`<div class="links">${it.links.join('')}</div>`:''}${oc}${msCtl(k,d.n,msNameF(it),it.at||hm(it.t),'',RES,MSUI&&!oc?rtKeyF(it,d,P):null)}${alWent(it.loc?'l:'+it.loc:null,d.n)}${igCtl(it.loc?'l:'+it.loc:null,d.n)}${altIt(it,d)}</div></li>`;};
@@ -4979,8 +5008,24 @@ function coOnPlan(d){
  if(!first&&prev&&prev.rev!==CO.plan.rev&&CO.plan.dev!==CO.dev)coToastPlan(CO.plan);
  coRender();
 }
+/* 바라는 점: 사람별로 골라 보기, 다른 사람이 새로 올린 글 표시(12/8 21시) */
+let CWF='all',CWIDS=null,CWIO=null,CWST=0;
+const cwSeen=()=>{const v=store.get('tpe26wseen');return typeof v==='string'?(Date.parse(v)||0):0;};
+const cwMine=w=>!!(w.local||(w.dev&&w.dev===CO.dev)||(CO.who&&w.who===CO.who));
+const cwNew=w=>!cwMine(w)&&(Date.parse(w.at)||0)>cwSeen();
+const cwName=w=>w.local?(w.who||CO.who||'나'):coWhoOf(w);
+const cwJosa=n=>{const c=n.charCodeAt(n.length-1);return c>=0xAC00&&c<=0xD7A3&&(c-0xAC00)%28>0?'이':'가';};
+const cwNav=()=>{const n=CO.wishes.filter(cwNew).length,a=$('.nav a[href="#team"]');if(a){a.classList.toggle('hasnew',n>0);if(n)a.title=`새 바라는 점 ${n}개`;else a.removeAttribute('title');}return n;};
+/* 목록이 화면에 3초 보이면 본 걸로 쳐요. 붙어 있던 새 글 표시는 다음에 목록을 다시 그릴 때 없어져요 */
+function cwWatch(){
+ const ul=$('#coWl');if(!ul||CWIO||!window.IntersectionObserver)return;
+ CWIO=new IntersectionObserver(es=>{es.forEach(e=>{clearTimeout(CWST);if(e.isIntersecting)CWST=setTimeout(()=>{const mx=CO.wishes.reduce((m,w)=>Math.max(m,Date.parse(w.at)||0),0);if(mx>cwSeen()){store.set('tpe26wseen',new Date(mx).toISOString());cwNav();}},3000);});},{threshold:.15});
+ CWIO.observe(ul);
+}
 function coOnW(arr){
  CO.wishes=arr.map(v=>({id:coStr(v.id,40),t:coStr(v.t,300),who:coStr(v.who,20),dev:coStr(v.dev,40),at:coStr(v.at,40),st:WSTK.includes(v.st)?v.st:'new',re:coStr(v.re,300)})).filter(w=>w.id&&w.t);
+ if(CWIDS){const nw=CO.wishes.filter(w=>!CWIDS.has(w.id)&&!cwMine(w));if(nw.length){const nm=cwName(nw[0]);showToast(`<span>${esc(nm)}${cwJosa(nm)} 바라는 점을 올렸어요</span><a href="#coWl">보기</a>`);}}
+ CWIDS=new Set(CO.wishes.map(w=>w.id));
  coRenderW();coRenderAI();coRenderPW();
 }
 async function coLoadH(){
@@ -5071,10 +5116,20 @@ function coRenderBar(extra){
 const coWErrOf=w=>{const c=CO.cfg||{};return !!(c.last_err&&!c.busy_at&&c.last_run_at&&Date.parse(c.last_run_at)>=Date.parse(w.at));};
 function coRenderW(){
  const ul=$('#coWl');if(!ul)return;
- const all=CO.localW.map(w=>Object.assign({local:1},w)).concat(CO.wishes);
+ const every=CO.localW.map(w=>Object.assign({local:1},w)).concat(CO.wishes);
+ /* 사람별 칩: 형, 동생 먼저. 누르면 그 사람이 올린 것만 보여요 */
+ const cnt=new Map(),nwc=new Map();every.forEach(w=>{const n=cwName(w);cnt.set(n,(cnt.get(n)||0)+1);if(!w.local&&cwNew(w))nwc.set(n,(nwc.get(n)||0)+1);});
+ const names=[...cnt.keys()].sort((a,b)=>(['형','동생'].indexOf(a)+1||9)-(['형','동생'].indexOf(b)+1||9));
+ if(CWF!=='all'&&!cnt.has(CWF))CWF='all';
+ let fb=$('#coWfl');if(!fb){fb=document.createElement('div');fb.id='coWfl';fb.className='cwf';fb.setAttribute('role','group');fb.setAttribute('aria-label','올린 사람별로 보기');ul.parentNode.insertBefore(fb,ul);
+  fb.addEventListener('click',e=>{const b=e.target.closest('[data-cwf]');if(!b)return;CWF=b.dataset.cwf;coRenderW();});}
+ fb.hidden=names.length<2;
+ fb.innerHTML=`<span class="cwfl">올린 사람</span><button type="button" class="chip" data-cwf="all" aria-pressed="${CWF==='all'}">전체 ${every.length}</button>`+names.map(n=>`<button type="button" class="chip" data-cwf="${esc(n)}" aria-pressed="${CWF===n}">${esc(n)} ${cnt.get(n)}${nwc.get(n)?`<i class="cwnb">새 글 ${nwc.get(n)}</i>`:''}</button>`).join('');
+ const all=CWF==='all'?every:every.filter(w=>cwName(w)===CWF);
+ cwNav();cwWatch();
  ul.innerHTML=all.length?all.slice(0,40).map(w=>{
-  const del=w.local||(CO.st==='in'&&w.dev&&w.dev===CO.dev);
-  return `<li><div class="cwh"><span class="cwst st-${w.st}">${WST[w.st]}</span><b>${esc(w.local?(w.who||'나'):coWhoOf(w))}</b><span class="cwt">${esc(coRel(w.at))}</span>${w.local?'<span class="tag">이 기기에만</span>':''}</div><p>${esc(w.t)}</p>${w.re?`<p class="cwre"><b>Claude</b> ${esc(w.re)}</p>`:''}${!w.local&&w.st==='new'&&coWErrOf(w)?'<p class="cwerr">Claude가 오류로 멈춰서 아직 못 했어요. 아래 Claude 정리 상태에 이유가 나와요.</p>':''}${del?`<button type="button" class="sbtn" data-co="wdel" data-w="${esc(w.id)}">지우기</button>`:''}</li>`;
+  const del=w.local||(CO.st==='in'&&w.dev&&w.dev===CO.dev),nm=cwName(w),nw=!w.local&&cwNew(w);
+  return `<li${nw?' class="cwnew"':''}><div class="cwh"><b class="cww${nm==='형'?' cwa':nm==='동생'?' cwb':''}">${esc(nm)}</b><span class="cwst st-${w.st}">${WST[w.st]}</span><span class="cwt">${esc(coRel(w.at))}</span>${nw?'<span class="cwnb">새 글</span>':''}${w.local?'<span class="tag">이 기기에만</span>':''}</div><p>${esc(w.t)}</p>${w.re?`<p class="cwre"><b>Claude</b> ${esc(w.re)}</p>`:''}${!w.local&&w.st==='new'&&coWErrOf(w)?'<p class="cwerr">Claude가 오류로 멈춰서 아직 못 했어요. 아래 Claude 정리 상태에 이유가 나와요.</p>':''}${del?`<button type="button" class="sbtn" data-co="wdel" data-w="${esc(w.id)}">지우기</button>`:''}</li>`;
  }).join(''):'<li class="cempty">아직 올라온 바라는 점이 없어요.</li>';
  const cp=$('#coWcp');if(cp)cp.hidden=!CO.localW.length||CO.st==='in';
  const up=$('#coWup');if(up)up.hidden=!(CO.localW.length&&CO.st==='in');

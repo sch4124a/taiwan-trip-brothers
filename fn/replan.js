@@ -5,7 +5,7 @@ const R=[{"id":"tl","n":"台北犁記 Taipei Leechi","sub":"펑리수, 전통 �
 const DEF_F=["jjz","yhb","sp","dtf","jgm","jsx","mmb","yct"];
 const BRO=["jcw","cst","lht","wpc","sh","okb","cjl","inn","rx","lsd","dhz","jd","mlr","tl","jp"];
 const WHYX={"sh":"펑리수는 101 다음에 들르는 佳德에서 사요. 써니힐스는 민생공원 쪽이라 오가는 데 40분쯤 더 걸려서 뺐어요."};
-const PIN={"sh":"-","jjz":"L1","cst":"S0","lht":"S1","yhb":"N1","dhz":"N1","rx":"B2","dtf":"L2","jgm":"S2","wpc":"S2b","jd":"S2b","jsx":"D2","cjl":"N2","sp":"B3","mmb":"L3","yct":"D3","tl":"S3a","jp":"S2","lts":"S2"};
+const PIN={"sh":"-","jjz":"L1","cst":"S0","lht":"S1","yhb":"N1","dhz":"N1","rx":"B2","dtf":"L2","jgm":"S2","wpc":"S2b","jd":"S2b","jsx":"D2","cjl":"N2","sp":"B3","mmb":"L3","yct":"D3","tl":"S3a","jp":"S2","lts":"S2","az":"S2c"};
 const AREAS=[["zs","중산, 숙소 근처"],["nx","닝샤, 다다오청"],["zn","중산 북쪽, 싱톈궁"],["tm","타이베이역, 시먼딩"],["ck","중정기념당, 용캉제"],["nj","난징둥루, 둔화, 민성"],["xy","101, 신이, 둥취"],["bt","베이터우"],["sl","스린"]];
 const AR={"wlg":"zs","jjz":"zs","jdl":"zs","silks":"zs","rx":"zs","okb":"zs","sp":"zn","xz":"zn","inn":"zn","yhb":"nx","cjl":"nx","fj":"nx","dhz":"nx","sl":"nx","lht":"nx","mmy":"nx","lhf":"nx","cj":"nx","lmd":"nx","cst":"tm","lsd":"tm","kkh":"tm","jcw":"tm","az":"tm","kk":"tm","yf":"tm","fh":"tm","dtf":"ck","hz":"ck","kc":"ck","jgm":"ck","fs":"ck","dy":"ck","mmq":"ck","wpc":"xy","sy":"xy","tx":"xy","jsx":"nj","jd":"nj","dsl":"nj","zfy":"nj","yy":"nj","sh":"nj","mmb":"bt","mlr":"bt","yct":"bt","gvr":"bt","xx":"sl","zj":"sl","tl":"zs","jp":"ck","kvb":"zs","ssw":"zs","jhl":"zs","bkb":"zs","hko":"tm","thx":"tm","tib":"xy","bmd":"xy","lmr":"xy","ron":"xy","cal":"tm","ddx":"tm","lsn":"tm","hhm":"zs","cno":"zs","ttl":"tm","wjz":"tm","yzn":"tm","zgr":"nx","gzw":"nx","smd":"nx","gjx":"nx","shd":"zs","mlc":"zs","swz":"nx","dtx":"ck","lzn":"ck","mta":"ck","hkx":"ck","kbs":"xy","ttc":"xy","jdx":"nj","zzf":"nj","zns":"zn","lsh":"zn","tbw":"bt","mhn":"bt","hdl":"tm","bhs":"tm","jlj":"zs","wdg":"tm","zjm":"tm","bbs":"nx","zxh":"nx","wly":"ck","cyg":"ck","wlx":"xy","mlx":"xy","hjj":"nj","ghj":"nj","cng":"zn","s2x":"bt","lts":"ck"};
 const ALTR={"cst":["cal","ddx","lsn","hdl","bhs"],"jjz":["hhm","cno","wlg","jlj"],"az":["ttl","wjz","yzn","wdg","zjm"],"yhb":["zgr","fj","bbs","zxh"],"dhz":["gzw","smd","gjx","bbs","zxh"],"cjl":["gzw","smd","gjx","bbs","zxh"],"rx":["shd","mlc","swz","bbs","zxh"],"dtf":["kc","dtx","lzn","wly","cyg"],"jgm":["mta","hkx","cyg","wly"],"wpc":["kbs","ttc","wlx","mlx"],"jsx":["jdx","zzf","dsl","ghj","hjj"],"sp":["zns","lsh","cng"],"mmb":["tbw","mhn","mlr","s2x"],"yct":["tbw","mhn","mlr","s2x"]};
@@ -141,13 +141,17 @@ const MD={breakfast:35,lunch:40,dinner:40,market:20,sweet:30,late:35,bar:45};
 const CAP={breakfast:1,lunch:2,dinner:2,market:4,sweet:3,late:2,bar:1};
 const QS=['q1','q2','q3','q5','q8','q9','q10'];
 const DEFP={q1:'a',q2:'a',q3:'b',q5:'A',q8:'a',q9:'x',q10:'a'};
+/* 12/9 저녁 예약(12/8 밤에 형이 예약): 無老鍋 중산점 20:30. 고른 맛집에 이 집이 있으면 12/9 저녁 칸을 예약 시간에 고정하고,
+ 마사지는 그 앞(18:45, 90분이면 20:15에 끝나요)으로 당겨요. 저녁 칸에는 이 집만 들어가요 */
+const RSV2={id:'wlg',at:'20:30',mas:'18:45'};
 const D2T={A:'대표 명소와 딤섬, 빨간선으로 하루',B:'기념당과 딤섬, 시먼딩과 용산사',C:'딤섬 먹고 고궁박물원',D:'딤섬 먹고 쉬는 날',E:'지우펀, 스펀 하루 투어'};
 
-function sk(P){
+function sk(P,sel){
  const F=(t,h,p,o)=>Object.assign({k:'f',t:tm(t),h,p:p||''},o||{});
  const O=(t,h,q,opts,o)=>Object.assign({k:'o',t:tm(t),h,q,opts},o||{});
  const S=(id,st,label,s,e,prev,next,o)=>Object.assign({k:'s',id,st,label,s:tm(s),e:tm(e),prev,next,md:MD[st],cap:CAP[st],al:0},o||{});
  const c5=P.q5,q2=P.q2,mas={a:'r33',b:'vsp',c:'jn',d:'okr'}[P.q8];
+ const rv=sel&&sel.indexOf(RSV2.id)>=0?RSV2:null;
  const d1=[],d2=[],d3=[],d4=[];
  /* day 1 */
  d1.push(F('09:35','인천 2터미널 출발, 진에어 LJ171','타오위안 1터미널 11:30 도착. 대만은 한국보다 1시간 늦어요. 입국카드(TWAC)는 출발 전에 써 두기(도착 7일 전부터 열려요).',{w:['twac','meat','vape','pb'],links:[lk('https://twac.immigration.gov.tw/','입국카드 TWAC 쓰기')]}));
@@ -197,13 +201,17 @@ function sk(P){
   d2.push(F('13:00','호텔에서 낮잠, 사우나','오쿠라 사우나는 06~24시예요.',{loc:'okr'}));
   d2.push(S('S2','sweet','오후 간식','15:30','17:00','okr','okr',{hide:1,md:40,cap:2}));
  }
- d2.push(S('D2','dinner','저녁',c5==='E'?'18:30':'17:30',c5==='E'?'20:15':'19:30',{A:'t101',B:'ls',C:'npm',D:'okr',E:'tms'}[c5],mas,{al:1500}));
- d2.push(O(c5==='E'?'20:30':'19:45','전신 마사지, 둘이 같이','q8',[
+ /* 예약이 있으면: 101 다음 → (마사지 전에 들를 곳) → 마사지 → 20:30 저녁. 없으면: 저녁 → 마사지 */
+ if(rv&&c5==='A')d2.push(S('S2c','sweet','마사지 전에 들를 곳','17:35','18:45','dz',mas,{hide:1,md:60,cap:1,cx:{az:'佳德 앞 난징싼민역(G18)에서 초록선을 타면 시먼역(G12)까지 갈아타지 않고 6정거장, 13분쯤이에요. 무지개 횡단보도가 시먼역 6번 출구 바로 앞이에요. 먹고 나면 시먼역에서 중산역(G14)까지 2정거장이고, 18:45 마사지까지 걸어가요. 늦어지면 여기는 건너뛰어요.'}}));
+ if(!rv)d2.push(S('D2','dinner','저녁',c5==='E'?'18:30':'17:30',c5==='E'?'20:15':'19:30',{A:'t101',B:'ls',C:'npm',D:'okr',E:'tms'}[c5],mas,{al:1500}));
+ const mt=rv?rv.mas:c5==='E'?'20:30':'19:45';
+ d2.push(O(mt,'전신 마사지, 둘이 같이','q8',[
   ['a','<b>A</b>Relax 33. 오쿠라에서 걸어서 2분(약 100m), 건물 11층. 10~24시, 1인 NT$1,800~3,800(코스별).'],
   ['b','<b>B</b>村之閣 The Village Spa. 일본풍 공간, 스웨디시 오일, 10~04시, Klook 판매. 택시 5분.'],
   ['c','<b>C</b>江南足體養生會館. 60분 약 NT$950(현금), 끝나면 루러우판과 닭국을 줘요. 택시 5분.'],
-  ['d','<b>D</b>마사지 없이 호텔 사우나.']],{tag:'예약',loc:mas,at:c5==='E'?'20:30':'19:45',mw:P.q8==='d'?'호텔 사우나':'전신 마사지'}));
- const ls=P.q8==='d'?(c5==='E'?'20:20':'19:40'):(c5==='E'?'22:10':'21:30');
+  ['d','<b>D</b>마사지 없이 호텔 사우나.']],Object.assign({tag:'예약',loc:mas,at:mt,mw:P.q8==='d'?'호텔 사우나':'전신 마사지'},rv&&P.q8!=='d'?{note:'저녁 예약이 20:30이라 마사지를 먼저 받아요. 90분 코스면 20:15에 끝나고 식당까지 걸어서 5분이에요. 마사지를 다른 시간으로 잡아 뒀다면 18:45로 바꿔 주세요.'}:{})));
+ if(rv)d2.push(S('D2','dinner','저녁, 20:30 예약','20:20','22:15',mas,'okr',{al:1500,fix:tm(rv.at),only:rv.id}));
+ const ls=rv?'22:15':P.q8==='d'?(c5==='E'?'20:20':'19:40'):(c5==='E'?'22:10':'21:30');
  /* 12/9 밤 술 한잔(형 제안, 동생이 정해요). '안 가요'(x)면 일정에 나오지 않아요 */
  const q9=P.q9&&P.q9!=='x'?P.q9:'',bar={a:'kvb',b:'ssw',c:'jhl'}[q9];
  if(q9)d2.push(O(ls,'술 한잔, 형 제안','q9',[
@@ -242,7 +250,7 @@ function sk(P){
 }
 
 /* ---------- planner ---------- */
-const compat=(s,r)=>r.sl.includes(s.st);
+const compat=(s,r)=>r.sl.includes(s.st)&&(!s.only||s.only===r.id);
 const capOK=(s,list)=>{
  if(list.length>s.cap)return false;
  if(s.st==='breakfast')return list.length<=1;
@@ -256,15 +264,15 @@ const walk=(s,seq,from,start,nx,slack)=>{
   const sweet=r.t==='sweet'||r.t==='gift';if(sw&&!sweet)pen+=12;if(sweet)sw=true;
   const tr=trv(pos,r);const arr=t+tr.m;let ok=null;
   for(const [o,c] of ivs(r,s.dow)){
-   const st=Math.max(arr,o);
+   const st=Math.max(arr,o,(!out.length&&s.fix)||0);
    if(st-arr>40)continue;
    if(st+r.qw>c-25)continue;
    const end=st+r.qw+r.du;
    if(end>c+10)continue;
-   ok={st,end,wait:st-arr};break;
+   ok={st,end,wait:st-arr,fx:!out.length&&s.fix&&st===s.fix?1:0};break;
   }
   if(!ok)return null;
-  cost+=tr.m+ok.wait;out.push({r,from:pos,tr,st:ok.st,end:ok.end,wait:ok.wait});t=ok.end;pos=r;
+  cost+=tr.m+ok.wait;out.push({r,from:pos,tr,st:ok.st,end:ok.end,wait:ok.wait,fx:ok.fx});t=ok.end;pos=r;
  }
  const back=nx?trv(pos,nx).m:0;
  if(t+back>s.e+slack)return null;
@@ -275,7 +283,7 @@ const perms=a=>{if(a.length<=1)return[a.slice()];const o=[];a.forEach((x,i)=>{pe
 
 function planAll(P,sel,opt){
  const force=(opt&&opt.force)||new Set(),offDay=(opt&&opt.offDay)||new Map(),cut=opt&&typeof opt.cut==='number'?opt.cut:-1;
- const days=sk(P),slots=[];
+ const days=sk(P,sel),slots=[];
  days.forEach((d,di)=>d.items.forEach(it=>{if(it.k==='s'){it.day=di;it.dow=d.dow;slots.push(it);}}));
  const byId=new Map(slots.map(s=>[s.id,s]));
  const cache=new Map();
@@ -296,9 +304,12 @@ function planAll(P,sel,opt){
  items.forEach(r=>{
   const md=offDay.get(r.id)||0;
   const all=slots.filter(s=>compat(s,r)&&(!md||(s.day+1!==md&&!past(s)))&&best(s,[r]));
-  if(md){feas.set(r.id,all);return;}
+  /* 예약한 집은 예약 칸에만 */
+  const os=slots.find(s=>s.only===r.id);
+  if(os){feas.set(r.id,all.includes(os)?[os]:[]);return;}
+  const ps=PIN[r.id]&&PIN[r.id]!=='-'&&!force.has(r.id)?byId.get(PIN[r.id]):null;
+  if(md){feas.set(r.id,ps&&all.includes(ps)?[ps]:all);return;}
   if(PIN[r.id]==='-'&&!force.has(r.id)){feas.set(r.id,[]);return;}
-  const ps=PIN[r.id]&&!force.has(r.id)?byId.get(PIN[r.id]):null;
   feas.set(r.id,ps&&all.includes(ps)?[ps]:all);
  });
  items.sort((a,b)=>feas.get(a.id).length-feas.get(b.id).length||tier(b)-tier(a)||(a.id<b.id?-1:1));
