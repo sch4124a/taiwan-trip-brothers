@@ -1032,12 +1032,18 @@ dialog.trbig::backdrop{background:var(--bg)}
 .tbk{margin:0;font-size:18px;color:var(--mut)}
 .tba{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
 @media (prefers-reduced-motion:reduce){.trbusy .spin{animation:none}}
+
+/* 지금 일정으로 */
+.fabs .fab.now{background:var(--blue);color:var(--bg)}
+.tl>li.nowfl{animation:nowfl 2.8s ease}
+@keyframes nowfl{0%,55%{box-shadow:0 0 0 3px var(--blue);border-radius:14px}100%{box-shadow:0 0 0 0 transparent}}
+@media (prefers-reduced-motion:reduce){.tl>li.nowfl{animation:none;outline:3px solid var(--blue);outline-offset:4px;border-radius:14px}}
 </style>
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs>
 <symbol id="i-dir" viewBox="0 0 24 24"><path d="M21.71 11.29l-9-9a1 1 0 0 0-1.42 0l-9 9a1 1 0 0 0 0 1.42l9 9a1 1 0 0 0 1.42 0l9-9a1 1 0 0 0 0-1.42zM14 14.5V12h-4v3H8v-4a1 1 0 0 1 1-1h5V7.5l3.5 3.5-3.5 3.5z"/></symbol>
-<symbol id="i-up" viewBox="0 0 24 24"><path d="M12 4 5 11l1.41 1.41L11 7.83V20h2V7.83l4.59 4.58L19 11z"/></symbol><symbol id="i-wsun" viewBox="0 0 24 24"><path d="M6.76 4.84l-1.8-1.79-1.41 1.41 1.79 1.79 1.42-1.41zM4 10.5H1v2h3v-2zm9-9.95h-2V3.5h2V.55zm7.45 3.91l-1.41-1.41-1.79 1.79 1.41 1.41 1.79-1.79zm-3.21 13.7l1.79 1.8 1.41-1.41-1.8-1.79-1.4 1.4zM20 10.5v2h3v-2h-3zm-8-5c-3.31 0-6 2.69-6 6s2.69 6 6 6 6-2.69 6-6-2.69-6-6-6zm-1 16.95h2V19.5h-2v2.95zm-7.45-3.91l1.41 1.41 1.79-1.8-1.41-1.41-1.79 1.8z"/></symbol><symbol id="i-wmoon" viewBox="0 0 24 24"><path d="M12 3c-4.97 0-9 4.03-9 9s4.03 9 9 9 9-4.03 9-9c0-.46-.04-.92-.1-1.36-.98 1.37-2.58 2.26-4.4 2.26-2.98 0-5.4-2.42-5.4-5.4 0-1.81.89-3.42 2.26-4.4-.44-.06-.9-.1-1.36-.1z"/></symbol><symbol id="i-wcld" viewBox="0 0 24 24"><path d="M19.35 10.04C18.67 6.59 15.64 4 12 4 9.11 4 6.6 5.64 5.35 8.04 2.34 8.36 0 10.91 0 14c0 3.31 2.69 6 6 6h13c2.76 0 5-2.24 5-5 0-2.64-2.05-4.78-4.65-4.96z"/></symbol><symbol id="i-wcs" viewBox="0 0 24 24"><path d="M19.35 10.04C18.67 6.59 15.64 4 12 4 9.11 4 6.6 5.64 5.35 8.04 2.34 8.36 0 10.91 0 14c0 3.31 2.69 6 6 6h13c2.76 0 5-2.24 5-5 0-2.64-2.05-4.78-4.65-4.96zM19 18H6c-2.21 0-4-1.79-4-4s1.79-4 4-4 4 1.79 4 4h2c0-2.76-1.86-5.08-4.4-5.78C8.61 6.88 10.2 6 12 6c3.03 0 5.5 2.47 5.5 5.5v.5H19c1.65 0 3 1.35 3 3s-1.35 3-3 3z"/></symbol><symbol id="i-wrain" viewBox="0 0 24 24"><path transform="translate(2 0) scale(.84)" d="M19.35 10.04C18.67 6.59 15.64 4 12 4 9.11 4 6.6 5.64 5.35 8.04 2.34 8.36 0 10.91 0 14c0 3.31 2.69 6 6 6h13c2.76 0 5-2.24 5-5 0-2.64-2.05-4.78-4.65-4.96z"/><path d="M8 18.2l1.5.5-1 3-1.5-.5zM12 18.2l1.5.5-1 3-1.5-.5zM16 18.2l1.5.5-1 3-1.5-.5z"/></symbol><symbol id="i-wthu" viewBox="0 0 24 24"><path transform="translate(2 0) scale(.84)" d="M19.35 10.04C18.67 6.59 15.64 4 12 4 9.11 4 6.6 5.64 5.35 8.04 2.34 8.36 0 10.91 0 14c0 3.31 2.69 6 6 6h13c2.76 0 5-2.24 5-5 0-2.64-2.05-4.78-4.65-4.96z"/><path d="M12.6 17.4 10 21.2h2l-.8 2.8 3.4-4.3h-2.1l1-2.3z"/></symbol><symbol id="i-wfog" viewBox="0 0 24 24"><path d="M3 8h18v2H3zM5 12h14v2H5zM3 16h18v2H3z"/></symbol><symbol id="i-wfit" viewBox="0 0 24 24"><path d="M8.2 3 3 5.5l1.9 4.1 2.1-.9V21h10V8.7l2.1.9L21 5.5 15.8 3c-.5 1.6-2 2.7-3.8 2.7S8.7 4.6 8.2 3z"/></symbol><symbol id="i-tr" viewBox="0 0 24 24"><path d="m12.9 15.1-2.6-2.5.1-.1A17.5 17.5 0 0 0 14.1 6H17V4h-7V2H8v2H1v2h11.2c-.7 1.9-1.8 3.8-3.2 5.4-.9-1-1.7-2.2-2.3-3.4h-2c.7 1.6 1.7 3.2 3 4.6l-5.1 5L4 19l5-5 3.1 3.1.8-2zM18.5 10h-2L12 22h2l1.1-3h4.8l1.1 3h2l-4.5-12zm-2.6 7 1.6-4.3 1.6 4.3h-3.2z"/></symbol><symbol id="i-srch" viewBox="0 0 24 24"><path d="M15.5 14h-.79l-.28-.27A6.47 6.47 0 0 0 16 9.5 6.5 6.5 0 1 0 9.5 16c1.61 0 3.09-.59 4.23-1.57l.27.28v.79l5 4.99L20.49 19l-4.99-5zm-6 0C7.01 14 5 11.99 5 9.5S7.01 5 9.5 5 14 7.01 14 9.5 11.99 14 9.5 14z"/></symbol>
+<symbol id="i-up" viewBox="0 0 24 24"><path d="M12 4 5 11l1.41 1.41L11 7.83V20h2V7.83l4.59 4.58L19 11z"/></symbol><symbol id="i-wsun" viewBox="0 0 24 24"><path d="M6.76 4.84l-1.8-1.79-1.41 1.41 1.79 1.79 1.42-1.41zM4 10.5H1v2h3v-2zm9-9.95h-2V3.5h2V.55zm7.45 3.91l-1.41-1.41-1.79 1.79 1.41 1.41 1.79-1.79zm-3.21 13.7l1.79 1.8 1.41-1.41-1.8-1.79-1.4 1.4zM20 10.5v2h3v-2h-3zm-8-5c-3.31 0-6 2.69-6 6s2.69 6 6 6 6-2.69 6-6-2.69-6-6-6zm-1 16.95h2V19.5h-2v2.95zm-7.45-3.91l1.41 1.41 1.79-1.8-1.41-1.41-1.79 1.8z"/></symbol><symbol id="i-wmoon" viewBox="0 0 24 24"><path d="M12 3c-4.97 0-9 4.03-9 9s4.03 9 9 9 9-4.03 9-9c0-.46-.04-.92-.1-1.36-.98 1.37-2.58 2.26-4.4 2.26-2.98 0-5.4-2.42-5.4-5.4 0-1.81.89-3.42 2.26-4.4-.44-.06-.9-.1-1.36-.1z"/></symbol><symbol id="i-wcld" viewBox="0 0 24 24"><path d="M19.35 10.04C18.67 6.59 15.64 4 12 4 9.11 4 6.6 5.64 5.35 8.04 2.34 8.36 0 10.91 0 14c0 3.31 2.69 6 6 6h13c2.76 0 5-2.24 5-5 0-2.64-2.05-4.78-4.65-4.96z"/></symbol><symbol id="i-wcs" viewBox="0 0 24 24"><path d="M19.35 10.04C18.67 6.59 15.64 4 12 4 9.11 4 6.6 5.64 5.35 8.04 2.34 8.36 0 10.91 0 14c0 3.31 2.69 6 6 6h13c2.76 0 5-2.24 5-5 0-2.64-2.05-4.78-4.65-4.96zM19 18H6c-2.21 0-4-1.79-4-4s1.79-4 4-4 4 1.79 4 4h2c0-2.76-1.86-5.08-4.4-5.78C8.61 6.88 10.2 6 12 6c3.03 0 5.5 2.47 5.5 5.5v.5H19c1.65 0 3 1.35 3 3s-1.35 3-3 3z"/></symbol><symbol id="i-wrain" viewBox="0 0 24 24"><path transform="translate(2 0) scale(.84)" d="M19.35 10.04C18.67 6.59 15.64 4 12 4 9.11 4 6.6 5.64 5.35 8.04 2.34 8.36 0 10.91 0 14c0 3.31 2.69 6 6 6h13c2.76 0 5-2.24 5-5 0-2.64-2.05-4.78-4.65-4.96z"/><path d="M8 18.2l1.5.5-1 3-1.5-.5zM12 18.2l1.5.5-1 3-1.5-.5zM16 18.2l1.5.5-1 3-1.5-.5z"/></symbol><symbol id="i-wthu" viewBox="0 0 24 24"><path transform="translate(2 0) scale(.84)" d="M19.35 10.04C18.67 6.59 15.64 4 12 4 9.11 4 6.6 5.64 5.35 8.04 2.34 8.36 0 10.91 0 14c0 3.31 2.69 6 6 6h13c2.76 0 5-2.24 5-5 0-2.64-2.05-4.78-4.65-4.96z"/><path d="M12.6 17.4 10 21.2h2l-.8 2.8 3.4-4.3h-2.1l1-2.3z"/></symbol><symbol id="i-wfog" viewBox="0 0 24 24"><path d="M3 8h18v2H3zM5 12h14v2H5zM3 16h18v2H3z"/></symbol><symbol id="i-wfit" viewBox="0 0 24 24"><path d="M8.2 3 3 5.5l1.9 4.1 2.1-.9V21h10V8.7l2.1.9L21 5.5 15.8 3c-.5 1.6-2 2.7-3.8 2.7S8.7 4.6 8.2 3z"/></symbol><symbol id="i-tr" viewBox="0 0 24 24"><path d="m12.9 15.1-2.6-2.5.1-.1A17.5 17.5 0 0 0 14.1 6H17V4h-7V2H8v2H1v2h11.2c-.7 1.9-1.8 3.8-3.2 5.4-.9-1-1.7-2.2-2.3-3.4h-2c.7 1.6 1.7 3.2 3 4.6l-5.1 5L4 19l5-5 3.1 3.1.8-2zM18.5 10h-2L12 22h2l1.1-3h4.8l1.1 3h2l-4.5-12zm-2.6 7 1.6-4.3 1.6 4.3h-3.2z"/></symbol><symbol id="i-now" viewBox="0 0 24 24"><path d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20zm0 18a8 8 0 1 1 0-16 8 8 0 0 1 0 16zm.5-13H11v6l5.25 3.15.75-1.23-4.5-2.67V7z"/></symbol><symbol id="i-srch" viewBox="0 0 24 24"><path d="M15.5 14h-.79l-.28-.27A6.47 6.47 0 0 0 16 9.5 6.5 6.5 0 1 0 9.5 16c1.61 0 3.09-.59 4.23-1.57l.27.28v.79l5 4.99L20.49 19l-4.99-5zm-6 0C7.01 14 5 11.99 5 9.5S7.01 5 9.5 5 14 7.01 14 9.5 11.99 14 9.5 14z"/></symbol>
 <symbol id="i-ai" viewBox="0 0 24 24"><path d="M19 9l1.25-2.75L23 5l-2.75-1.25L19 1l-1.25 2.75L15 5l2.75 1.25L19 9zm-7.5.5L9 4 6.5 9.5 1 12l5.5 2.5L9 20l2.5-5.5L17 12l-5.5-2.5zM19 15l-1.25 2.75L15 19l2.75 1.25L19 23l1.25-2.75L23 19l-2.75-1.25L19 15z"/></symbol>
 <symbol id="i-home" viewBox="0 0 24 24"><path d="M10 20v-6h4v6h5v-8h3L12 3 2 12h3v8z"/></symbol>
 <symbol id="i-pin" viewBox="0 0 24 24"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5a2.5 2.5 0 1 1 0-5 2.5 2.5 0 0 1 0 5z"/></symbol>
@@ -1064,7 +1070,7 @@ dialog.trbig::backdrop{background:var(--bg)}
 <header class="band top"><div class="in">
   <p class="when">12월 8일 화요일부터 11일 금요일까지, 형제 둘이서</p>
   <h1>타이베이, 빨간&nbsp;선 따라 3박&nbsp;4일</h1>
-  <p class="upd">12월 8일 20:40 업데이트. 동생 화면의 시간이 이보다 이르면 새로고침하세요.</p>
+  <p class="upd">12월 8일 20:44 업데이트. 동생 화면의 시간이 이보다 이르면 새로고침하세요.</p>
   <p class="lead">푹 쉬고, 잘 먹고, 처음 가는 타이베이에서 꼭 볼 건 보는 일정이에요. 지난번 계획을 12월 1일 기준 자료로 하나씩 다시 확인했고, 바뀐 곳은 맨 아래 <a href="#changes">바뀐 점</a>에 모아 뒀어요.</p>
   <div class="kpi">
     <div><b id="dday">12월 8일</b><span id="ddl">출발</span></div>
@@ -1942,6 +1948,7 @@ Thank you,
       <li>닭 요리가 겹쳐서 둘째 날 저녁을 <b>해산물 빕 구르망</b>으로 바꾸고, 쌍월식품사는 셋째 날 베이터우점 점심으로 옮겼어요.</li>
     </ul></div>
     <div class="grp add"><h3><i></i>더함</h3><ul>
+      <li><b>지금 일정으로</b>. 오른쪽 아래 파란 시계 버튼을 누르면 지금 대만 시간에 하고 있는 일정 줄로 바로 가요</li>
       <li><b>번역기</b>. 맨 위 메뉴의 번역이나 오른쪽 아래 번역 버튼을 누르면 열려요. 한국어와 대만 중국어를 글자나 말로 옮기고, 메뉴판을 찍으면 줄마다 한자, 한글 발음, 뜻, 값을 적어 줘요. 자주 쓰는 말은 누르면 크게 보여 주고 읽어 줘요</li>
       <li><b>선택지 장소 카드</b>. 저녁 시작, 밤, 마사지, 술 한잔에서 고른 곳이 그 줄 아래에 카드로 떠요. 뭐가 있는지, 가는 길, 사진과 리뷰를 보고 별과 리뷰도 거기서 남겨요</li>
       <li><b>동생 pick, 甜滿<span class="yr"> (톈만)</span> L'Atelier Lotus</b>. 용캉제 골목의 누가 크래커 가게예요. 12/9 용캉제 산책 칸에 넣었어요. 현금만 받아요</li>
@@ -2103,7 +2110,7 @@ Thank you,
  </form>
 </dialog>
 
-<div class="fabs needjs away" id="fabs"><button type="button" class="fab trf" id="trFab" aria-label="번역기" title="번역"><svg class="ii" aria-hidden="true"><use href="#i-tr"/></svg></button><button type="button" class="fab" id="sOpen" aria-label="페이지 안 검색" title="검색"><svg class="ii" aria-hidden="true"><use href="#i-srch"/></svg></button><button type="button" class="fab top" id="toTop" aria-label="맨 위로" title="맨 위로"><svg class="ii" aria-hidden="true"><use href="#i-up"/></svg></button></div>
+<div class="fabs needjs away" id="fabs"><button type="button" class="fab trf" id="trFab" aria-label="번역기" title="번역"><svg class="ii" aria-hidden="true"><use href="#i-tr"/></svg></button><button type="button" class="fab" id="sOpen" aria-label="페이지 안 검색" title="검색"><svg class="ii" aria-hidden="true"><use href="#i-srch"/></svg></button><button type="button" class="fab now" id="nowFab" aria-label="지금 일정으로 가기" title="지금 일정"><svg class="ii" aria-hidden="true"><use href="#i-now"/></svg></button><button type="button" class="fab top" id="toTop" aria-label="맨 위로" title="맨 위로"><svg class="ii" aria-hidden="true"><use href="#i-up"/></svg></button></div>
 <div class="ss" id="sSheet" role="dialog" aria-modal="true" aria-label="페이지 안 검색" hidden><div class="ssh"><label for="sQ" class="vh">검색어</label><input id="sQ" type="search" placeholder="식당, 장소, 준비물, 예약…" autocomplete="off" enterkeyhint="search"><button type="button" id="sClose">닫기</button></div><div class="ssb" id="sRes"></div></div>
 
 <footer class="band"><div class="in"><p>12월 1일에 정리했어요. 영업시간과 가격은 바뀔 수 있으니 출발 전날 구글 지도에서 한 번 더 확인하세요. 선택과 체크 표시는 이 기기 브라우저에만 저장돼요.</p></div></footer>
@@ -4440,6 +4447,34 @@ function renderSight(res){
 }
 /* 대안 목록의 카드 보기(#sg-…): 닫힌 폴더면 열고 가요 */
 const sgOpen=id=>{const s=SGM[id.replace(/^sg-/,'')];if(!s||!RES)return;SV[s.g]=true;renderSight(RES);};
+
+/* ===================== 지금 일정으로 (12/8 19:45) =====================
+ 오른쪽 아래 시계 버튼(검색과 맨 위로 사이). 지금 대만 시간에 하고 있는 일정, 곧 가장 최근에 시작한 줄로 가서 잠깐 표시해요.
+ 자정 넘는 밤 일정(25:00 같은)도 날짜를 이어서 세요. 여행 전이면 첫 일정, 끝났으면 마지막 일정으로 가요 */
+function nowRow(){
+ if(!RES)return null;
+ const now=tripNow();let best=null,first=null,last=null;
+ RES.days.forEach(d=>{let i=0;dayRows(d,RES).forEach(it=>{
+  if(it.k==='m'||it.k==='g')return;
+  const uid='it-'+d.n+'-'+(i++),el=document.getElementById(it.k==='s'?'slot-'+it.id:uid);if(!el)return;
+  let st;if(it.k==='s'){const e=RES.ev.get(it.id);st=e&&e.out.length?e.out[0].st:it.s;}else st=it.at?tm(it.at):it.t;
+  if(typeof st!=='number'||isNaN(st))return;
+  const r={el,abs:(d.n-1)*1440+st,d,st};if(!first)first=r;last=r;if(r.abs<=now)best=r;
+ });});
+ if(!first)return null;
+ return {row:best||first,before:!best,after:!!last&&now>last.abs+240};
+}
+function goNow(){
+ const r=nowRow();if(!r){showToast('<span>일정을 아직 못 불러왔어요</span>');return;}
+ let rm=false;try{rm=matchMedia('(prefers-reduced-motion: reduce)').matches;}catch(e){}
+ const nav=$('.nav'),off=(nav?nav.getBoundingClientRect().height:0)+12,el=r.row.el;
+ scrollTo({top:Math.max(0,el.getBoundingClientRect().top+scrollY-off),behavior:rm?'auto':'smooth'});
+ el.classList.remove('nowfl');void el.offsetWidth;el.classList.add('nowfl');setTimeout(()=>el.classList.remove('nowfl'),2800);
+ const h=el.querySelector('h4');let nm=h?h.textContent.replace(/\s+/g,' ').trim():'';if(nm.length>26)nm=nm.slice(0,25)+'…';
+ showToast(`<span>${r.before?'여행 전이라 첫 일정으로 왔어요':r.after?'여행이 끝났어요. 마지막 일정이에요':`지금 일정: ${esc(r.row.d.md)} ${esc(nm)}`}</span>`);
+ const b=$('#nowFab');if(b)b.blur();
+}
+document.addEventListener('click',e=>{if(!e.target.closest('#nowFab'))return;e.preventDefault();goNow();});
 
 /* 동생이 고르기 칸의 선택지 (build.py가 만들어요) */
 const OPTS={"q1": {"leg": "12/8 공항에서 호텔", "v": [["a", "공항 MRT와 택시", "NT$500"], ["b", "택시 직행", "NT$1,300"]]}, "q2": {"leg": "12/8 저녁", "v": [["a", "다다오청 일몰과 닝샤 야시장", "택시 NT$150"], ["b", "닝샤 야시장만", "0"], ["c", "호텔 근처에서 가볍게", "0"]]}, "q3": {"leg": "12/8 밤", "v": [["a", "발마사지 40분", "NT$1,700"], ["b", "호텔 사우나, 일찍 자기", "0"]]}, "q5": {"leg": "12/9 하루 코스", "v": [["A", "A 중정기념당, 용캉제, 101", "NT$1,400"], ["B", "B 시먼딩, 용산사", "NT$200"], ["C", "C 고궁박물원", "NT$1,400"], ["D", "D 딤섬 먹고 호텔에서 쉬기", "NT$200"], ["E", "E 지우펀, 스펀 투어", "약 NT$3,800"]]}, "q8": {"leg": "12/9 마사지", "v": [["a", "Relax 33, 90분 안팎", "약 NT$5,200"], ["b", "村之閣, 90분", "약 NT$5,000"], ["c", "江南, 60분", "NT$2,000"], ["d", "마사지 생략", "0"]]}, "q9": {"leg": "12/9 밤 술 한잔 (형 제안, 동생이 정해요)", "v": [["x", "셋 다 안 가요", "0"], ["a", "Kavalan Whisky Bar, 대만 위스키", "약 NT$2,400"], ["b", "SoShow, 대만 재료 칵테일", "약 NT$2,000"], ["c", "金喝咾 熱炒, 볶음 안주와 대만 맥주", "약 NT$1,500"]]}, "q10": {"leg": "12/11 공항 가는 차", "v": [["a", "호텔 통해 택시", "약 NT$1,300"], ["b", "호텔 공항 차량", "NT$2,800"]]}};
