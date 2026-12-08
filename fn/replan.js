@@ -117,6 +117,8 @@ const RM={};R.forEach(r=>{RM[r.id]=r;});
 const tm=s=>{const a=String(s).split(':');return +a[0]*60+ +a[1];};
 const hm=m=>{m=Math.round(m);const h=Math.floor(m/60),mm=m%60;return String(h%24).padStart(2,'0')+':'+String(mm).padStart(2,'0');};
 const h5=m=>hm(Math.round(m/5)*5);
+/* 시각 뒤 조사: 18:00으로, 09:45로 (끝 숫자를 읽는 소리에 맞춰요) */
+const tmRo=t=>String(t)+(/[036]$/.test(String(t))?'으로':'로');
 const rt=r=>Number(r.r).toFixed(1);
 const ivs=(r,dow)=>{const s=(r.h||{})[dow];if(!s)return[];return s.split(',').map(x=>x.split('-').map(tm));};
 const hav=(a,b)=>{const k=Math.PI/180,dA=(b.lat-a.lat)*k,dO=(b.lng-a.lng)*k;const x=Math.sin(dA/2)**2+Math.cos(a.lat*k)*Math.cos(b.lat*k)*Math.sin(dO/2)**2;return 12742*Math.asin(Math.sqrt(x));};
@@ -290,7 +292,7 @@ const seqEval=(s,seq)=>{const e=walk(s,seq,L(s.prev),s.s,L(s.next),15);if(e)e.de
 const perms=a=>{if(a.length<=1)return[a.slice()];const o=[];a.forEach((x,i)=>{perms(a.slice(0,i).concat(a.slice(i+1))).forEach(p=>o.push([x].concat(p)));});return o;};
 
 function planAll(P,sel,opt){
- const force=(opt&&opt.force)||new Set(),offDay=(opt&&opt.offDay)||new Map(),cut=opt&&typeof opt.cut==='number'?opt.cut:-1;
+ const force=(opt&&opt.force)||new Set(),offDay=(opt&&opt.offDay)||new Map(),toSlot=(opt&&opt.toSlot)||new Map(),toHard=(opt&&opt.toHard)||new Set(),tsOk=new Set(),cut=opt&&typeof opt.cut==='number'?opt.cut:-1;
  const days=sk(P,sel),slots=[];
  days.forEach((d,di)=>d.items.forEach(it=>{if(it.k==='s'){it.day=di;it.dow=d.dow;slots.push(it);}}));
  const byId=new Map(slots.map(s=>[s.id,s]));
@@ -305,16 +307,20 @@ function planAll(P,sel,opt){
  };
  const items=sel.map(id=>RM[id]).filter(r=>r&&!r.q9);
  const pri=new Map();sel.forEach((id,i)=>pri.set(id,i));
- const tier=r=>force.has(r.id)?5000:DEF_F.includes(r.id)?3000:offDay.has(r.id)?2500:isBro(r.id)?1500:0;
+ const tier=r=>tsOk.has(r.id)&&toHard.has(r.id)?6000:force.has(r.id)?5000:DEF_F.includes(r.id)?3000:offDay.has(r.id)?2500:isBro(r.id)?1500:0;
  const past=s=>cut>=0&&s.day*1440+s.s<cut;
  const UP=r=>1000+tier(r)+40*(pri.get(r.id)||0);
  const feas=new Map();
  items.forEach(r=>{
-  const md=offDay.get(r.id)||0;
-  const all=slots.filter(s=>compat(s,r)&&(!md||(s.day+1!==md&&!past(s)))&&best(s,[r]));
+  const md=offDay.get(r.id)||0,ts=md?toSlot.get(r.id):null;
+  const all=slots.filter(s=>compat(s,r)&&(!md||s.id===ts||(s.day+1!==md&&!past(s)))&&best(s,[r]));
   /* 예약한 집은 예약 칸에만 */
   const os=slots.find(s=>s.only===r.id);
   if(os){feas.set(r.id,all.includes(os)?[os]:[]);return;}
+  /* 다음에 갈래요로 옮겨 간 칸이 있으면 그 칸에 머물러요(시간이 지나도 그대로). 사람이 직접 고른 칸이면 그 칸에만, 다른 곳보다 먼저.
+     계산기가 옮긴 칸이면 자리가 없어졌을 때만 다른 칸으로 가요(다른 칸에는 벌점 500) */
+  const tsl=ts?all.find(s=>s.id===ts):null;
+  if(tsl){tsOk.add(r.id);feas.set(r.id,toHard.has(r.id)?[tsl]:[tsl].concat(all.filter(s=>s!==tsl)));return;}
   const ps=PIN[r.id]&&PIN[r.id]!=='-'&&!force.has(r.id)?byId.get(PIN[r.id]):null;
   if(md){feas.set(r.id,ps&&all.includes(ps)?[ps]:all);return;}
   if(PIN[r.id]==='-'&&!force.has(r.id)){feas.set(r.id,[]);return;}
@@ -331,7 +337,7 @@ function planAll(P,sel,opt){
   for(const s of feas.get(r.id)){
    const cur=asg.get(s.id);const b0=cur.length?best(s,cur):{det:0};const b1=best(s,cur.concat([r]));
    if(!b0||!b1)continue;
-   opts.push([b1.det-b0.det+pen(s,r),s]);
+   opts.push([b1.det-b0.det+pen(s,r)+(tsOk.has(r.id)&&!toHard.has(r.id)&&s.id!==toSlot.get(r.id)?500:0),s]);
   }
   opts.sort((a,b)=>a[0]-b[0]);
   for(const [dl,s] of opts){asg.get(s.id).push(r);rec(i+1,score+dl,unp);asg.get(s.id).pop();}
@@ -390,7 +396,9 @@ function why(r,slots,best,res){
 const dnClean=o=>{const d={};if(o&&typeof o==='object')['1','2','3','4'].forEach(k=>{const v=o[k];if(typeof v==='string'&&v.trim())d[k]=v.trim().slice(0,120);});return d;};
 const MSK=/^(p:[a-z0-9]{1,12}|f:[1-4]:[a-z0-9]{1,12}|o:[1-4]:q\d{1,2})$/,TMV=/^([01]\d|2[0-3]):[0-5]\d$/;
 const msClean=a=>{const o=[],seen=new Set();(Array.isArray(a)?a:[]).forEach(m=>{if(!m||typeof m!=='object'||typeof m.k!=='string'||!MSK.test(m.k)||seen.has(m.k))return;const d=+m.d;if(!(d>=1&&d<=4))return;seen.add(m.k);
- o.push({k:m.k,d,t:typeof m.t==='string'?m.t.slice(0,60):'',sl:typeof m.sl==='string'?m.sl.slice(0,8):'',tm:typeof m.tm==='string'&&TMV.test(m.tm)?m.tm:'',want:m.want===true,st:['ok','part','no'].includes(m.st)?m.st:'',re:typeof m.re==='string'?m.re.slice(0,200):''});});return o.slice(0,30);};
+ o.push({k:m.k,d,t:typeof m.t==='string'?m.t.slice(0,60):'',sl:typeof m.sl==='string'?m.sl.slice(0,8):'',tm:typeof m.tm==='string'&&TMV.test(m.tm)?m.tm:'',want:m.want===true,st:['ok','part','no','pick'].includes(m.st)?m.st:'',re:typeof m.re==='string'?m.re.slice(0,200):''});
+ /* 다음에 갈래요로 옮겨 간 칸(식당, 가게만). 한 번 옮기면 그 칸에 머물러요. tp는 사람이 직접 고른 칸이라는 표시 */
+ if(m.want===true&&m.k[0]==='p'&&typeof m.to==='string'&&/^[A-Za-z0-9]{1,8}$/.test(m.to)){o[o.length-1].to=m.to;if(m.tp===1||m.tp===true)o[o.length-1].tp=1;}});return o.slice(0,30);};
 const mvClean=a=>{const o=[],seen=new Set();(Array.isArray(a)?a:[]).forEach(m=>{if(!m||typeof m!=='object'||typeof m.k!=='string'||!MSK.test(m.k)||m.k.startsWith('p:')||seen.has(m.k))return;const f=+m.from,t=+m.to;if(!(f>=1&&f<=4&&t>=1&&t<=4)||typeof m.tm!=='string'||!TMV.test(m.tm))return;seen.add(m.k);
  o.push({k:m.k,from:f,to:t,tm:m.tm,t:typeof m.t==='string'?m.t.slice(0,60):'',note:typeof m.note==='string'?m.note.slice(0,80):''});});return o.slice(0,20);};
 /* 우리 평점: 식당과 가게는 p:id, 관광지, 활동, 숙소는 l:장소, 관광지 고르기의 곳(대안)은 g:id. 0.5~5점
@@ -402,8 +410,8 @@ const RTN={okr:'오쿠라 호텔',gv:'그랜드뷰 리조트',tms:'지우펀, �
 const rtName=k=>{const id=k.slice(2);if(k[0]==='p')return RM[id]?RM[id].n:id;if(k[0]==='g'){const g=typeof SGM==='object'?SGM[id]:null;if(g)return g.n;}return RTN[id]||(PL[id]?PL[id].n:id);};
 /* 여행 시작(12/8 00:00 타이베이 시간)부터 지난 분. 여행 전이면 음수 */
 const tripNow=ms=>Math.floor(((ms==null?(typeof window!=='undefined'&&window.__tpeNow)||Date.now():ms)-Date.UTC(2026,11,7,16,0))/60000);
-/* 못한 식당에 "다른 날 원함"을 고르면 그날과 이미 지난 칸은 빼고 다시 넣어요 */
-const planOptOf=(s,cut)=>{const offDay=new Map();(s.ms||[]).forEach(m=>{if(m.want&&m.k.startsWith('p:')){const id=m.k.slice(2);if(RM[id])offDay.set(id,m.d);}});return {force:new Set(s.fo||[]),offDay,cut};};
+/* 못한 식당에 "다음에 갈래요"를 고르면 그날과 이미 지난 칸은 빼고 다시 넣어요. 고른 칸(to)이 있으면 그 칸에 넣어요(오늘 남은 칸도 돼요) */
+const planOptOf=(s,cut)=>{const offDay=new Map(),toSlot=new Map(),toHard=new Set();(s.ms||[]).forEach(m=>{if(m.want&&m.k.startsWith('p:')){const id=m.k.slice(2);if(RM[id]){offDay.set(id,m.d);if(m.to){toSlot.set(id,m.to);if(m.tp)toHard.add(id);}}}});return {force:new Set(s.fo||[]),offDay,toSlot,toHard,cut};};
 /* "못했어요"를 달 수 있는 줄: 고른 식당(p:id), 관광지 시간 줄(f:날:장소), 활동 선택지(o:날:q) */
 const MSF=['cks','t101','ls','npm','tms','btl','dr','bwm','rb6'];
 const msKeyF=(it,d,P)=>{
@@ -412,7 +420,7 @@ const msKeyF=(it,d,P)=>{
  return null;
 };
 const msNameF=it=>it.k==='o'?String(it.mw||''):String(it.h||'').replace(/<[^>]*>/g,'').replace(/\s+/g,' ').trim();
-/* 다른 날로 옮긴 시간 줄(mv)을 그날 일정 사이에 시간순으로 끼워요 */
+/* 다른 때로 옮긴 시간 줄(mv)을 그날 일정 사이에 시간순으로 끼워요 */
 const itT=it=>it.k==='s'?it.s:it.t;
 const withMv=(d,mv)=>{const add=(mv||[]).filter(m=>m.to===d.n).map(m=>({k:'m',t:tm(m.tm),m})).sort((a,b)=>a.t-b.t);if(!add.length)return d.items;const o=[];let j=0;d.items.forEach(it=>{while(j<add.length&&add[j].t<itT(it))o.push(add[j++]);o.push(it);});while(j<add.length)o.push(add[j++]);return o;};
 
@@ -428,7 +436,7 @@ const OPTS={"q1": {"leg": "12/8 공항에서 호텔", "v": [["a", "공항 MRT와
  화면(GitHub Pages)과 서버의 replan 함수(Supabase Edge Function)가 똑같이 써요. DOM은 쓰지 않아요.
  선택지 이름은 opts_data.js(동생이 고르기 칸에서 뽑은 것)에서 읽어요. */
 const WSTK=['new','ok','part','no'];
-const WST={new:'아직',ok:'반영',part:'일부 반영',no:'못 넣음'};
+const WST={new:'아직',ok:'반영',part:'일부 반영',no:'못 넣음',pick:'사람이 고르는 중'};
 const SRCN={edit:'직접 고침',claude:'Claude 정리',undo:'되돌림',reset:'처음 계획',push:'기기 상태 올림',seed:'처음 계획',code:'결과 불러오기'};
 const DIC={opt:'바꿈',add:'넣음',del:'빠짐',mv:'옮김',unp:'못 넣음',dn:'메모',ms:'못함',rt:'평점'};
 const XN={tea:'대만 차, 밀크티',spa:'그랜드뷰 스파 추가'};
@@ -463,7 +471,7 @@ const stClean=(o,base)=>{
  return s;
 };
 const stKey=s=>JSON.stringify([QS.map(q=>s[q]),s.x.slice().sort(),s.f,s.fo.slice().sort(),s.bp.slice().sort(),s.memo,s.dn,s.ms||[],s.mv||[]]);
-/* 못한 일정 중 "다른 날 원함"인데 아직 Claude가 안 본 것 */
+/* 못한 일정 중 "다음에 갈래요"인데 아직 Claude가 안 본 것 */
 const msPend=s=>(s.ms||[]).filter(m=>m.want&&!m.st);
 
 /* 다른 상태로 일정 계산기 돌리기 (동생 pick 표시는 그 상태 것으로 잠깐 바꿔요) */
@@ -482,7 +490,7 @@ function coDiff(a,b,cut,rp){
  ['1','2','3','4'].forEach(d=>{const x=a.dn[d]||'',y=b.dn[d]||'';if(x!==y)L.push(['dn',y?`${DMD[d]} ${y}`:`${DMD[d]} 메모를 지움`]);});
  if(a.memo!==b.memo)L.push(['dn','하고 싶은 말을 고침']);
  const am=new Map((a.ms||[]).map(m=>[m.k,m])),bm=new Map((b.ms||[]).map(m=>[m.k,m]));
- bm.forEach((m,k)=>{const o=am.get(k);if(!o)L.push(['ms',`${msLbl(m)} 못했어요${m.want?', 다른 날 원함':''}`]);else if(o.want!==m.want)L.push(['ms',`${msLbl(m)} ${m.want?'다른 날 원함':'다른 날 원함 풀기'}`]);});
+ bm.forEach((m,k)=>{const o=am.get(k);if(!o)L.push(['ms',`${msLbl(m)} 못했어요${m.want?', 다음에 갈래요':''}`]);else if(o.want!==m.want)L.push(['ms',`${msLbl(m)} ${m.want?'다음에 갈래요':'다음에 갈래요 풀기'}`]);});
  am.forEach((m,k)=>{if(!bm.has(k))L.push(['ms',`${msLbl(m)} 못했어요 풀기`]);});
  const av=new Map((a.mv||[]).map(m=>[m.k,m]));
  (b.mv||[]).forEach(m=>{const o=av.get(m.k);if(!o||o.to!==m.to||o.tm!==m.tm)L.push(['mv',`${m.t||m.k}: ${DMD[m.from]}에 못한 것 → ${DMD[m.to]} ${m.tm}`]);});
@@ -496,7 +504,7 @@ function coWhy(a,b){
  a.f.filter(id=>!b.f.includes(id)).slice(0,3).forEach(id=>t.push('−'+nmOf(id)));
  b.fo.filter(id=>!a.fo.includes(id)).slice(0,2).forEach(id=>t.push('먼저 넣기 '+nmOf(id)));
  const ak=new Map((a.ms||[]).map(m=>[m.k,m]));
- (b.ms||[]).forEach(m=>{const o=ak.get(m.k);if(!o)t.push(`못했어요 ${m.t||m.k}${m.want?', 다른 날 원함':''}`);else if(o.want!==m.want&&m.want)t.push(`다른 날 원함 ${m.t||m.k}`);});
+ (b.ms||[]).forEach(m=>{const o=ak.get(m.k);if(!o)t.push(`못했어요 ${m.t||m.k}${m.want?', 다음에 갈래요':''}`);else if(o.want!==m.want&&m.want)t.push(`다음에 갈래요 ${m.t||m.k}`);});
  (a.ms||[]).forEach(m=>{if(!(b.ms||[]).some(x=>x.k===m.k))t.push(`못했어요 풀기 ${m.t||m.k}`);});
  if(JSON.stringify(a.dn)!==JSON.stringify(b.dn))t.push('날짜 메모');
  if(a.memo!==b.memo)t.push('하고 싶은 말');
@@ -508,7 +516,7 @@ function coWhy(a,b){
 /* Claude에게 줄 글: 일정표, 선택지, 장소 목록 */
 function coSched(res,s){
  const o=[],ms=new Map((s.ms||[]).map(m=>[m.k,m]));
- const mk=k=>{const m=ms.get(k);return m?`, 못했어요${m.want?', 다른 날 원함':''}`:'';};
+ const mk=k=>{const m=ms.get(k);return m?`, 못했어요${m.want?', 다음에 갈래요':''}`:'';};
  res.days.forEach(d=>{
   o.push(`${d.md} ${'화수목금'[d.dow-2]}요일, ${d.title}`);
   withMv(d,s.mv).forEach(it=>{
@@ -559,7 +567,7 @@ function coMerge(base,cand,latest){
 }
 
 /* ---------- replan 함수 (Supabase Edge Function) ----------
- 바라는 점(wishes.st='new')과 못한 일정의 "다른 날 원함"(plan.s.ms 중 want, 판정 없음)을
+ 바라는 점(wishes.st='new')과 못한 일정의 "다음에 갈래요"(plan.s.ms 중 want, 판정 없음)를
  Claude가 이 페이지와 같은 일정 계산기로 확인해서 계획에 넣고, 바라는 점마다 판정과 이유를 남겨요.
  - 링크 열쇠(x-trip-key)의 sha256이 DB 규칙(private.trip_ok)과 같을 때만 움직여요.
  - 한 번에 하나만 돌도록 cfg.busy_at으로 잠그고(4분 지나면 풀린 것으로 봐요), 하루 30번까지만 돌아요.
@@ -616,16 +624,16 @@ function rpSys(){
 - x: 더 하고 싶은 것 전체 목록. tea(대만 차, 밀크티), spa(그랜드뷰 스파 추가) 중에서.
 - add: 고른 곳에 넣을 장소 id. del: 고른 곳에서 뺄 id. first: 자리가 겹칠 때 먼저 넣을 id(고른 곳에도 넣어져요). unfirst: 먼저 넣기를 풀 id.
 - dn: 날짜 메모 {"2":"..."}. 바꿀 날만, 120자 안, 빈 글이면 지워요. 늦잠, 쉬는 시간, 쇼핑처럼 계산기가 못 하는 부탁을 적어 둬.
-- mv: 못한 관광지나 활동(표시가 f: 또는 o:로 시작)을 다른 날로 옮기는 줄 [{"k":"표시","to":날 번호,"tm":"HH:MM","note":"한 줄 설명"}]. to를 0으로 보내면 그 줄을 지워요.
+- mv: 못한 관광지나 활동(표시가 f: 또는 o:로 시작)을 같은 날 뒤 시간이나 다른 날로 옮기는 줄 [{"k":"표시","to":날 번호,"tm":"HH:MM","note":"한 줄 설명"}]. to를 0으로 보내면 그 줄을 지워요.
 
 규칙
 1. 바라는 점이 분명히 원하는 것만 바꿔. 원래 계획('원래계획')과 동생 pick('동생pick')은 바라는 점이 빼 달라고 할 때만 빼.
 2. 고수(香菜)는 못 먹어. 고수를 뺄 수 없는 메뉴는 넣지 마. 팔각, 오향분, 화자오 같은 다른 향신료는 괜찮아.
 3. 지금 시각보다 앞선 일정은 바꾸지 마. 이미 지난 날과 시간으로는 옮기지 마.
-4. 못한 식당이나 가게(표시가 p:)에 '다른 날 원함'이면 계산기가 이미 그날과 지난 칸을 빼고 다른 날에 다시 넣어 봤어. 일정표에서 결과를 보고, 자리가 없으면 first나 다른 곳 del로 자리를 만들어도 돼.
-5. 못한 관광지나 활동(f:, o:)에 '다른 날 원함'이면 mv로 옮겨. 아래 관광지와 활동 안내의 여는 날과 시간을 지키고, 그날 일정 사이 빈 시간(이동은 택시 10~25분, 같은 동네는 걸어서)에 넣어. 1~2일차는 중산 오쿠라, 3일차 밤은 신베이터우 그랜드뷰에서 자. 맞는 시간이 없으면 옮기지 말고 no로 판정해.
+4. 못한 식당이나 가게(표시가 p:)에 '다음에 갈래요'면 계산기가 이미 그날과 지난 칸을 빼고 다른 날에 다시 넣어 봤어(사람이 칸을 골랐으면 그 칸에 넣었어). 일정표에서 결과를 보고, 자리가 없으면 first나 다른 곳 del로 자리를 만들어도 돼.
+5. 못한 관광지나 활동(f:, o:)에 '다음에 갈래요'면 mv로 옮겨. 같은 날 뒤 시간도 되고 다른 날도 돼. 아래 관광지와 활동 안내의 여는 날과 시간을 지키고, 그날 일정 사이 빈 시간(이동은 택시 10~25분, 같은 동네는 걸어서)에 넣어. 1~2일차는 중산 오쿠라, 3일차 밤은 신베이터우 그랜드뷰에서 자. 해가 있을 때 가야 하는 곳은 17시 전으로 잡아. 맞는 시간이 없으면 옮기지 말고 no로 판정해.
 6. 바꾸면 먼저 simulate로 확인해. 바뀌는 것, 확인할 것, 새 일정표를 돌려줘. 확인이 끝났거나 바꿀 게 없으면 submit해. 정리는 꼭 submit 도구로 끝내. 글로만 답하면 반영되지 않아.
-7. submit: change(최종으로 바꿀 것. 안 바꾸면 빈 칸), wishes(바라는 점마다 ok=반영, part=일부 반영, no=못 넣음과 이유), missed(다른 날 원함마다 판정과 이유), summary(무엇을 바꿨는지 한 줄).
+7. submit: change(최종으로 바꿀 것. 안 바꾸면 빈 칸), wishes(바라는 점마다 ok=반영, part=일부 반영, no=못 넣음과 이유), missed(다음에 갈래요마다 판정과 이유), summary(무엇을 바꿨는지 한 줄).
 8. 이유와 summary는 우리말 존댓말 한 문장, 90자 안. 장소는 일정표에 나온 이름으로 써. 바라는 점이 일정과 상관없는 말이면 no로 하고 이유에 그렇게 적어.
 9. 질문이나 추천 부탁(어디가 좋아?, 후보만 골라 줘)이면 계획은 그대로 두고, 아래 장소 목록과 선택지에서 맞는 곳을 골라 이름과 이유를 답하고 ok로 해. 이 답은 180자 안. 맞는 곳이 목록에 없으면 no로 하고, 대화창의 Claude에게 물으면 찾아서 목록에 넣어 준다고 적어.
 10. q9(12/9 밤 술 한잔)는 형이 제안하고 동생이 정하는 칸이야. 동생이 올린 바라는 점이거나 동생도 좋다고 한 게 분명할 때만 바꿔.
@@ -649,8 +657,8 @@ function rpUser(base,wl,cut,res,now){
  if(base.memo)o.push(yPlain('하고 싶은 말: '+base.memo));
  o.push(yPlain('바라는 점:\n'+(wl.length?wl.map((w,i)=>`- w${i+1} (${w.who||'이름 없음'}): ${w.t}`).join('\n'):'- 없음')));
  const pend=msPend(base),other=(base.ms||[]).filter(m=>!pend.includes(m));
- o.push(yPlain('못했어요, 다른 날 원함 (판정할 것):\n'+(pend.length?pend.map(m=>`- [${m.k}, 못한 날 ${m.d}] ${DMD[m.d]} ${m.tm||''} ${m.t||''}`).join('\n'):'- 없음')));
- if(other.length)o.push(yPlain('그 밖의 못했어요 표시 (판정 필요 없음):\n'+other.map(m=>`- [${m.k}${m.want?', 다른 날 원함, '+(WST[m.st]||''):''}] ${DMD[m.d]} ${m.t||''}`).join('\n')));
+ o.push(yPlain('못했어요, 다음에 갈래요 (판정할 것):\n'+(pend.length?pend.map(m=>`- [${m.k}, 못한 날 ${m.d}] ${DMD[m.d]} ${m.tm||''} ${m.t||''}`).join('\n'):'- 없음')));
+ if(other.length)o.push(yPlain('그 밖의 못했어요 표시 (판정 필요 없음):\n'+other.map(m=>`- [${m.k}${m.want?', 다음에 갈래요, '+(WST[m.st]||''):''}] ${DMD[m.d]} ${m.t||''}`).join('\n')));
  if((base.mv||[]).length)o.push(yPlain('이미 옮긴 줄:\n'+base.mv.map(m=>`- [${m.k}] ${m.t} ${DMD[m.from]} → ${DMD[m.to]} ${m.tm}`).join('\n')));
  const st={};QS.forEach(q=>{st[q]=base[q];});st.x=base.x;st.f=base.f;st.fo=base.fo;st.dn=base.dn;
  o.push('지금 계획 상태: '+JSON.stringify(st));
@@ -692,12 +700,12 @@ function rpChk(base,c,ch,cut){
  (Array.isArray(ch.mv)?ch.mv:[]).forEach(m=>{
   if(!m||typeof m.k!=='string')return;
   const x=(base.ms||[]).find(y=>y.k===m.k);
-  if(!x||!x.want){w.push(`mv ${m.k}: 다른 날 원함 표시가 없어서 넣지 않았어요`);return;}
+  if(!x||!x.want){w.push(`mv ${m.k}: 다음에 갈래요 표시가 없어서 넣지 않았어요`);return;}
   if(m.k.startsWith('p:')){w.push(`mv ${m.k}: 식당과 가게는 계산기가 옮겨요. mv는 f:, o:만`);return;}
   if(+m.to===0)return;
   const v=c.mv.find(y=>y.k===m.k);
   if(!v){w.push(`mv ${m.k}: 날(1~4)이나 시각(HH:MM)이 맞지 않아 넣지 않았어요`);return;}
-  if(v.to===x.d)w.push(`mv ${m.k}: 못한 날과 같은 날이에요`);
+  if(v.to===x.d&&TMV.test(x.tm)&&tm(v.tm)<tm(x.tm)+20)w.push(`mv ${m.k}: 같은 날이면 못한 시간(${x.tm})보다 뒤여야 해요`);
   if(cut>=0&&(v.to-1)*1440+tm(v.tm)<cut)w.push(`mv ${m.k}: 이미 지난 시간이에요`);
  });
  return w;
@@ -720,9 +728,11 @@ function rpFinal(base,sub,cut,rp){
   if(!m.want||m.st)return m;
   const v=mvd.get(m.k),vs=v&&['ok','part','no'].includes(v.st)?v.st:'',vr=v&&typeof v.re==='string'?v.re.trim():'';
   let st,re;
-  if(m.k.startsWith('p:')){const p=res.place.get(m.k.slice(2));st=p?(vs||'ok'):'no';re=vr&&(p?vs!=='no':vs==='no')?vr:p?`${p.day.md} ${p.s.label} ${h5(p.o.st)}로 옮겼어요`:'다른 날에 맞는 자리가 없어요';}
-  else{const x=cand.mv.find(y=>y.k===m.k);st=x?(vs||'ok'):'no';re=vr&&(x?vs!=='no':vs==='no')?vr:x?`${DMD[x.to]} ${x.tm}로 옮겼어요`:'다른 날에 맞는 시간이 없어요';}
-  return Object.assign({},m,{st,re:yPlain(re).slice(0,200)});
+  if(m.k.startsWith('p:')){const p=res.place.get(m.k.slice(2));st=p?(vs||'ok'):'no';re=vr&&(p?vs!=='no':vs==='no')?vr:p?`${p.day.md} ${p.s.label} ${tmRo(h5(p.o.st))} 옮겼어요`:'넣을 빈자리가 없어요';}
+  else{const x=cand.mv.find(y=>y.k===m.k);st=x?(vs||'ok'):'no';re=vr&&(x?vs!=='no':vs==='no')?vr:x?`${DMD[x.to]} ${tmRo(x.tm)} 옮겼어요`:'맞는 시간이 없어요';}
+  /* 식당, 가게가 옮겨 간 칸을 적어 둬요(시간이 지나도 그 칸에 머물게) */
+  const pp=m.k.startsWith('p:')?res.place.get(m.k.slice(2)):null;
+  return Object.assign({},m,{st,re:yPlain(re).slice(0,200)},pp&&!m.to?{to:pp.s.id}:{});
  });
  return stClean(cand,base);
 }
@@ -838,7 +848,7 @@ async function rpJob(env,db,prow,wl,now,day0){
    /* 돈을 쓰고 멈췄으면 같은 글로 저절로 다시 돌지 않게 '못 넣음'으로 답해 둬요. 다시 올리거나 다시 누르면 또 해요 */
    const re=`정리가 중간에 멈췄어요(${msg}). 다시 올려 주세요.`.slice(0,200);
    await Promise.all(wl.map(w=>db('wishes?id=eq.'+encodeURIComponent(w.id)+'&st=eq.new',{method:'PATCH',body:{st:'no',re}}).catch(()=>{})));
-   try{const c=JSON.parse(JSON.stringify(base));c.ms=c.ms.map(m=>m.want&&!m.st?Object.assign({},m,{st:'no',re:'정리가 중간에 멈췄어요. 다른 날 원함을 다시 눌러 주세요'}):m);await rpSave(db,base,prow.rev,stClean(c,base),'Claude 정리가 중간에 멈췄어요');}catch(er){console.error('replan mark',rpErr(er));}
+   try{const c=JSON.parse(JSON.stringify(base));c.ms=c.ms.map(m=>m.want&&!m.st?Object.assign({},m,{st:'no',re:'정리가 중간에 멈췄어요. 다음에 갈래요를 다시 눌러 주세요'}):m);await rpSave(db,base,prow.rev,stClean(c,base),'Claude 정리가 중간에 멈췄어요');}catch(er){console.error('replan mark',rpErr(er));}
   }
   await rpFree(db,Object.assign({last_run_at:new Date().toISOString(),last_err:msg},money())).catch(()=>{});
   return {ok:false,err:msg,spent:env.spent};
