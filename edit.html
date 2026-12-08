@@ -2,6 +2,7 @@
 <html lang="ko" data-mode="edit">
 <head>
 <meta charset="utf-8">
+<meta name="tpe-ver" content="20261208142024">
 <meta name="robots" content="noindex,nofollow">
 <link rel="preconnect" href="https://krqmtrbilaxncmvtrapd.supabase.co">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -1171,6 +1172,34 @@ dialog.phv::backdrop{background:#0b0b0d}
 .fsbox .fsl{padding:0 14px 4px}
 .fsbox .fsn{padding:8px 14px 14px}
 #fsDet{scroll-margin-top:76px}
+
+/* 접어 두는 상자: 우리 평점과 리뷰, 우리 사진첩 */
+.fold>summary{display:flex;align-items:center;gap:10px;cursor:pointer;list-style:none;min-height:48px}
+.fold>summary::-webkit-details-marker{display:none}
+.fold>summary h3{flex:1;min-width:0;margin:0}
+.foldb{flex:none;display:inline-flex;align-items:center;justify-content:center;min-width:64px;min-height:40px;padding:0 16px;border-radius:999px;background:var(--ink);color:var(--bg);font-size:14.5px;font-weight:700}
+.foldb .fo2{display:none}
+.fold[open]>summary .foldb{background:transparent;color:var(--ink);box-shadow:inset 0 0 0 1px var(--line)}
+.fold[open]>summary .fo1{display:none}
+.fold[open]>summary .fo2{display:inline}
+.foldin{margin-top:10px}
+.dfold{border-top:1px solid var(--line)}
+.dfold>summary{display:flex;align-items:center;gap:8px;min-height:48px;cursor:pointer;list-style:none;font-size:16px}
+.dfold>summary::-webkit-details-marker{display:none}
+.dfold>summary b{flex:1;min-width:0}
+.dfold>summary span{flex:none;font-size:13.5px;color:var(--mut)}
+.dfold>summary::after{content:"";flex:none;width:9px;height:9px;border-right:2px solid var(--mut);border-bottom:2px solid var(--mut);transform:rotate(45deg);margin:0 6px 5px 4px}
+.dfold[open]>summary::after{transform:rotate(-135deg);margin-bottom:-3px}
+.dfold[open]{padding-bottom:12px}
+.dfold>.rtl{margin-top:0}
+.dfold>.phpl:first-of-type{margin-top:4px}
+#phFold{margin-top:14px;border-radius:20px;background:var(--pan);padding:12px 16px}
+#phFold>summary h3{display:flex;flex-wrap:wrap;align-items:center;gap:6px;font-size:19px}
+#phFold>summary h3 .cnt{margin-left:auto;font-size:13.5px;font-weight:600;color:var(--mut)}
+.phtm{font-style:normal;font-variant-numeric:tabular-nums;color:var(--mut);margin-right:6px}
+/* 화면 맞추기 */
+.cosy{margin:10px 0 0;font-size:14.5px;line-height:1.7}
+.corev{font-variant-numeric:tabular-nums}
 </style>
 </head>
 <body>
@@ -1203,7 +1232,7 @@ dialog.phv::backdrop{background:#0b0b0d}
 <header class="band top"><div class="in">
   <p class="when">12월 8일 화요일부터 11일 금요일까지, 형제 둘이서</p>
   <h1>타이베이, 빨간&nbsp;선 따라 3박&nbsp;4일</h1>
-  <p class="upd">12월 8일 23:05 업데이트. 동생 화면의 시간이 이보다 이르면 새로고침하세요.</p>
+  <p class="upd">12월 8일 23:20 업데이트. 동생 화면의 시간이 이보다 이르면 새로고침하세요.</p>
   <p class="lead">푹 쉬고, 잘 먹고, 처음 가는 타이베이에서 꼭 볼 건 보는 일정이에요. 지난번 계획을 12월 1일 기준 자료로 하나씩 다시 확인했고, 바뀐 곳은 맨 아래 <a href="#changes">바뀐 점</a>에 모아 뒀어요.</p>
   <div class="kpi">
     <div><b id="dday">12월 8일</b><span id="ddl">출발</span></div>
@@ -1232,7 +1261,7 @@ dialog.phv::backdrop{background:#0b0b0d}
     <h4><a href="#team">같이 고치기</a></h4>
     <ul>
      <li><b>바라는 점</b>을 올리면 Claude가 영업시간, 거리, 동선을 따져 1~2분 안에 일정에 넣고 반영, 일부 반영, 못 넣음과 이유를 달아요.</li>
-     <li>한 사람이 고치면 형과 동생 화면이 같이 바뀌어요. 바라는 점 목록 위 <b>올린 사람</b> 칩에서 형, 동생을 누르면 그 사람이 올린 것만 보여요. 다른 사람이 새로 올리면 메뉴의 같이 고치기에 빨간 점과 <b>새 글</b> 표시가 붙어요.</li>
+     <li>한 사람이 고치면 5초쯤 뒤 다른 사람 화면도 바뀌어요. 일정, 바라는 점, 평점과 리뷰, 사진이 다 같이 맞춰지고, 둘이 거의 같이 고쳐도 서로 바꾼 것을 합쳐요. 일정 위 줄의 <b>몇 번째</b> 번호가 둘 다 같으면 같은 계획이고, 다르면 <b>지금 맞추기</b>를 눌러요. 새 버전이 올라오면 화면이 저절로 새로 받아져요. 바라는 점 목록 위 <b>올린 사람</b> 칩에서 형, 동생을 누르면 그 사람이 올린 것만 보여요. 다른 사람이 새로 올리면 메뉴의 같이 고치기에 빨간 점과 <b>새 글</b> 표시가 붙어요.</li>
     </ul>
     <h4>고르는 곳</h4>
     <ul>
@@ -2169,6 +2198,7 @@ Thank you,
   <p class="sub">항공권과 두 호텔 조합은 그대로 두는 게 맞아요. 다만 날짜와 요일을 다시 맞춰 보니 고칠 곳이 몇 군데 나왔어요.</p>
   <div class="four">
     <div class="grp fix"><h3><i></i>고침</h3><ul>
+      <li><b>형과 동생 화면 맞추기</b>. 예전엔 한쪽 화면이 한 번 어긋나면 버튼을 누를 때까지 그대로였고, 저장할 때 상대가 방금 바꾼 것을 덮어쓸 수 있었어요. 이제는 어긋나면 저절로 서버 계획에 맞추고, 같이 고치면 합쳐요. 확인은 12초에서 5초로, 사진은 5분에서 5초로 줄였어요</li>
       <li><b>향신료 기준을 고수만 피하는 걸로</b> 바꿨어요. 팔각, 오향분, 화자오는 이제 괜찮아요. 맛집 카드의 피할 것, 중국어 카드와 예약 문장, 그랜드뷰 메일, Claude 규칙을 고쳤어요</li>
       <li><b>Claude 자동 정리 다시 고침</b>. 12/5 저녁부터 Claude 요청이 도구 설명이 너무 복잡하다는 오류로 막혀 있던 걸 고쳤어요. 오류로 멈추면 그 바라는 점 아래에도 알려 줘요</li>
       <li><b>별점 모양</b>. 별 다섯 개를 리뷰 쓰기, 못했어요처럼 회색 네모 칸 안에 넣고 높이를 맞췄어요</li>
@@ -2184,6 +2214,8 @@ Thank you,
       <li>닭 요리가 겹쳐서 둘째 날 저녁을 <b>해산물 빕 구르망</b>으로 바꾸고, 쌍월식품사는 셋째 날 베이터우점 점심으로 옮겼어요.</li>
     </ul></div>
     <div class="grp add"><h3><i></i>더함</h3><ul>
+      <li><b>우리 평점과 리뷰, 우리 사진첩 접어 두기</b>. 평소엔 닫혀 있고 열기를 누르면 날짜별로, 그 안에서는 일정 순서대로 나와요. 오늘 날짜만 펴 두고 다른 날은 눌러서 펴요</li>
+      <li><b>새 버전 저절로 받기</b>. 페이지를 고쳐 올리면 3분 안에 형과 동생 화면이 같은 버전으로 바뀌어요</li>
       <li><b>탈 났다는 보도 표시</b>. 먹고 탈이 났다는 뉴스나 위생 보도가 있던 곳을 카드와 일정 줄에 표시하고, 맛집 고르기 맨 위에 모아 뒀어요(12/8 밤에 찾아봄)</li>
       <li><b>여는 시간을 밖으로</b>. 일정 줄과 맛집, 관광지, 고른 곳 카드에 여는 시간이 바로 보여요. 닫힌 시간에 걸리는 줄은 알려 주고, 근처 인스타 명소도 그 시간에 여는 곳만 떠요</li>
       <li><b>12/9 저녁 예약 반영</b>. 無老鍋<span class="yr"> (우라오궈)</span> 중산점을 20:30 예약 시간에 고정했어요. 마사지를 18:45로 당기고, 그 전에 阿宗麵線<span class="yr"> (아쭝 몐셴, </span>시먼딩)을 들르는 순서예요</li>
@@ -3617,30 +3649,47 @@ function renderPlan(res){
 const alOf=(ok,dn)=>Object.keys(RV).filter(a=>RV[a]&&RV[a].via===ok&&(!RV[a].d||!dn||RV[a].d===dn));
 const rtList=res=>{
  const seen=new Set(),o=[];
- const add=(k,md)=>{if(!k||seen.has(k)||!RV[k])return;seen.add(k);const x=RV[k];o.push({k,md,v:x.v||0,t:x.t||'',who:x.who||'',via:x.via||null});};
- const alt=(ok,d)=>alOf(ok,d.n).forEach(a=>add(a,d.md));
+ const add=(k,md,dn,t)=>{if(!k||seen.has(k)||!RV[k])return;seen.add(k);const x=RV[k];o.push({k,md,dn:dn>=1&&dn<=4?dn:0,tm:typeof t==='number'&&isFinite(t)?t:null,v:x.v||0,t:x.t||'',who:x.who||'',via:x.via||null});};
+ const alt=(ok,d,t)=>alOf(ok,d.n).forEach(a=>add(a,d.md,d.n,t));
  res.days.forEach(d=>withMv(d,MVS).forEach(it=>{
-  if(it.k==='m'){add(mvRk(it.m),d.md);return;}
-  if(it.k==='s'){const e=res.ev.get(it.id);(e?e.out:[]).forEach(x=>{add('p:'+x.r.id,d.md);alt('p:'+x.r.id,d);});const sk=typeof sgSlot==='function'?sgSlot(it):null;if(sk)alt('l:'+sk,d);return;}
-  add(rtKeyF(it,d,P),d.md);
-  if(it.k==='o')opKeys(it,P).forEach(k=>add(k,d.md));
-  if(it.loc)alt('l:'+it.loc,d);
+  if(it.k==='m'){add(mvRk(it.m),d.md,d.n,tm(it.m.tm));return;}
+  if(it.k==='s'){const e=res.ev.get(it.id);(e?e.out:[]).forEach(x=>{add('p:'+x.r.id,d.md,d.n,x.st);alt('p:'+x.r.id,d,x.st);});const sk=typeof sgSlot==='function'?sgSlot(it):null;if(sk)alt('l:'+sk,d,it.s);return;}
+  const t=it.at?tm(it.at):it.t;
+  add(rtKeyF(it,d,P),d.md,d.n,t);
+  if(it.k==='o')opKeys(it,P).forEach(k=>add(k,d.md,d.n,t));
+  if(it.loc)alt('l:'+it.loc,d,t);
  }));
- MS.filter(m=>m.k.startsWith('p:')).forEach(m=>add(m.k,dmd(m.d)));
- Object.keys(RV).forEach(k=>add(k,RV[k].d?dmd(RV[k].d):''));
+ MS.filter(m=>m.k.startsWith('p:')).forEach(m=>add(m.k,dmd(m.d),m.d,null));
+ Object.keys(RV).forEach(k=>add(k,RV[k].d?dmd(RV[k].d):'',RV[k].d||0,null));
  return o;
 };
 const starTxt=v=>v?'★'.repeat(Math.floor(v))+(v%1?'½':'')+'☆'.repeat(5-Math.ceil(v)):'';
 const rtAvg=L=>{const r=L.filter(x=>x.v);return r.length?r.reduce((a,x)=>a+x.v,0)/r.length:0;};
 const rtCopyTxt=L=>{const a=rtAvg(L),n=L.filter(x=>x.v).length;return yPlain(['[타이베이 형제 여행, 우리 평점과 리뷰]'].concat(L.map(x=>`${x.md?x.md+' ':''}${rtName(x.k)}${x.via?` (${rtName(x.via)} ${alNear(x.k)?'근처에서 들름':'대신'})`:''}${x.v?' '+starTxt(x.v):''}${x.t?`\n  ${x.t}${x.who?` (${x.who})`:''}`:''}`),n?[`평균 ${a.toFixed(1)}점, ${n}곳`]:[]).join('\n'));};
+/* 접어 두는 상자(우리 평점과 리뷰, 우리 사진첩): 평소엔 닫혀 있고 열기를 누르면 날짜별로 열려요.
+ 열고 닫은 것은 화면을 다시 그려도 그대로 둬요. 처음엔 오늘 날짜만(없으면 마지막 날) 펴 둬요 */
+const FOLD={rt:false,rtd:{},ph:false,phd:{}};
+const foldDay=(keys,st)=>{const now=tripNow(),td=now>=0&&now<4*1440?Math.floor(now/1440)+1:0,def=keys.includes(td)?td:keys[keys.length-1];return d=>(d in st)?!!st[d]:d===def;};
+const foldBtn='<span class="foldb" aria-hidden="true"><span class="fo1">열기</span><span class="fo2">접기</span></span>';
+const dayHead=dn=>{const d=RES&&RES.days[dn-1];return d?`${d.md} ${'일월화수목금토'[d.dow]}요일`:'날짜 없이';};
 function renderRates(res){
  const w=$('#rateWrap'),el=$('#rateBox');if(!w||!el)return;
  w.hidden=!MSUI;if(!MSUI)return;
  const L=rtList(res),avg=rtAvg(L),n=L.filter(x=>x.v).length;
- el.innerHTML=`<h3>${RSTAR}우리 평점과 리뷰${L.length?` <span class="cnt">${L.length}곳${n?`, 평균 ${avg.toFixed(1)}점`:''}</span>`:''}</h3>`+
-  (L.length?`<ul class="rtl">${L.map(x=>`<li><span class="rtd">${esc(x.md)}</span><b>${esc(rtName(x.k))}</b>${x.via?`<span class="rtvia">${esc(rtName(x.via))} ${alNear(x.k)?'근처':'대신'}</span>`:''}<span class="rtv"${x.v?` aria-label="${x.v}점"`:''}>${starTxt(x.v)}</span>${x.t?`<p class="rtt">${esc(x.t)}${x.who?` <i>${esc(x.who)}</i>`:''}</p>`:''}${PHSX(x.k)}</li>`).join('')}</ul><div class="acts"><button type="button" class="btn pri" data-rtcopy="1">부모님께 보낼 글 복사</button><span class="msg" id="rtMsg" aria-live="polite"></span></div><textarea id="rtOut" readonly hidden aria-label="복사할 평점과 리뷰"></textarea><p class="note">평점과 리뷰는 서버에 저장돼서, 링크를 가진 사람 누구나 보고 고칠 수 있어요.</p>`
-  :`<p class="note">일정 줄마다 별을 누르거나 리뷰를 쓰면 여기에 모여요. 서버에 저장돼서 일반 링크로 열어도 보이고, 다 모이면 부모님께 보낼 글로 한 번에 복사할 수 있어요.</p>`);
+ if(!L.length){el.innerHTML=`<h3>${RSTAR}우리 평점과 리뷰</h3><p class="note">일정 줄마다 별을 누르거나 리뷰를 쓰면 여기에 모여요. 서버에 저장돼서 일반 링크로 열어도 보이고, 다 모이면 부모님께 보낼 글로 한 번에 복사할 수 있어요.</p>`;return;}
+ const by=new Map();L.forEach(x=>{if(!by.has(x.dn))by.set(x.dn,[]);by.get(x.dn).push(x);});
+ const keys=[...by.keys()].sort((a,b)=>(a||9)-(b||9)),real=keys.filter(Boolean),isOpen=foldDay(real.length?real:keys,FOLD.rtd);
+ const li=x=>`<li><span class="rtd">${x.tm!=null?hm(x.tm):''}</span><b>${esc(rtName(x.k))}</b>${x.via?`<span class="rtvia">${esc(rtName(x.via))} ${alNear(x.k)?'근처':'대신'}</span>`:''}<span class="rtv"${x.v?` aria-label="${x.v}점"`:''}>${starTxt(x.v)}</span>${x.t?`<p class="rtt">${esc(x.t)}${x.who?` <i>${esc(x.who)}</i>`:''}</p>`:''}${PHSX(x.k)}</li>`;
+ el.innerHTML=`<details class="fold" id="rtFold"${FOLD.rt?' open':''}><summary><h3>${RSTAR}우리 평점과 리뷰 <span class="cnt">${L.length}곳${n?`, 평균 ${avg.toFixed(1)}점`:''}</span></h3>${foldBtn}</summary><div class="foldin">`
+  +keys.map(d=>{const l=by.get(d),m=l.filter(x=>x.v).length;return `<details class="dfold" data-fd="${d}"${isOpen(d)?' open':''}><summary><b>${esc(dayHead(d))}</b><span>${l.length}곳${m?`, 평균 ${rtAvg(l).toFixed(1)}점`:''}</span></summary><ul class="rtl">${l.map(li).join('')}</ul></details>`;}).join('')
+  +`<div class="acts"><button type="button" class="btn pri" data-rtcopy="1">부모님께 보낼 글 복사</button><span class="msg" id="rtMsg" aria-live="polite"></span></div><textarea id="rtOut" readonly hidden aria-label="복사할 평점과 리뷰"></textarea><p class="note">평점과 리뷰는 서버에 저장돼서, 링크를 가진 사람 누구나 보고 고칠 수 있어요.</p></div></details>`;
 }
+/* 열고 닫은 것 기억하기(toggle은 위로 안 올라와서 잡는 단계에서 들어요) */
+document.addEventListener('toggle',e=>{const t=e.target;if(!t||!t.classList)return;
+ if(t.id==='rtFold')FOLD.rt=t.open;else if(t.id==='phFold')FOLD.ph=t.open;
+ else if(t.classList.contains('dfold')){const box=t.closest('#rateBox')?FOLD.rtd:t.closest('#albumBody')?FOLD.phd:null;if(box)box[t.dataset.fd]=t.open;}},true);
+/* 평점을 매긴 뒤 뜨는 '우리 평점' 링크로 오면 상자를 펴 줘요 */
+document.addEventListener('click',e=>{const a=e.target.closest&&e.target.closest('a[href="#rateWrap"]');if(!a)return;FOLD.rt=true;const f=document.getElementById('rtFold');if(f)f.open=true;},true);
 /* 동생이 고르기 맨 위: 지금까지 반영된 사항 */
 function renderDone(res){
  const el=$('#pickDone');if(!el)return;
@@ -4968,20 +5017,22 @@ const stNow=()=>{const s={};QS.forEach(q=>{s[q]=P[q];});s.x=X.slice();s.f=[...SE
 const stSet=s=>{QS.forEach(q=>{P[q]=s[q];});X=s.x.slice();SEL=new Set(s.f);FORCE=new Set(s.fo);BP=new Set(s.bp);MEMO=s.memo;DN=Object.assign({},s.dn);MS=msClean(s.ms);MVS=mvClean(s.mv);writeForm();};
 const coApply=s=>{CO.applying=true;try{stSet(s);update(false);}finally{CO.applying=false;}};
 const sharedS=()=>CO.plan?CO.plan.s:stDef();
-const coSync=()=>store.set('tpe26co',{key:stKey(sharedS())});
+const coSync=()=>{CO.base=sharedS();store.set('tpe26co',{key:stKey(CO.base),s:CO.base});};
 const coPending=()=>CO.localW.filter(w=>w.st==='new').concat(CO.wishes.filter(w=>w.st==='new')).slice(0,20);
 const coNote=t=>showToast(`<span>${esc(t)}</span>`);
 
 /* ---------- 같이 고치기 (GitHub Pages + Supabase) ----------
  공유 계획, 바라는 점, 바뀐 기록, 잠금은 Supabase '대만여행 형제편' 프로젝트에 있어요.
  링크 끝의 #k=열쇠를 가진 사람만 읽고 쓸 수 있어요. 열쇠는 x-trip-key 헤더로 보내고, DB 규칙(RLS)이 확인해요.
- 계획을 바꾸면 DB가 rev를 올리고 바뀐 기록(history)을 남겨요. 실시간 연결 대신 12초마다 확인해요.
+ 계획을 바꾸면 DB가 rev를 올리고 바뀐 기록(history)을 남겨요. 5초마다 서버의 바뀐 표시(sync_stamp)를 읽고, 달라진 것만 다시 받아요.
+ 두 사람이 거의 같이 고치면 서로 바꾼 것을 합쳐요(coMerge3). 12초마다 읽는 것은 바뀐 표시를 못 읽을 때를 위한 예비예요.
  Supabase와 사람이 쓴 글은 모두 esc()나 textContent로만 화면에 넣어요. */
 const SB_URL='https://krqmtrbilaxncmvtrapd.supabase.co';
 const SB_KEY='sb_publishable_phrjyq2HjId1pzSBthByQQ_HxovCSMN';
 const SITE_URL='https://sch4124a.github.io/taiwan-trip-brothers/';
 const CO={st:'wait',key:null,dev:'',plan:null,loaded:false,lock:false,net:false,wishes:[],hist:[],histDirty:true,localW:[],who:'',
  diverged:false,keep:false,pendT:0,pendBase:null,applying:false,writing:false,polling:false,tick:0,pollT:0,
+ base:null,syncAt:0,stp:null,stpOk:false,stpBusy:false,stpT:0,
  cfg:null,kickAt:0,kickRes:'',kickT:0,pk:{id:'',msg:'',cls:''}};
 /* 일정표의 못했어요 칸은 이 판에서만 보여요 */
 const MSUI=true;
@@ -5006,6 +5057,9 @@ const PSEL='select=s,rev,who,why,src,dev,at';
 const SBQ={
  plan:()=>sb('plan?id=eq.main&'+PSEL),
  save:b=>sb('plan?id=eq.main&'+PSEL,{method:'PATCH',body:b,prefer:'return=representation'}),
+ /* 내가 읽은 번호(rev) 그대로일 때만 저장해요. 그 사이에 누가 고쳤으면 빈 배열이 와요 */
+ saveIf:(rev,b)=>sb('plan?id=eq.main&rev=eq.'+(+rev)+'&'+PSEL,{method:'PATCH',body:b,prefer:'return=representation'}),
+ stamp:()=>sb('rpc/sync_stamp'),
  wishes:()=>sb('wishes?select=id,t,who,dev,st,re,at&order=at.desc&limit=60'),
  addW:b=>sb('wishes?select=id,t,who,dev,st,re,at',{method:'POST',body:b,prefer:'return=representation'}),
  delW:id=>sb('wishes?id=eq.'+encodeURIComponent(id),{method:'DELETE'}),
@@ -5144,42 +5198,130 @@ function coWErr(e,what){
  else coNote('지금은 저장하지 못했어요. 잠시 뒤 다시 해 주세요.');
  coRender();
 }
+/* 세 갈래 합치기: base(마지막으로 서버와 같았던 상태)에서 이 기기가 바꾼 것만 theirs(서버 최신) 위에 얹어요.
+ 같은 칸을 둘 다 바꿨으면 이 기기에서 방금 바꾼 쪽이 남아요 */
+function coMerge3(base,mine,theirs){
+ const r={};
+ QS.forEach(q=>{r[q]=mine[q]!==base[q]?mine[q]:theirs[q];});
+ const setM=(b,m,t)=>{const add=m.filter(x=>!b.includes(x)),del=b.filter(x=>!m.includes(x));return t.filter(x=>!del.includes(x)).concat(add.filter(x=>!t.includes(x)));};
+ r.x=setM(base.x,mine.x,theirs.x);
+ r.f=setM(base.f,mine.f,theirs.f);
+ /* 넣고 뺀 것 없이 순서만 바꿨고 서버는 그대로면 내 순서를 따라요 */
+ if(base.f.join()!==mine.f.join()&&base.f.slice().sort().join()===mine.f.slice().sort().join()&&theirs.f.join()===base.f.join())r.f=mine.f.slice();
+ r.fo=setM(base.fo,mine.fo,theirs.fo);
+ r.bp=setM(base.bp,mine.bp,theirs.bp);
+ r.memo=mine.memo!==base.memo?mine.memo:theirs.memo;
+ r.dn=Object.assign({},theirs.dn);['1','2','3','4'].forEach(d=>{const b=base.dn[d]||'',m=mine.dn[d]||'';if(b!==m){if(m)r.dn[d]=m;else delete r.dn[d];}});
+ const byK=a=>new Map((a||[]).map(m=>[m.k,m])),J=JSON.stringify;
+ const keyM=(b,m,t)=>{const Bm=byK(b),Mm=byK(m),out=[];
+  (t||[]).forEach(x=>{const bb=Bm.get(x.k),mm=Mm.get(x.k);
+   if(bb&&!mm)return;
+   if(bb&&mm&&J(mm)!==J(bb)){out.push(mm);return;}
+   out.push(x);});
+  (m||[]).forEach(x=>{if(!Bm.has(x.k)&&!out.some(y=>y.k===x.k))out.push(x);});
+  return out;};
+ r.ms=keyM(base.ms,mine.ms,theirs.ms);
+ r.mv=keyM(base.mv,mine.mv,theirs.mv);
+ return stClean(r,theirs);
+}
+const coBaseSet=s=>{CO.base=s;store.set('tpe26co',{key:stKey(s),s});};
 /* 화면에서 고를 때마다 불려요. 잠깐 모았다가 한 번에 저장해요 */
 function coLocal(){
  if(CO.applying||CO.st!=='in'||!CO.loaded)return;
  const k=stKey(stNow()),sk=stKey(sharedS());
  if(k===sk){clearTimeout(CO.pendT);CO.pendT=0;CO.pendBase=null;CO.diverged=false;CO.keep=false;coSync();coRender();return;}
- if(!CO.diverged&&coMayWrite()){
-  if(CO.pendBase===null)CO.pendBase=CO.plan?CO.plan.rev:0;
+ if(!CO.keep&&coMayWrite()){
+  CO.diverged=false;
   clearTimeout(CO.pendT);CO.pendT=setTimeout(coFlush,1200);coRenderBar('저장 준비 중이에요');return;
  }
  CO.diverged=true;coRender();
 }
+/* 저장: 서버의 최신 계획을 먼저 읽고, 그 사이에 다른 사람이 고쳤으면 내가 바꾼 것만 그 위에 얹어서 올려요.
+ 읽은 번호(rev)가 그대로일 때만 저장되고, 아니면 다시 읽어서 합쳐요. 통째로 덮어쓰지 않아요 */
 async function coFlush(){
- if(CO.writing){CO.pendT=setTimeout(coFlush,600);return;}
- CO.pendT=0;const base=CO.pendBase;CO.pendBase=null;
- const prev=sharedS(),s=stNow();if(stKey(prev)===stKey(s))return;
- let over=false;try{const r=await SBQ.plan();if(Array.isArray(r)&&r[0]&&base!==null&&r[0].rev!==base)over=true;}catch(e){}
- const ok=await coWrite(s,coWhy(prev,s),'edit');
- if(ok){if(over)coNote('다른 사람이 방금 고친 계획 위에 저장했어요. 바뀐 기록에서 되돌릴 수 있어요.');coRenderBar(over?'':'모두의 계획에 저장했어요');}
- else if(CO.st==='in'){CO.diverged=true;coRender();}
+ if(CO.writing){clearTimeout(CO.pendT);CO.pendT=setTimeout(coFlush,600);return;}
+ clearTimeout(CO.pendT);CO.pendT=0;
+ if(CO.st!=='in'||!CO.plan||CO.keep)return;
+ if(stKey(sharedS())===stKey(stNow())){coSync();return;}
+ if(!coMayWrite()){CO.diverged=true;coRender();return;}
+ CO.writing=true;let ok=false,over=false,err=null;
+ try{
+  for(let i=0;i<4&&!ok;i++){
+   const r=await SBQ.plan();
+   if(!Array.isArray(r)||!r.length){CO.st='badkey';break;}
+   const cur=coRow(r[0]),s=stNow(),base=CO.base||CO.plan.s;
+   let out=s;
+   if(stKey(cur.s)!==stKey(base)){out=coMerge3(base,s,cur.s);over=true;}
+   if(cur.rev!==CO.plan.rev)CO.histDirty=true;
+   CO.plan=cur;coBaseSet(cur.s);
+   if(stKey(out)===stKey(cur.s)){if(stKey(out)!==stKey(stNow()))coApply(out);coSync();ok=true;over=false;break;}
+   const rows=await SBQ.saveIf(cur.rev,{s:out,who:CO.who||'',why:coStr(coWhy(cur.s,out),200),src:'edit',dev:CO.dev});
+   if(Array.isArray(rows)&&rows.length){
+    CO.plan=coRow(rows[0]);CO.histDirty=true;CO.net=false;
+    const now=stNow();
+    if(stKey(now)===stKey(s)){if(stKey(CO.plan.s)!==stKey(s))coApply(CO.plan.s);coSync();}
+    else{coBaseSet(CO.plan.s);const m=coMerge3(s,now,CO.plan.s);if(stKey(m)!==stKey(now))coApply(m);}
+    ok=true;
+   }
+  }
+ }catch(e){err=e;}
+ finally{CO.writing=false;}
+ if(CO.st!=='in'){coRender();return;}
+ if(ok){
+  CO.diverged=false;CO.keep=false;
+  if(over)coNote('다른 사람이 방금 고친 것과 합쳐서 저장했어요.');
+  if(msPend(CO.plan.s).length)coKick('ms');
+  coRender();coRenderBar(over?'':'모두의 계획에 저장했어요');
+  const hd=$('#coHd');if(hd&&hd.open)coLoadH();
+  if(stKey(stNow())!==stKey(sharedS())&&!CO.pendT)CO.pendT=setTimeout(coFlush,400);
+  return;
+ }
+ const c=err&&err.code;
+ if(c==='42501'){CO.lock=true;CO.diverged=true;coNote('계획이 잠겨 있어서 저장하지 못했어요.');coRender();return;}
+ if(c==='network'){if(!CO.net){CO.net=true;coNote('인터넷이 끊겨서 아직 못 올렸어요. 연결되면 저절로 올려요.');}coRender();return;}
+ /* 그 밖의 오류나 네 번 연달아 엇갈린 경우: 조금 뒤에 다시 해 봐요 */
+ coRender();if(!CO.pendT)CO.pendT=setTimeout(coFlush,4000);
 }
 
-/* 읽어 오기: 처음, 12초마다, 화면에 돌아올 때 */
+/* 읽어 오기: 처음, 바뀐 표시가 달라졌을 때, 12초마다, 화면에 돌아올 때.
+ 이 기기에서 아직 못 올린 것이 있으면 서버 계획 위에 내가 바꾼 것만 얹고(coMerge3) 다시 올려요.
+ "내 화면은 달라요"로 멈추는 건 계획이 잠겼을 때와 보관해 둔 상태를 일부러 볼 때뿐이에요 */
 function coOnPlan(d){
  const first=!CO.loaded;CO.loaded=true;
  const prev=CO.plan;CO.plan=coRow(d);
- if(prev&&prev.rev!==CO.plan.rev)CO.histDirty=true;
- const sk=stKey(CO.plan.s),lk=stKey(stNow());
+ const moved=!!(prev&&prev.rev!==CO.plan.rev);
+ if(moved)CO.histDirty=true;
+ const srv=CO.plan.s,sk=stKey(srv),loc=stNow(),lk=stKey(loc);
  if(lk===sk){CO.diverged=false;CO.keep=false;coSync();coRender();return;}
- if(CO.pendT||CO.writing){coRender();return;}
+ if(CO.writing){coRender();return;}
+ if(CO.keep){CO.diverged=true;coRender();return;}
+ let base=CO.base;
  if(first){
   const rec=store.get('tpe26co');
-  const edited=rec&&typeof rec.key==='string'?rec.key!==lk:lk!==stKey(stDef());
-  if(edited){CO.diverged=true;coRender();return;}
- }else if(CO.diverged){coRender();return;}
- coApply(CO.plan.s);coSync();CO.diverged=false;
- if(!first&&prev&&prev.rev!==CO.plan.rev&&CO.plan.dev!==CO.dev)coToastPlan(CO.plan);
+  const clean=rec&&typeof rec.key==='string'?rec.key===lk:lk===stKey(stDef());
+  if(clean)base=loc;
+  else if(rec&&rec.s&&typeof rec.s==='object'&&!Array.isArray(rec.s))base=stClean(rec.s,stDef());
+  else{
+   /* 무엇을 고쳤는지 알 수 없는 옛 기록이에요. 모두의 계획을 따르고, 이 기기에만 있던 상태는 보관해요 */
+   store.set('tpe26bk',{s:loc,at:new Date().toISOString()});
+   coApply(srv);coSync();CO.diverged=false;coRender();
+   coNote('같이 고친 계획으로 맞췄어요. 이 기기에만 있던 상태는 같이 고치기에 보관해 뒀어요.');return;
+  }
+ }
+ if(!base)base=prev?prev.s:srv;
+ if(stKey(base)===lk){
+  coApply(srv);coSync();CO.diverged=false;
+  if(!first&&moved&&CO.plan.dev!==CO.dev)coToastPlan(CO.plan);
+  coRender();return;
+ }
+ if(!coMayWrite()){CO.diverged=true;coRender();return;}
+ const m=coMerge3(base,loc,srv),mk=stKey(m);
+ if(mk!==lk)coApply(m);
+ CO.diverged=false;
+ if(mk===sk){coSync();coRender();return;}
+ coBaseSet(srv);
+ if(!first&&moved&&CO.plan.dev!==CO.dev)coToastPlan(CO.plan);
+ if(!CO.pendT)CO.pendT=setTimeout(coFlush,300);
  coRender();
 }
 /* 바라는 점: 사람별로 골라 보기, 다른 사람이 새로 올린 글 표시(12/8 21시) */
@@ -5213,7 +5355,7 @@ async function coPoll(full){
   const rows=await SBQ.plan();
   if(!Array.isArray(rows)||!rows.length){CO.st='badkey';CO.net=false;coRender();return;}
   if(CO.st!=='in'){CO.st='in';coHook=coLocal;}
-  const wasNet=CO.net;CO.net=false;
+  const wasNet=CO.net;CO.net=false;CO.syncAt=Date.now();
   coOnPlan(rows[0]);
   const pd=coAIPend();
   if(full||CO.tick%3===0||pd.w||pd.m||coBusy()){
@@ -5231,6 +5373,25 @@ async function coPoll(full){
  finally{CO.polling=false;CO.tick++;}
 }
 function coLoop(){clearTimeout(CO.pollT);CO.pollT=setTimeout(async()=>{if(document.visibilityState!=='hidden')await coPoll(false);coLoop();},12000);}
+/* ---------- 빠른 확인: 5초마다 서버의 바뀐 표시(sync_stamp)만 읽고, 달라진 것만 다시 받아요 ----------
+ 계획 번호(p), 바라는 점(w), Claude 상태(c), 평점과 리뷰(r), 사진(h)이 한 줄씩이에요.
+ 이 읽기가 안 되면 위의 12초, 평점 30초, 사진 5분 읽기가 그대로 돌아요 */
+const STAMP_MS=5000;
+async function coStamp(){
+ if(!CO.key||CO.st!=='in'||CO.stpBusy)return;CO.stpBusy=true;
+ try{
+  const d=await SBQ.stamp();
+  if(!d||typeof d!=='object'||typeof d.p!=='number'){CO.stpOk=false;return;}
+  const o=CO.stp;CO.stp=d;CO.stpOk=true;CO.syncAt=Date.now();
+  if(CO.plan&&d.p!==CO.plan.rev){if(!CO.writing)await coPoll(true);}
+  else if(o&&(o.w!==d.w||o.c!==d.c))await coPoll(true);
+  else if(CO.net){CO.net=false;coRender();}
+  if(o&&o.r!==d.r)rvPull();
+  if(o&&o.h!==d.h&&typeof phLoad==='function')phLoad(true);
+ }catch(e){CO.stpOk=false;}
+ finally{CO.stpBusy=false;}
+}
+function coFast(){clearTimeout(CO.stpT);CO.stpT=setTimeout(async()=>{if(document.visibilityState!=='hidden')await coStamp();coFast();},STAMP_MS);}
 
 /* 바라는 점 */
 const coSaveLW=()=>store.set('tpe26w',CO.localW.slice(0,30));
@@ -5266,10 +5427,10 @@ function coRenderSt(){
  else if(CO.st==='badkey')h='<p><b>링크의 열쇠가 맞지 않아요.</b> 같이 가는 사람에게 최신 링크를 다시 받아 열어 주세요.</p><div class="acts"><button type="button" class="btn" data-co="forget">이 기기의 열쇠 지우기</button></div>';
  else if(CO.st==='wait')h='<p>같이 고친 계획을 불러오는 중이에요.</p>';
  else{
-  let t=CO.lock?'<b>계획이 잠겨 있어요.</b> 지금은 계획을 바꿀 수 없고, 바라는 점은 올릴 수 있어요.':'<b>같이 고칠 수 있어요.</b> 맛집 고르기와 동생이 고르기에서 바꾸면 1초쯤 뒤 모두의 계획에 저장되고, 다른 사람 화면에는 15초 안에 반영돼요.';
+  let t=CO.lock?'<b>계획이 잠겨 있어요.</b> 지금은 계획을 바꿀 수 없고, 바라는 점은 올릴 수 있어요.':'<b>같이 고칠 수 있어요.</b> 맛집 고르기와 동생이 고르기에서 바꾸면 1초쯤 뒤 모두의 계획에 저장되고, 다른 사람 화면에는 5초쯤 뒤에 반영돼요. 바라는 점, 평점과 리뷰, 사진도 같이 맞춰져요. 둘이 거의 같이 고쳐도 서로 바꾼 것을 합쳐요.';
   if(CO.net)t+=' <span class="cwt">연결이 잠깐 끊겼어요. 다시 연결되면 저절로 맞춰요.</span>';
   const bk=store.get('tpe26bk');
-  h=`<p>${t}</p><div class="acts"><button type="button" class="btn" data-co="link">같이 고칠 링크 복사</button><span class="msg" id="coLmsg" aria-live="polite"></span></div><p class="note">이 링크를 받은 사람은 누구나 같이 고칠 수 있어요. 같이 여행하는 사람에게만 보내 주세요.</p>`
+  h=`<p>${t}</p>${CO.plan?`<p class="cosy">지금 <b>${CO.plan.rev}번째 계획</b>이에요. 형과 동생 화면에 같은 번호가 보이면 같은 계획을 보고 있는 거예요. <button type="button" class="sbtn" data-co="sync">지금 맞추기</button></p>`:''}<div class="acts"><button type="button" class="btn" data-co="link">같이 고칠 링크 복사</button><span class="msg" id="coLmsg" aria-live="polite"></span></div><p class="note">이 링크를 받은 사람은 누구나 같이 고칠 수 있어요. 같이 여행하는 사람에게만 보내 주세요.</p>`
    +(bk&&bk.s?'<p class="note">전에 이 기기에서 고른 상태를 보관해 뒀어요. <button type="button" class="sbtn" data-co="back">그 상태로 보기</button></p>':'');
  }
  el.innerHTML=h;
@@ -5281,7 +5442,7 @@ function coRenderBar(extra){
  else if(CO.st==='badkey')h='<span>링크의 열쇠가 맞지 않아 같이 고친 계획을 못 불러왔어요.</span> <a href="#team">같이 고치기</a>';
  else if(CO.st==='wait'||!CO.loaded)h='<span>같이 고친 계획을 불러오는 중이에요.</span>';
  else if(CO.diverged)h=`<span><b>내 화면은 같이 고친 계획과 달라요.</b></span><span class="acts"><button type="button" class="sbtn" data-co="pull">같이 고친 계획 보기</button>${coMayWrite()?'<button type="button" class="sbtn" data-co="push">내 화면을 모두의 계획으로</button>':''}</span>`;
- else if(CO.plan&&CO.plan.src!=='seed')h=`<span>같이 고친 계획 · ${esc(coRel(CO.plan.at))} <b>${esc(coWhoOf(CO.plan))}</b>${CO.plan.why?' · '+esc(CO.plan.why):''}</span> <a href="#team">같이 고치기</a>`;
+ else if(CO.plan&&CO.plan.src!=='seed')h=`<span>같이 고친 계획 <b class="corev">${CO.plan.rev}번째</b> · ${esc(coRel(CO.plan.at))} <b>${esc(coWhoOf(CO.plan))}</b>${CO.plan.why?' · '+esc(CO.plan.why):''}</span> <button type="button" class="sbtn" data-co="sync">지금 맞추기</button> <a href="#team">같이 고치기</a>`;
  else h='<span>같이 고친 계획 · 아직 아무도 안 고쳤어요.</span> <a href="#team">같이 고치기</a>';
  if(extra)h+=` <span class="msg">${esc(extra)}</span>`;
  el.innerHTML=h;el.hidden=false;
@@ -5344,6 +5505,8 @@ function coRender(){coRenderSt();coRenderBar();coRenderW();coRenderAI();coRender
 const coRenderWho=()=>{$$('#coWf [data-who]').forEach(b=>b.setAttribute('aria-pressed',String(CO.who===b.dataset.who)));const i=$('#coWho');if(i&&!['형','동생'].includes(CO.who)&&i.value.trim()!==CO.who)i.value=CO.who;if(i&&['형','동생'].includes(CO.who))i.value='';};
 
 async function coAct(a,b){
+ if(a==='sync'){coRenderBar('서버와 맞추는 중이에요');await coPoll(true);rvPull();if(typeof phLoad==='function')phLoad(true);if(typeof verCheck==='function')verCheck();
+  coRenderBar(CO.net?'연결이 안 돼요. 인터넷을 확인해 주세요':`서버와 맞췄어요. 형과 동생 화면에 같은 번호(${CO.plan?CO.plan.rev:0}번째)가 보이면 같은 계획이에요`);return;}
  if(a==='pull'){store.set('tpe26bk',{s:stNow(),at:new Date().toISOString()});coApply(sharedS());CO.diverged=false;CO.keep=false;coSync();coRender();coNote('같이 고친 계획으로 맞췄어요. 전에 이 기기에서 고른 상태는 같이 고치기에서 다시 볼 수 있어요.');return;}
  if(a==='push'){const s=stNow();if(await coWrite(s,'이 기기에서 고친 것을 올림: '+coWhy(sharedS(),s),'push'))coNote('모두의 계획으로 올렸어요.');return;}
  if(a==='back'){const bk=store.get('tpe26bk');if(!bk||!bk.s)return;const s=stClean(bk.s,stDef());coApply(s);CO.diverged=CO.st==='in'&&stKey(s)!==stKey(sharedS());CO.keep=CO.diverged;coRender();return;}
@@ -5446,8 +5609,9 @@ function coBind(){
  $$('#coWf [data-who]').forEach(b=>b.addEventListener('click',()=>{CO.who=CO.who===b.dataset.who?'':b.dataset.who;store.set('tpe26who',CO.who);coRenderWho();coRenderW();}));
  const wi=$('#coWho');if(wi)wi.addEventListener('input',()=>{CO.who=wi.value.trim().slice(0,12);store.set('tpe26who',CO.who);coRenderWho();});
  const hd=$('#coHd');if(hd)hd.addEventListener('toggle',()=>{if(hd.open)coLoadH();});
- document.addEventListener('visibilitychange',()=>{if(document.visibilityState!=='visible')return;rvPull();if(CO.key)coPoll(true);});
- window.addEventListener('online',()=>rvPull());
+ document.addEventListener('visibilitychange',()=>{if(document.visibilityState!=='visible')return;rvPull();if(CO.key)coPoll(true).then(coStamp);});
+ window.addEventListener('online',()=>{rvPull();if(CO.key)coPoll(true);});
+ window.addEventListener('pageshow',e=>{if(e.persisted&&CO.key)coPoll(true);});
 }
 function coInit(){
  if(!$('#team'))return;
@@ -5474,10 +5638,10 @@ function coInit(){
  if(HOMEQ)homeShow();
  if(!CO.key){CO.st='nokey';coRender();return;}
  CO.st='wait';coRender();
- coPoll(true).then(coLoop);
+ coPoll(true).then(()=>{coLoop();coStamp().then(coFast);});
  setInterval(()=>{if(CO.st==='in')coRenderBar();},60000);
 }
-const CO_EXPORT={RVQ,rvPull,stNow,stDef,stKey,stClean,coDiff,runPlan,coSched,coCat,coOpts,coWhy,coCode,coPending,SBQ,coKick,coAIPend,msPend};
+const CO_EXPORT={coMerge3,coStamp,coFlush,RVQ,rvPull,stNow,stDef,stKey,stClean,coDiff,runPlan,coSched,coCat,coOpts,coWhy,coCode,coPending,SBQ,coKick,coAIPend,msPend};
 
 /* ---------- 맨 위 '오늘 여행지 날씨' (Open-Meteo, 열쇠 없이 부르는 무료 날씨 자료) ----------
  오늘 있는 곳: 12/8~9 타이베이(오쿠라), 12/10~11 베이터우(그랜드뷰), 그 밖의 날은 타이베이.
@@ -5815,24 +5979,31 @@ function phRows(){if(typeof rvRender==='function')rvRender();}
 function phBtn(k,d){return phOn()&&k?`<button type="button" class="rvb phb" data-ph="${k}" data-phd="${d||''}">${CAMI}사진 올리기</button>`:'';}
 function phTile(x,l,cls){return `<button type="button" class="pht${cls||''}" data-phv="${x.id}" data-phl="${l}" aria-label="${esc((x.cap||'사진')+', 크게 보기')}"><img src="${esc(x.th)}" alt="" loading="lazy" decoding="async"></button>`;}
 function phStrip(k){if(!phOn()||!k)return '';const l=phOf(k);return l.length?`<div class="phs needjs" role="group" aria-label="우리 사진 ${l.length}장">${l.map(x=>phTile(x,'k:'+k)).join('')}</div>`:'';}
-/* 사진첩: 날짜, 그 안에서 장소(처음 올린 순서), 그 안에서 올린 순서 */
+/* 사진첩: 날짜, 그 안에서 일정 순서(일정에 없는 곳은 처음 올린 시각 자리에), 그 안에서 올린 순서 */
 function phDays(){
+ const ord=new Map();(RES&&typeof igRows==='function'?igRows(RES):[]).forEach(r=>{const k=r.d.n+'|'+r.ok;if(!ord.has(k))ord.set(k,r.t);});
+ const mins=at=>{const t=phTime(at);return t?tm(t):9e8;};
  const by=new Map();
  PHS.slice().sort((a,b)=>Date.parse(a.at)-Date.parse(b.at)).forEach(x=>{const d=x.d>=1&&x.d<=4?x.d:0;if(!by.has(d))by.set(d,new Map());const g=by.get(d),k=x.k||'';if(!g.has(k))g.set(k,[]);g.get(k).push(x);});
- return [...by.keys()].sort((a,b)=>(a||9)-(b||9)).map(d=>({d,groups:[...by.get(d).entries()].map(([k,items])=>({k,items}))}));
+ return [...by.keys()].sort((a,b)=>(a||9)-(b||9)).map(d=>({d,groups:[...by.get(d).entries()].map(([k,items])=>{const st=k&&ord.has(d+'|'+k)?ord.get(d+'|'+k):null;return {k,items,st,o:!k?2e9:st==null?mins(items[0].at):st};}).sort((a,b)=>a.o-b.o)}));
 }
 const phAll=()=>{const o=[];phDays().forEach(D=>D.groups.forEach(g=>g.items.forEach(x=>o.push(x))));return o;};
 const phDayName=d=>d&&RES&&RES.days[d-1]?RES.days[d-1].date:d?`12월 ${7+d}일`:'그 밖의 날';
 function phAlbum(){
  const el=$('#albumBody');if(!el)return;
  if(!phOn()){el.innerHTML='<p class="note">사진은 열쇠 버전(주소 끝에 #k=가 붙은 링크)으로 열어야 올리고 볼 수 있어요.</p>';return;}
- let h=`<div class="phtop"><button type="button" class="btn pri phb" id="phNew">${CAMI}사진 올리기</button><button type="button" class="btn" id="phRef">새로 받기</button>${PHS.length?`<span class="phn">사진 ${PHS.length}장</span>`:''}</div>`;
+ let h=`<div class="phtop"><button type="button" class="btn pri phb" id="phNew">${CAMI}사진 올리기</button><button type="button" class="btn" id="phRef">새로 받기</button></div>`;
  if(PHERR)h+=`<p class="trm warn">${esc(PHERR)}</p>`;
  if(!PHS.length)h+=`<p class="note phnone">${PHT?'아직 올린 사진이 없어요. 일정 줄의 사진 올리기나 위 버튼으로 올려요.':'사진을 불러오는 중이에요.'}</p>`;
- else phDays().forEach(D=>{
-  h+=`<h3 class="phday">${esc(phDayName(D.d))}</h3>`;
-  D.groups.forEach(g=>{h+=`<h4 class="phpl"><span>${g.k?esc(rtName(g.k)):'장소 없이'}</span><span class="phn">${g.items.length}장</span></h4><ul class="phg">${g.items.map(x=>`<li>${phTile(x,'all',' big')}${x.cap?`<p class="phc">${esc(x.cap)}</p>`:''}<p class="phm">${esc([x.who,phTime(x.at)].filter(Boolean).join(', '))}</p></li>`).join('')}</ul>`;});
- });
+ else{
+  /* 평소엔 접어 두고, 열면 날짜별로(오늘만 펴 둬요). 접힌 사진은 받지 않아요 */
+  const D=phDays(),cnt=x=>x.groups.reduce((a,g)=>a+g.items.length,0),keys=D.map(x=>x.d),real=keys.filter(Boolean),isOpen=foldDay(real.length?real:keys,FOLD.phd);
+  h+=`<details class="fold" id="phFold"${FOLD.ph?' open':''}><summary><h3>사진 ${PHS.length}장 보기 <span class="cnt">${D.map(x=>`${x.d?dmd(x.d):'그 밖'} ${cnt(x)}장`).join(', ')}</span></h3>${foldBtn}</summary><div class="foldin">`
+   +D.map(x=>`<details class="dfold" data-fd="${x.d}"${isOpen(x.d)?' open':''}><summary><b>${esc(phDayName(x.d))}</b><span>${cnt(x)}장</span></summary>`
+    +x.groups.map(g=>`<h4 class="phpl"><span>${g.st!=null?`<i class="phtm">${hm(g.st)}</i>`:''}${g.k?esc(rtName(g.k)):'장소 없이'}</span><span class="phn">${g.items.length}장</span></h4><ul class="phg">${g.items.map(i=>`<li>${phTile(i,'all',' big')}${i.cap?`<p class="phc">${esc(i.cap)}</p>`:''}<p class="phm">${esc([i.who,phTime(i.at)].filter(Boolean).join(', '))}</p></li>`).join('')}</ul>`).join('')
+    +`</details>`).join('')
+   +`</div></details>`;
+ }
  el.innerHTML=h;
 }
 /* ---------- 올리기 ---------- */
@@ -5982,8 +6153,51 @@ async function pvDel(){
  /* 서명 주소가 끝나서 사진이 안 뜨면 새 주소로 다시 받아요(1분에 한 번까지) */
  document.addEventListener('error',e=>{const t=e.target;if(t&&t.tagName==='IMG'&&t.closest&&t.closest('.pht,.pvst')&&Date.now()-PHT>60000)phLoad(true,true);},true);
  document.addEventListener('visibilitychange',()=>{if(!document.hidden)phLoad(false);});
- setInterval(()=>{if(!document.hidden)phLoad(false);},300000);
+ /* 바뀐 표시(sync_stamp)를 읽는 동안엔 사진이 바뀔 때 바로 받아요. 그게 안 될 때는 1분마다, 될 때도 5분에 한 번은 받아요 */
+ setInterval(()=>{if(document.hidden)return;let ok=false;try{ok=!!(CO&&CO.stpOk);}catch(e){}if(!ok||Date.now()-PHT>300000)phLoad(true);},60000);
  setTimeout(()=>{phAlbum();phLoad(true);},0);
+})();
+
+/* ---------- 새 버전 확인: 형과 동생이 같은 화면(같은 버전)을 쓰도록 ----------
+ 페이지를 올릴 때마다 version.json의 번호가 바뀌어요. 3분마다, 화면에 돌아올 때 그 번호를 보고
+ 내 화면이 옛 버전이면 새로 받아요. 글을 쓰는 중이거나 사진을 올리는 중이면 끝난 뒤에 바꿔요.
+ 옛 버전은 새로 생긴 식당이나 기능을 몰라서, 그대로 저장하면 다른 사람이 넣은 것을 지울 수 있어요. */
+const VER=(document.querySelector('meta[name="tpe-ver"]')||{}).content||'';
+let verNew='',verTold=false,verT=0;
+const verBusy=()=>{
+ const a=document.activeElement;
+ if(a&&(a.tagName==='TEXTAREA'||a.tagName==='SELECT'||(a.tagName==='INPUT'&&!/^(button|checkbox|radio|submit|range)$/.test(a.type))))return true;
+ if(document.querySelector('dialog[open]'))return true;
+ try{if(PHUP)return true;}catch(e){}
+ try{if(CO.writing||CO.pendT)return true;}catch(e){}
+ return false;
+};
+function verGo(){
+ if(!verNew)return;
+ if(verBusy()){
+  if(!verTold){verTold=true;showToast('<span>새 버전이 나왔어요. 하던 것을 마치면 저절로 바뀌어요</span>');}
+  clearTimeout(verT);verT=setTimeout(verGo,8000);return;
+ }
+ let tried=null;try{tried=JSON.parse(sessionStorage.getItem('tpe26ver')||'null');}catch(e){}
+ /* 같은 번호로 5분 안에 또 바꾸려 하면(서버가 아직 옛 화면을 줄 때) 멈추고 알려만 줘요 */
+ if(tried&&tried.v===verNew&&Date.now()-tried.at<300000){if(!verTold){verTold=true;showToast('<span>새 버전이 나왔어요. 조금 뒤 새로 고침해 주세요</span>');}return;}
+ try{sessionStorage.setItem('tpe26ver',JSON.stringify({v:verNew,at:Date.now()}));}catch(e){}
+ /* 주소 뒤에 번호를 붙여서, 기기에 저장된 옛 화면 대신 새 화면을 받게 해요 */
+ location.replace(location.pathname+'?v='+encodeURIComponent(verNew)+location.hash);
+}
+async function verCheck(){
+ if(!VER||!/^https?:$/.test(location.protocol))return;
+ try{
+  const r=await fetch('version.json?t='+Date.now(),{cache:'no-store'});if(!r.ok)return;
+  const d=await r.json();
+  if(d&&typeof d.v==='string'&&/^\d{14}$/.test(d.v)&&d.v>VER){verNew=d.v;verGo();}
+ }catch(e){}
+}
+(function(){
+ if(!VER)return;
+ setTimeout(verCheck,4000);
+ setInterval(()=>{if(!document.hidden)verCheck();},180000);
+ document.addEventListener('visibilitychange',()=>{if(!document.hidden)verCheck();});
 })();
 
 /* start */
