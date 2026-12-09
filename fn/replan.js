@@ -425,6 +425,8 @@ function why(r,slots,best,res){
 }
 /* 날짜별 메모, 못한 일정(ms), 다른 날로 옮긴 시간 줄(mv) 정리. 서버(replan)도 같은 코드를 써요 */
 const dnClean=o=>{const d={};if(o&&typeof o==='object')['1','2','3','4'].forEach(k=>{const v=o[k];if(typeof v==='string'&&v.trim())d[k]=v.trim().slice(0,120);});return d;};
+/* 밤 술 한잔 기록(12/8~12/10 밤, 날짜 번호 1~3). v는 y(술 마셨어요)나 n(안 마셨어요). 마신 곳은 추천 술집(id)이거나 직접 적은 이름(nm, 30자) */
+const ndClean=o=>{const d={};if(o&&typeof o==='object'&&!Array.isArray(o))['1','2','3'].forEach(k=>{const x=o[k];if(!x||typeof x!=='object')return;if(x.v==='n'){d[k]={v:'n'};return;}if(x.v!=='y')return;const r={v:'y'},nm=typeof x.nm==='string'?x.nm.replace(/\s+/g,' ').trim().slice(0,30):'';if(typeof x.id==='string'&&RM[x.id]&&RM[x.id].t==='bar')r.id=x.id;else if(nm)r.nm=nm;d[k]=r;});return d;};
 const MSK=/^(p:[a-z0-9]{1,12}|f:[1-4]:[a-z0-9]{1,12}|o:[1-4]:q\d{1,2})$/,TMV=/^([01]\d|2[0-3]):[0-5]\d$/;
 const msClean=a=>{const o=[],seen=new Set();(Array.isArray(a)?a:[]).forEach(m=>{if(!m||typeof m!=='object'||typeof m.k!=='string'||!MSK.test(m.k)||seen.has(m.k))return;const d=+m.d;if(!(d>=1&&d<=4))return;seen.add(m.k);
  o.push({k:m.k,d,t:typeof m.t==='string'?m.t.slice(0,60):'',sl:typeof m.sl==='string'?m.sl.slice(0,8):'',tm:typeof m.tm==='string'&&TMV.test(m.tm)?m.tm:'',want:m.want===true,st:['ok','part','no','pick'].includes(m.st)?m.st:'',re:typeof m.re==='string'?m.re.slice(0,200):''});
@@ -438,7 +440,7 @@ const RTK=/^(p|l|g):[a-z0-9]{1,12}$/,ALK=/^(p|l):[a-z0-9]{1,12}$/;
 const rvOK=v=>typeof v==='number'&&v>=0.5&&v<=5&&Math.round(v*2)===v*2;
 const rtClean=o=>{const r={};if(o&&typeof o==='object'&&!Array.isArray(o))Object.keys(o).sort().slice(0,120).forEach(k=>{const v=+o[k];if(RTK.test(k)&&v>=0.5&&v<=5&&Math.round(v*2)===v*2)r[k]=v;});return r;};
 const RTN={okr:'오쿠라 호텔',gv:'그랜드뷰 리조트',tms:'지우펀, 스펀 투어',wharf:'다다오청 부두 일몰',blz:'不老松 발마사지',r33:'Relax 33 마사지',vsp:'村之閣 마사지',jn:'江南 마사지',kvb:'Kavalan Whisky Bar',ssw:'SoShow 칵테일 바',jhl:'金喝咾 熱炒'};
-const rtName=k=>{const id=k.slice(2);if(k[0]==='p')return RM[id]?RM[id].n:id;if(k[0]==='g'){const g=typeof SGM==='object'?SGM[id]:null;if(g)return g.n;}return RTN[id]||(PL[id]?PL[id].n:id);};
+const rtName=k=>{const id=k.slice(2);if(k[0]==='p')return RM[id]?RM[id].n:id;if(k[0]==='g'){const g=typeof SGM==='object'?SGM[id]:null;if(g)return g.n;}if(k[0]==='l'&&/^nd[1-3]$/.test(id)){const x=typeof ND==='object'&&ND?ND[id[2]]:null;return x&&x.nm?x.nm:DAYS[+id[2]-1].md+' 밤 술 한잔';}return RTN[id]||(PL[id]?PL[id].n:id);};
 /* 여행 시작(12/8 00:00 타이베이 시간)부터 지난 분. 여행 전이면 음수 */
 const tripNow=ms=>Math.floor(((ms==null?(typeof window!=='undefined'&&window.__tpeNow)||Date.now():ms)-Date.UTC(2026,11,7,16,0))/60000);
 /* 못한 식당에 "다음에 갈래요"를 고르면 그날과 이미 지난 칸은 빼고 다시 넣어요. 고른 칸(to)이 있으면 그 칸에 넣어요(오늘 남은 칸도 돼요) */
@@ -487,7 +489,7 @@ const yPlain=t=>{t=String(t==null?'':t);let h=null;try{h=yTx(t,false);}catch(e){
 
 /* 계획 상태: 선택지, 더 하고 싶은 것, 고른 곳(순서가 우선순위), 먼저 넣기, 동생 pick 표시, 하고 싶은 말, 날짜 메모, 못한 일정(ms), 옮긴 시간 줄(mv)
  우리 평점과 리뷰는 계획이 아니라 따로 reviews 표에 있어요(열쇠 없이도 써요) */
-const stDef=()=>{const s={};QS.forEach(q=>{s[q]=DEFP[q];});s.x=[];s.f=DEF_SEL.slice();s.fo=[];s.bp=[];s.memo='';s.dn={};s.ms=[];s.mv=[];return s;};
+const stDef=()=>{const s={};QS.forEach(q=>{s[q]=DEFP[q];});s.x=[];s.f=DEF_SEL.slice();s.fo=[];s.bp=[];s.memo='';s.dn={};s.ms=[];s.mv=[];s.nd={};return s;};
 const stClean=(o,base)=>{
  o=o&&typeof o==='object'&&!Array.isArray(o)?o:{};base=base||stDef();const s={};
  QS.forEach(q=>{const v=o[q];s[q]=typeof v==='string'&&OPTV[q].includes(v)?v:base[q];});
@@ -499,9 +501,11 @@ const stClean=(o,base)=>{
  s.dn=dnClean(o.dn!==undefined?o.dn:base.dn);
  s.ms=msClean(o.ms!==undefined?o.ms:base.ms);
  s.mv=mvClean(o.mv!==undefined?o.mv:base.mv).filter(m=>s.ms.some(x=>x.k===m.k&&x.want));
+ s.nd=ndClean(o.nd!==undefined?o.nd:base.nd);
  return s;
 };
-const stKey=s=>JSON.stringify([QS.map(q=>s[q]),s.x.slice().sort(),s.f,s.fo.slice().sort(),s.bp.slice().sort(),s.memo,s.dn,s.ms||[],s.mv||[]]);
+/* 밤 술 한잔 기록(nd)은 있을 때만 붙여요. 기록이 없는 계획은 예전과 같은 값이 나와야 기기에 남아 있는 표시와 맞아요 */
+const stKey=s=>JSON.stringify([QS.map(q=>s[q]),s.x.slice().sort(),s.f,s.fo.slice().sort(),s.bp.slice().sort(),s.memo,s.dn,s.ms||[],s.mv||[]].concat(s.nd&&Object.keys(s.nd).length?[s.nd]:[]));
 /* 못한 일정 중 "다음에 갈래요"인데 아직 Claude가 안 본 것 */
 const msPend=s=>(s.ms||[]).filter(m=>m.want&&!m.st);
 
@@ -537,6 +541,7 @@ function coWhy(a,b){
  const ak=new Map((a.ms||[]).map(m=>[m.k,m]));
  (b.ms||[]).forEach(m=>{const o=ak.get(m.k);if(!o)t.push(`못했어요 ${m.t||m.k}${m.want?', 다음에 갈래요':''}`);else if(o.want!==m.want&&m.want)t.push(`다음에 갈래요 ${m.t||m.k}`);});
  (a.ms||[]).forEach(m=>{if(!(b.ms||[]).some(x=>x.k===m.k))t.push(`못했어요 풀기 ${m.t||m.k}`);});
+ ['1','2','3'].forEach(d=>{const x=(a.nd||{})[d],y=(b.nd||{})[d];if(JSON.stringify(x||null)===JSON.stringify(y||null))return;t.push(!y?`${DMD[d]} 밤 술 기록 지움`:y.v==='n'?`${DMD[d]} 밤 안 마셨어요`:`${DMD[d]} 밤 술 마셨어요${y.id?' '+nmOf(y.id):y.nm?' '+y.nm:''}`);});
  if(JSON.stringify(a.dn)!==JSON.stringify(b.dn))t.push('날짜 메모');
  if(a.memo!==b.memo)t.push('하고 싶은 말');
  if(a.x.slice().sort().join()!==b.x.slice().sort().join())t.push('더 하고 싶은 것');
@@ -576,7 +581,7 @@ function coCat(){
  }).join('\n')+alt);
 }
 const coIn=s=>{const o={};QS.forEach(q=>{o[q]=s[q];});o.x=s.x;o.f=s.f;o.fo=s.fo;o.dn=s.dn;return JSON.stringify(o);};
-const coCode=s=>'코드 TPE26|'+QS.map(q=>q+'='+s[q]).join('|')+'|x='+s.x.join(',')+'|f='+s.f.join(',')+'|fo='+s.fo.join(',')+(Object.keys(s.dn).length?'|dn='+encodeURIComponent(JSON.stringify(s.dn)):'')+((s.ms||[]).length?'|ms='+encodeURIComponent(JSON.stringify(s.ms)):'')+((s.mv||[]).length?'|mv='+encodeURIComponent(JSON.stringify(s.mv)):'')+'|v=5';
+const coCode=s=>'코드 TPE26|'+QS.map(q=>q+'='+s[q]).join('|')+'|x='+s.x.join(',')+'|f='+s.f.join(',')+'|fo='+s.fo.join(',')+(Object.keys(s.dn).length?'|dn='+encodeURIComponent(JSON.stringify(s.dn)):'')+((s.ms||[]).length?'|ms='+encodeURIComponent(JSON.stringify(s.ms)):'')+((s.mv||[]).length?'|mv='+encodeURIComponent(JSON.stringify(s.mv)):'')+(s.nd&&Object.keys(s.nd).length?'|nd='+encodeURIComponent(JSON.stringify(s.nd)):'')+'|v=5';
 const coRel=(iso,now)=>{const t=Date.parse(iso);if(!t)return '';const n=now||Date.now(),s=(n-t)/1000;if(s<60)return '방금';if(s<3600)return Math.floor(s/60)+'분 전';if(s<86400)return Math.floor(s/3600)+'시간 전';const d=new Date(t+9*3600000);return `${d.getUTCMonth()+1}월 ${d.getUTCDate()}일 ${String(d.getUTCHours()).padStart(2,'0')}:${String(d.getUTCMinutes()).padStart(2,'0')}`;};
 
 /* 세 갈래 합치기: Claude가 보는 사이에 다른 사람이 계획을 고쳤으면, Claude가 바꾼 것만 최신 계획 위에 얹어요 */
@@ -594,6 +599,8 @@ function coMerge(base,cand,latest){
  const decided=new Set((cand.ms||[]).filter(m=>{const b=bm.get(m.k);return b&&b.want&&!b.st&&m.st;}).map(m=>m.k));
  const still=k=>r.ms.some(m=>m.k===k&&m.want);
  r.mv=(latest.mv||[]).filter(m=>!decided.has(m.k)).concat((cand.mv||[]).filter(m=>decided.has(m.k)&&still(m.k)));
+ /* 밤 술 한잔 기록은 Claude가 건드리지 않아요. 최신 것 그대로 */
+ r.nd=latest.nd;
  return stClean(r,latest);
 }
 
