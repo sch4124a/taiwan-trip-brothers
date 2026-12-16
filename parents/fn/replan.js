@@ -630,10 +630,11 @@ function rpSys(){
 6. 바꾸면 먼저 simulate로 확인해. 바뀌는 것, 확인할 것, 새 일정표를 돌려줘. 확인이 끝났거나 바꿀 게 없으면 submit해. 정리는 꼭 submit 도구로 끝내. 글로만 답하면 반영되지 않아.
 7. submit: change(최종으로 바꿀 것. 안 바꾸면 빈 칸), wishes(바라는 점마다 ok=반영, part=일부 반영, no=못 넣음과 이유), missed(다음에 갈래요마다 판정과 이유), summary(무엇을 바꿨는지 한 줄).
 8. 이유와 summary는 우리말 존댓말 한 문장, 90자 안. 장소는 일정표에 나온 이름으로 써. 바라는 점이 일정과 상관없는 말이면 no로 하고 이유에 그렇게 적어.
-9. 질문이나 추천 부탁(어디가 좋아?, 후보만 골라 줘)이면 계획은 그대로 두고, 아래 장소 목록과 선택지에서 맞는 곳을 골라 이름과 이유를 답하고 ok로 해. 이 답은 180자 안. 맞는 곳이 목록에 없으면 no로 하고, 대화창의 Claude에게 물으면 찾아서 목록에 넣어 준다고 적어.
+9. 질문이나 추천 부탁(어디가 좋아?, 후보만 골라 줘)이면 계획은 그대로 두고, 아래 장소 목록과 선택지에서 맞는 곳을 골라 이름과 이유를 답하고 ok로 해. 이 답은 180자 안. 맞는 곳이 목록에 없으면 no로 하고 ask를 true로 해.
 10. 술집(종류 bar)은 바라는 점이 원할 때만 넣어. 술집 칸은 1~3일차 밤 저녁 뒤(시내 술집)와 4일차 밤(베이터우 술집 khu, djl, abb, jmt, mct만)에 하나씩 있어. 술을 마신 날 밤엔 온천탕을 권하지 마.
 11. 부모님이 다니는 일정이야. 영업시간이 '확인안됨'인 날에는 그곳을 넣지 마. 걷는 시간이 길어지거나 밤늦게 끝나게 바꾸면 이유에 그렇게 적어.
-12. 장소 목록 끝의 '붐빌 때 대안'은 일정의 식당이 붐빌 때 갈 곳이야. 바라는 점이 붐비거나 줄이 길어서 다른 곳을 원하면 원래 식당을 del하고, 그 대안 중 하나를 add와 first에 같이 넣어 비는 자리에 먼저 들어가게 해. 이름 뒤에 [훠궈]가 붙은 곳은 훠궈집이야. 바라는 점이 훠궈를 원하면 그중 동선에 가까운 곳을 add와 first에 같이 넣고, 원래 식당은 바라는 점이 빼 달라고 할 때만 del해. 대안을 물으면 이름만 골라 답해.
+12. 장소 목록 끝의 '붐빌 때 대안'은 일정의 식당이나 가게가 붐비거나 내키지 않을 때 갈 곳이야. 바라는 점이 붐비거나 줄이 길거나 그곳이 내키지 않아서 다른 곳을 원하면 원래 곳을 del하고, 그 대안 중 하나를 add와 first에 같이 넣어 비는 자리에 먼저 들어가게 해. 칸 종류가 sweet뿐인 가게와 카페 대안은 들어갈 칸이 정해져 있으니 first에는 넣지 말고 add만 해. 이름 뒤에 [훠궈]가 붙은 곳은 훠궈집이야. 바라는 점이 훠궈를 원하면 그중 동선에 가까운 곳을 add와 first에 같이 넣고, 원래 식당은 바라는 점이 빼 달라고 할 때만 del해. 대안을 물으면 이름만 골라 답해.
+13. 앱에서 할 수 없는 부탁은 큰아들의 Claude 대화로 넘겨. 장소 목록과 선택지에 없는 새 장소나 새 일정을 넣어 달라는 부탁, 인터넷에서 새로 찾아봐야 하는 부탁, 지금 칸으로는 시간이 안 맞아 일정을 새로 짜야 하는 부탁, 앱의 내용이나 기능을 고쳐 달라는 부탁이 그래. 그런 바라는 점은 no로(목록 안에서 일부라도 해 줬으면 part로) 하고 ask를 true로 해. 이유에는 무엇을 못 했는지만 적어. 큰아들에게 카톡을 보내라는 안내는 화면이 따로 붙이니 이유에는 적지 마. 반영한 것(ok), 일정과 상관없는 말, 이미 되어 있는 것은 ask를 false로 해.
 
 선택지 (값=이름 (2인 비용))
 ${coOpts()}
@@ -734,7 +735,8 @@ function rpFinal(base,sub,cut,rp){
 function rpWV(wl,sub){
  const m=new Map((Array.isArray(sub.wishes)?sub.wishes:[]).filter(x=>x&&typeof x.id==='string').map(x=>[x.id.trim(),x]));
  return wl.map((w,i)=>{const v=m.get('w'+(i+1))||m.get(w.id);const ok=v&&['ok','part','no'].includes(v.st);
-  return {id:w.id,st:ok?v.st:'no',re:ok&&typeof v.re==='string'&&v.re.trim()?yPlain(v.re.trim()).slice(0,200):'이번 정리에서 판단하지 못했어요. 한 번 더 올려 주세요.'};});
+  /* ho: 큰아들에게 넘길 부탁. 반영(ok)이면 넘기지 않아요. ask를 빼먹었으면 못 넣은 부탁이 묻히지 않게 넘기는 쪽으로 봐요 */
+  return {id:w.id,st:ok?v.st:'no',re:ok&&typeof v.re==='string'&&v.re.trim()?yPlain(v.re.trim()).slice(0,200):'이번 정리에서 판단하지 못했어요. 한 번 더 올려 주세요.',ho:!!ok&&v.st!=='ok'&&v.ask!==false};});
 }
 
 /* ---------- Claude 부르기 ---------- */
@@ -754,7 +756,7 @@ const rpStrict=x=>{if(Array.isArray(x))return x.map(rpStrict);if(!x||typeof x!==
 const RP_TOOLS=[
  {name:'simulate',description:'계획 상태를 바꿔 일정 계산기로 돌려 봐요. 바뀌는 것, 확인할 것, 새 일정표를 돌려줘요. 계획은 아직 안 바뀌어요.',input_schema:rpStrict({type:'object',properties:{change:RP_CH},required:['change']})},
  {name:'submit',description:'최종 계획과 판정을 보내고 끝내요. 정리는 꼭 이 도구로 끝내요. 글로만 답하면 반영되지 않아요.',input_schema:rpStrict({type:'object',properties:{change:RP_CH,
-  wishes:{type:'array',items:{type:'object',properties:{id:{type:'string',description:'w1 같은 번호'},st:{type:'string',enum:['ok','part','no']},re:{type:'string'}},required:['id','st','re']}},
+  wishes:{type:'array',items:{type:'object',properties:{id:{type:'string',description:'w1 같은 번호'},st:{type:'string',enum:['ok','part','no']},re:{type:'string'},ask:{type:'boolean',description:'앱에서 할 수 없어서 큰아들의 Claude 대화로 넘겨야 하면 true, 아니면 false'}},required:['id','st','re','ask']}},
   missed:{type:'array',items:{type:'object',properties:{k:{type:'string'},st:{type:'string',enum:['ok','part','no']},re:{type:'string'}},required:['k','st','re']}},
   summary:{type:'string'}},required:['wishes','missed','summary']})}];
 async function rpCall(env,body,ms,worst){
@@ -833,7 +835,7 @@ async function rpJob(env,db,prow,wl,now,day0){
   const sum=yPlain(typeof sub.summary==='string'&&sub.summary.trim()?sub.summary.trim():'바라는 점을 확인했어요').slice(0,170);
   const out=await rpSave(db,base,prow.rev,cand,'Claude 정리: '+sum);
   const wv=rpWV(wl,sub);
-  await Promise.all(wv.map(v=>db('wishes_p?id=eq.'+encodeURIComponent(v.id)+'&st=eq.new',{method:'PATCH',body:{st:v.st,re:v.re,rr:out.rev}}).catch(e=>console.error('wish',rpErr(e)))));
+  await Promise.all(wv.map(v=>db('wishes_p?id=eq.'+encodeURIComponent(v.id)+'&st=eq.new',{method:'PATCH',body:{st:v.st,re:v.re,rr:out.rev,ho:v.ho===true}}).catch(e=>console.error('wish',rpErr(e)))));
   await rpFree(db,Object.assign({last_run_at:new Date().toISOString(),last_msg:sum,last_err:''},money()));
   return {ok:true,rev:out.rev,sub,spent:env.spent};
  }catch(e){
